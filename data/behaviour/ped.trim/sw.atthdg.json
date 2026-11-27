@@ -1,0 +1,51 @@
+{
+  "id": "sw.atthdg",
+  "panel": "ped.trim",
+  "label": "ATT HDG",
+  "positions": [
+    "CAPT 3",
+    "NORM",
+    "F/O 3"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "CAPT 3": {
+      "ATT_HDG_SWITCHING_KNOB": 0
+    },
+    "NORM": {
+      "ATT_HDG_SWITCHING_KNOB": 1
+    },
+    "F/O 3": {
+      "ATT_HDG_SWITCHING_KNOB": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "SWITCHING PNL memo.",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.trim/sw.atthdg.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/"
+  ],
+  "unverified": [
+    "controlPower",
+    "source",
+    "systemEffects"
+  ]
+}

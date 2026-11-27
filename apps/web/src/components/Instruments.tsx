@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { arinc } from '../../../../packages/ecam/src';
 import { fcuText } from './Controls';
 import { CONTROLS, io, useSim } from '../sim';
+import { mcdu1, useFmgsVersion } from '../fmgs';
+import { bearing, distanceNm } from '../../../../packages/fmgs/src/fmgs';
 
 const word = (n: string) => { const a = arinc(io.get(n)); return a.ssm === 3 ? a.value : null; };
 /** Airspeed: NCD below 30 kt is shown as the bottom of the tape, not as a flag. */
@@ -135,6 +137,7 @@ export function Nd({ side }: { side: 1 | 2 }) {
                   return <g key={h}><line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeWidth="2" />{h % 30 === 0 && <text x={tx} y={ty} textAnchor="middle" className="e-white sm">{h / 10}</text>}</g>;
                 })}
               </g>
+              <RouteOverlay cx={cx} cy={cy} r={r} hdg={d.hdg} rangeNm={arc ? d.range : d.range / 2} side={side} />
               <path d={`M${cx} ${cy - r - 12} L${cx - 10} ${cy - r - 32} H${cx + 10} Z`} fill="#ffd700" />
               <text x="384" y="34" textAnchor="middle" className="e-green">{String(Math.round(d.hdg) % 360).padStart(3, '0')}</text>
               <path d={`M${cx} ${cy - 30} V${cy + 40} M${cx - 30} ${cy} H${cx + 30} M${cx - 12} ${cy + 30} H${cx + 12}`} stroke="#ffd700" strokeWidth="5" />
@@ -149,6 +152,31 @@ export function Nd({ side }: { side: 1 | 2 }) {
       </svg>
       <figcaption>ND {side === 1 ? 'CAPT · AC 1' : 'F/O · AC 2'}</figcaption>
     </figure>
+  );
+}
+
+/** Flight plan from the FMGS drawn relative to the aircraft (position: IR lat/lon, else origin airport). */
+function RouteOverlay({ cx, cy, r, hdg, rangeNm, side }: { cx: number; cy: number; r: number; hdg: number; rangeNm: number; side: 1 | 2 }) {
+  useFmgsVersion();
+  const pos = useSim(() => {
+    const lat = word(`ADIRS_IR_${side}_LATITUDE`), lon = word(`ADIRS_IR_${side}_LONGITUDE`);
+    return lat !== null && lon !== null && (lat !== 0 || lon !== 0) ? { lat, lon } : null;
+  });
+  const s = mcdu1.state;
+  const here = pos ?? (s.from ? { lat: s.from.lat, lon: s.from.lon } : null);
+  const legs = mcdu1.legs();
+  if (!here || legs.length < 2) return null;
+  const pts = legs.map((w) => {
+    const brg = ((bearing(here, w) - hdg) * Math.PI) / 180;
+    const d = (distanceNm(here, w) / rangeNm) * r;
+    return { x: cx + d * Math.sin(brg), y: cy - d * Math.cos(brg), w };
+  });
+  return (
+    <g>
+      <polyline points={pts.map((p) => `${p.x},${p.y}`).join(' ')} className="route-line" />
+      <line x1={pts[0].x} y1={pts[0].y} x2={pts[1].x} y2={pts[1].y} className="route-active" />
+      {pts.map((p, i) => <g key={i}><path d={`M${p.x} ${p.y - 8} L${p.x + 8} ${p.y} L${p.x} ${p.y + 8} L${p.x - 8} ${p.y} Z`} className={i === 1 ? 'wpt-active' : 'wpt'} /><text x={p.x + 12} y={p.y - 8} className={i === 1 ? 'e-magenta sm' : 'e-green sm'}>{p.w.ident}</text></g>)}
+    </g>
   );
 }
 

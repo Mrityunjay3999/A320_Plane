@@ -1,0 +1,68 @@
+{
+  "id": "trim.pitch",
+  "panel": "ped.trim",
+  "label": "PITCH TRIM",
+  "positions": [
+    "DN 4",
+    "DN 2",
+    "0",
+    "UP 2",
+    "UP 4",
+    "UP 8",
+    "UP 13.5"
+  ],
+  "mechanics": {
+    "kind": "knob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "0": {
+      "THS_1_COMMANDED_POSITION": 0
+    },
+    "DN 4": {
+      "THS_1_COMMANDED_POSITION": -4
+    },
+    "DN 2": {
+      "THS_1_COMMANDED_POSITION": -2
+    },
+    "UP 2": {
+      "THS_1_COMMANDED_POSITION": 2
+    },
+    "UP 4": {
+      "THS_1_COMMANDED_POSITION": 4
+    },
+    "UP 8": {
+      "THS_1_COMMANDED_POSITION": 8
+    },
+    "UP 13.5": {
+      "THS_1_COMMANDED_POSITION": 13.5
+    }
+  },
+  "systemEffects": "Writes the THS position command FBW Rust THS actuator reads (normally from the ELAC, C++, Phase 7). UNVERIFIED routing.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ped.trim/trim.pitch.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs (THS)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/thrust-pitch-trim/"
+  ],
+  "unverified": [
+    "ecam",
+    "positions",
+    "systemEffects"
+  ]
+}

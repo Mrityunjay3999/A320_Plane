@@ -1,0 +1,59 @@
+{
+  "id": "acp1.txhf1",
+  "panel": "ped.acp1",
+  "label": "HF1",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "CALL": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "OFF": {
+      "ACP1_TX_HF1": 0
+    },
+    "ON": {
+      "ACP1_TX_HF1": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "CALL",
+      "colour": "green",
+      "condition": "(L:A32NX_ACP1_TX_HF1, Bool)",
+      "status": "unverified",
+      "source": "Trainer-authored"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.acp1/acp1.txhf1.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

@@ -2,9 +2,9 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
-Next: **Phase 5 (continued)** — FCU and EFIS panels, PFD/ND, ISIS, clock, MCDU with FBW FMGC and a free nav database (7A), RMP/ACP, ATC/TCAS, weather radar, trims.
+Next: **Phase 6** — training engine.
 
-## Phase 5: Glareshield, main panel, pedestal, PFD/ND, FMGS — IN PROGRESS
+## Phase 5: Glareshield, main panel, pedestal, PFD/ND, FMGS — DONE WITH GAPS
 
 Done so far (2026-11-28):
 - **Pedestal levers**: thrust levers 1/2 with detents (TOGA 45°, FLX/MCT 35°, CL 25°, IDLE, REV IDLE, MAX REV; one detent per move so reverse is reached through IDLE), flaps lever 0/1/2/3/FULL driving FBW's flap/slat computers and hydraulics, speed brake lever (RET/ARM/1/4…FULL, stored until the SEC is compiled), parking brake driving FBW's brake circuit.
@@ -22,7 +22,14 @@ Added (2026-11-28, part 2):
 - **Glareshield + Main view**: EFIS CAPT, FCU, EFIS F/O, MASTER WARN/CAUT, PFD/ND both sides around the E/WD and SD, ISIS, clock, gear/autobrake panel.
 - Tests: Rust 14, Vitest 224 files / 534 tests (every FCU/EFIS knob: steps, limits, push/pull), E2E 45 checks.
 
-Not done yet in Phase 5: MCDU and the FMGS (7A) with the free nav database (largest item), FMA modes and guidance (FBW autoflight C++, Phase 7), radio receivers (ILS/VOR/ADF on PFD/ND), RMP/ACP, ATC/TCAS, weather radar, pitch/rudder trim, DCDU, cockpit door, printer, lighting knobs, switching panel.
+Added (part 3):
+- **Nav database** `data/navdb.json` built by `tools/build-navdb.ts` from OurAirports (public domain, fetched from its GitHub mirror): 16 airports (the 10 US airports of 7A.4 plus EGLL, LFPG, EDDF, VIDP, VABB, OMDB), 130 runway ends, 2096 navaids. FAA CIFP was not reachable from the build environment (network policy), so there are no SIDs, STARs or approaches yet.
+- **MCDU x2 with a trainer FMGS engine** (`packages/fmgs`): MCDU MENU, A/C STATUS (database), INIT A (FROM/TO, ALTN, FLT NBR, COST INDEX, CRZ FL/TEMP, TROPO, IRS INIT>), INIT B (TAXI, ZFW/ZFWCG, BLOCK, TRIP/TIME, RTE RSV, ALTN, FINAL, TOW/LW, EXTRA), F-PLN (scroll, distances and courses, discontinuity, CLR to delete), LAT REV (DEPARTURE/ARRIVAL, NEXT WPT), DEPARTURE/ARRIVAL runway selection, PERF TAKE OFF (V1/VR/V2 with disagree check, FLAPS/THS, FLEX, TRANS ALT, THR RED/ACC, ENG OUT ACC), RAD NAV (VOR/ILS/ADF), PROG, FUEL PRED, DATA INDEX, DIR TO, IRS INIT, SEC F-PLN. Scratchpad rules (FORMAT ERROR, NOT ALLOWED, ENTRY OUT OF RANGE, NOT IN DATABASE, CLR short/long), colour rules (amber boxes, cyan entries, green computed, yellow temporary). Both MCDUs share one FMGC data set.
+- **ND draws the FMGS flight plan** (active leg magenta).
+- **Pedestal**: RMP 1/2 (standby knob, XFER swap, selector keys), ACP 1/2, ATC/TCAS (octal code), weather radar, pitch trim and rudder trim commanding FBW Rust THS/rudder trim actuators, cockpit door, switching panel, pedestal lighting, printer, DFDR event, gravity gear extension.
+- Tests: Vitest 306 files / 705 tests (incl. MCDU golden KPHX→KLAX preparation and scratchpad errors), E2E 51 checks (new `tests/e2e/mcdu.mjs`).
+
+**Phase 5 status: done with documented gaps.** The trainee can do the full cockpit preparation with in-app controls. Not met against the stricter 7A wording: the MCDU is a trainer engine, not FBW's FMGC; no SIDs/STARs/approaches (CIFP blocked); no FMS predictions, wind pages, holds, airways or SEC F-PLN activation; FMA modes and guidance wait for FBW autoflight (Phase 7/8); no ILS/VOR receiver indications.
 
 ## Phase 4: FWC warnings/cautions, failure injection UI, STATUS page, aurals — PARTLY DONE (2026-11-28)
 

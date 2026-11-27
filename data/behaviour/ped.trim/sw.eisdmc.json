@@ -1,0 +1,52 @@
+{
+  "id": "sw.eisdmc",
+  "panel": "ped.trim",
+  "label": "EIS DMC",
+  "positions": [
+    "CAPT 3",
+    "NORM",
+    "F/O 3"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "CAPT 3": {
+      "EIS_DMC_SWITCHING_KNOB": 0
+    },
+    "NORM": {
+      "EIS_DMC_SWITCHING_KNOB": 1
+    },
+    "F/O 3": {
+      "EIS_DMC_SWITCHING_KNOB": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.trim/sw.eisdmc.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

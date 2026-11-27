@@ -1,0 +1,52 @@
+{
+  "id": "sw.ecamndxfr",
+  "panel": "ped.trim",
+  "label": "ECAM/ND XFR",
+  "positions": [
+    "CAPT",
+    "NORM",
+    "F/O"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "CAPT": {
+      "ECAM_ND_XFR_SWITCHING_KNOB": 0
+    },
+    "NORM": {
+      "ECAM_ND_XFR_SWITCHING_KNOB": 1
+    },
+    "F/O": {
+      "ECAM_ND_XFR_SWITCHING_KNOB": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.trim/sw.ecamndxfr.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

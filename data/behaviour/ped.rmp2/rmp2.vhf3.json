@@ -1,0 +1,59 @@
+{
+  "id": "rmp2.vhf3",
+  "panel": "ped.rmp2",
+  "label": "VHF3",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "▬": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "OFF": {
+      "RMP_2_SEL_VHF3": 0
+    },
+    "ON": {
+      "RMP_2_SEL_VHF3": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "▬",
+      "colour": "green",
+      "condition": "(L:A32NX_RMP_2_SEL_VHF3, Bool)",
+      "status": "unverified",
+      "source": "Trainer-authored"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.rmp2/rmp2.vhf3.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

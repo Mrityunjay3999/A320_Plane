@@ -1,0 +1,51 @@
+{
+  "id": "tcas.mode",
+  "panel": "ped.atc",
+  "label": "TCAS",
+  "positions": [
+    "STBY",
+    "TA",
+    "TA/RA"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "STBY": {
+      "TCAS_MODE": 0
+    },
+    "TA": {
+      "TCAS_MODE": 1
+    },
+    "TA/RA": {
+      "TCAS_MODE": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "TCAS STBY memo (PseudoFWC 0000320) in flight.",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.atc/tcas.mode.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/"
+  ],
+  "unverified": [
+    "controlPower",
+    "source",
+    "systemEffects"
+  ]
+}

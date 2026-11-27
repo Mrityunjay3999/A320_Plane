@@ -1,0 +1,52 @@
+{
+  "id": "acp2.intrad",
+  "panel": "ped.acp2",
+  "label": "INT/RAD",
+  "positions": [
+    "INT",
+    "NEUTRAL",
+    "RAD"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "INT": {
+      "ACP2_INT_RAD": 0
+    },
+    "NEUTRAL": {
+      "ACP2_INT_RAD": 1
+    },
+    "RAD": {
+      "ACP2_INT_RAD": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.acp2/acp2.intrad.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

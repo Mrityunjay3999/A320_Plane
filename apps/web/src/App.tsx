@@ -5,6 +5,7 @@ import { Instructor } from './components/Instructor';
 import { OverheadView } from './components/OverheadView';
 import { EcamProvider, EcamView, Ewd, Sd, WarningPanel } from './components/Ecam';
 import { Clock, Isis, Nd, Pfd } from './components/Instruments';
+import { Mcdu } from './components/Mcdu';
 import { useReady } from './sim';
 import { setSound } from './sound';
 
@@ -41,7 +42,7 @@ function Shell() {
         {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="main" label="Main panel: gear, autobrake, brakes" /><OverheadView area="pedestal" label="Pedestal" /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
         {ready && view === 'ecam' && <EcamView />}
-        {ready && view === 'ped' && <><OverheadView area="pedestal" label="Pedestal" /><div className="placeholder">Engine panel, thrust levers, flaps, speed brake and parking brake built. MCDU, RMP/ACP, ATC/TCAS, weather radar and trims are the next Phase 5 items.</div></>}
+        {ready && view === 'ped' && <><div className="pedestal-mcdus"><Mcdu side={1} /><Mcdu side={2} /></div><OverheadView area="pedestal" label="Pedestal" /></>}
         {ready && view === 'glare' && (
           <div className="mainview">
             <OverheadView area="glareshield" label="Glareshield" />

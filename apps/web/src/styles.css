@@ -222,3 +222,18 @@ footer { padding: 8px 16px; font-size: 12px; color: var(--muted); background: va
 .clock-btns { display: flex; flex-wrap: wrap; gap: 4px; }
 .clock-btns button { min-height: 44px; flex: 1; background: #2b2f34; border: 1px solid #000; border-radius: 4px; cursor: pointer; font-size: 11px; }
 .clock-btns button.on { background: #1f4f7a; }
+
+.mcdu { background: #2b2f34; border: 3px solid #121416; border-radius: 10px; padding: 10px; display: grid; gap: 8px; max-width: 520px; outline-offset: 3px; }
+.mcdu-screen-row { display: grid; grid-template-columns: 40px 1fr 40px; gap: 4px; align-items: stretch; }
+.mcdu-lsk { display: grid; grid-template-rows: repeat(6, 1fr); padding: 34px 0 30px; gap: 4px; }
+.mcdu-lsk button { min-height: 32px; background: #1b1d20; border: 1px solid #000; border-radius: 3px; color: #aaa; cursor: pointer; }
+.mcdu-screen { width: 100%; height: auto; font-family: 'B612', monospace; font-size: 22px; border: 2px solid #000; }
+.m-white { fill: #f0f0f0; } .m-cyan { fill: #00e0ff; } .m-green { fill: #13e25a; } .m-amber { fill: #ffa200; } .m-magenta { fill: #ff50ff; } .m-yellow { fill: #ffee00; }
+.m-small { font-size: 17px; }
+.mcdu-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.mcdu-keys button, .mcdu-num button, .mcdu-alpha button { min-height: 44px; background: #1b1d20; border: 1px solid #000; border-radius: 4px; color: #e6e6e6; font-size: 11px; cursor: pointer; }
+.mcdu-keypads { display: grid; grid-template-columns: 1fr 1.7fr; gap: 8px; }
+.mcdu-num { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.mcdu-alpha { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.pedestal-mcdus { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 520px)); gap: 12px; }
+.route-line { fill: none; stroke: #13e25a; stroke-width: 3; } .route-active { stroke: #ff50ff; stroke-width: 3; } .wpt { fill: none; stroke: #13e25a; stroke-width: 2; } .wpt-active { fill: none; stroke: #ff50ff; stroke-width: 2; }

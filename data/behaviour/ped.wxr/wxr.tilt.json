@@ -1,0 +1,60 @@
+{
+  "id": "wxr.tilt",
+  "panel": "ped.wxr",
+  "label": "TILT",
+  "positions": [
+    "-15",
+    "-5",
+    "0",
+    "+5",
+    "+15"
+  ],
+  "mechanics": {
+    "kind": "knob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "0": {
+      "WXR_TILT": 0
+    },
+    "-15": {
+      "WXR_TILT": -15
+    },
+    "-5": {
+      "WXR_TILT": -5
+    },
+    "+5": {
+      "WXR_TILT": 5
+    },
+    "+15": {
+      "WXR_TILT": 15
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.wxr/wxr.tilt.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

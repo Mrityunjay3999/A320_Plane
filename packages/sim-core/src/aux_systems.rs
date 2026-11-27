@@ -90,6 +90,19 @@ impl AuxSystems {
             self.put("APU_ON_FIRE", if fire { 1. } else { 0. });
         }
 
+        // --- RMP transfer (trainer): XFER swaps active and standby frequencies on press.
+        for n in [1, 2] {
+            let pressed = self.g(&format!("RMP_{n}_XFER")) > 0.5;
+            let was = self.g(&format!("RMP_{n}_XFER_LATCH")) > 0.5;
+            if pressed && !was {
+                let a = self.vars.get(&format!("RMP_{n}_ACTIVE_FREQ")).copied().unwrap_or(121.5);
+                let sb = self.vars.get(&format!("RMP_{n}_STBY_FREQ")).copied().unwrap_or(122.8);
+                self.put(&format!("RMP_{n}_ACTIVE_FREQ"), sb);
+                self.put(&format!("RMP_{n}_STBY_FREQ"), a);
+            }
+            self.put(&format!("RMP_{n}_XFER_LATCH"), if pressed { 1. } else { 0. });
+        }
+
         // --- Fuel pumps ------------------------------------------------------
         // FBW Rust fuel reads MSFS `FUELSYSTEM PUMP ACTIVE:n` (a320_systems_wasm
         // provides_aircraft_variable_range 1..=7). In MSFS the pump is active when

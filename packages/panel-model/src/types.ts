@@ -64,7 +64,7 @@ export interface ControlDef {
   lights?: Legend[];
   display?: { simVar: string; format: string; power: string; source: string };
   /** FCU/EFIS knob: turn changes valueVar; push/pull set managedVar (1 = managed/STD, 0 = selected). */
-  knob?: { valueVar: string; managedVar?: string; min: number; max: number; step: number; bigStepVar?: string; bigStep?: number; wrap?: boolean; format: 'spd' | 'hdg' | 'alt' | 'vs' | 'qnh'; pushSetsValue?: number };
+  knob?: { valueVar: string; managedVar?: string; min: number; max: number; step: number; bigStepVar?: string; bigStep?: number; wrap?: boolean; format: 'spd' | 'hdg' | 'alt' | 'vs' | 'qnh' | 'mhz' | 'xpdr'; pushSetsValue?: number };
   description: string;
   docPage: string;
   docHeading?: string;

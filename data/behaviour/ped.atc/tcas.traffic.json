@@ -1,0 +1,56 @@
+{
+  "id": "tcas.traffic",
+  "panel": "ped.atc",
+  "label": "TRAFFIC",
+  "positions": [
+    "THRT",
+    "ALL",
+    "ABV",
+    "BLW"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "THRT": {
+      "TCAS_TRAFFIC": 0
+    },
+    "ALL": {
+      "TCAS_TRAFFIC": 1
+    },
+    "ABV": {
+      "TCAS_TRAFFIC": 2
+    },
+    "BLW": {
+      "TCAS_TRAFFIC": 3
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.atc/tcas.traffic.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

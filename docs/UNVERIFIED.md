@@ -32,10 +32,13 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | FCU behaviour | FBW FCU/autoflight is C++ (fbw_a320), compiled in Phase 7. Trainer FCU stores selections and shows managed/selected states; power-up state (managed SPD/HDG/ALT, ALT 5000) and pb lights are trainer-authored | Unverified |
 | Display unit power (PFD CAPT AC ESS, ND CAPT AC 1, PFD/ND F/O AC 2, ISIS/clock DC ESS or HOT 1) | Trainer assumption; FBW gives E/WD AC ESS and SD AC 2 only (those two are sourced) | Unverified |
 | ISIS data | Approximated with ADIRU 3 words (the real ISIS has its own sensors) | Simplification |
+| FMGS / MCDU | Trainer engine (packages/fmgs), not FBW's FMGC (needs the MSFS avionics framework). Page layouts and rules follow public descriptions; fuel predictions are simple approximations | Unverified |
+| Nav database procedures | No SIDs/STARs/approaches: FAA CIFP not reachable from the build environment | Gap |
+| Pitch/rudder trim routing | Trim controls write the THS / rudder trim commands that FBW's ELAC/FAC (C++) normally send | Unverified |
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
 
 <!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->
-## Controls with unverified fields (213 of 219)
+## Controls with unverified fields (294 of 300)
 
 | Control | Panel | Implementation | Unverified fields |
 |---|---|---|---|
@@ -252,5 +255,86 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | F/O ND RANGE (`efis.range2`) | glare.efis.r | fbw-rust | ecam |
 | ADF/VOR 1 (`efis.navaid1_2`) | glare.efis.r | stored-only | controlPower, ecam, source, systemEffects |
 | ADF/VOR 2 (`efis.navaid2_2`) | glare.efis.r | stored-only | controlPower, ecam, source, systemEffects |
+| RMP 1 ACTIVE (`rmp1.active`) | ped.rmp1 | stored-only | controlPower, ecam, lightPower, source, systemEffects |
+| RMP 1 STBY/CRS (`rmp1.standby`) | ped.rmp1 | stored-only | controlPower, ecam, positions, source, systemEffects |
+| XFER (`rmp1.xfer`) | ped.rmp1 | stored-only | controlPower, ecam, source, systemEffects |
+| VHF1 (`rmp1.vhf1`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF2 (`rmp1.vhf2`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF3 (`rmp1.vhf3`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF1 (`rmp1.hf1`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF2 (`rmp1.hf2`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| AM (`rmp1.am`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| NAV (`rmp1.nav`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VOR (`rmp1.vor`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ILS (`rmp1.ils`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| MLS (`rmp1.mls`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ADF (`rmp1.adf`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| BFO (`rmp1.bfo`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ON/OFF (`rmp1.onoff`) | ped.rmp1 | stored-only | controlPower, ecam, source, systemEffects |
+| SEL (`rmp1.sel`) | ped.rmp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| RMP 2 ACTIVE (`rmp2.active`) | ped.rmp2 | stored-only | controlPower, ecam, lightPower, source, systemEffects |
+| RMP 2 STBY/CRS (`rmp2.standby`) | ped.rmp2 | stored-only | controlPower, ecam, positions, source, systemEffects |
+| XFER (`rmp2.xfer`) | ped.rmp2 | stored-only | controlPower, ecam, source, systemEffects |
+| VHF1 (`rmp2.vhf1`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF2 (`rmp2.vhf2`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF3 (`rmp2.vhf3`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF1 (`rmp2.hf1`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF2 (`rmp2.hf2`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| AM (`rmp2.am`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| NAV (`rmp2.nav`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VOR (`rmp2.vor`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ILS (`rmp2.ils`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| MLS (`rmp2.mls`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ADF (`rmp2.adf`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| BFO (`rmp2.bfo`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ON/OFF (`rmp2.onoff`) | ped.rmp2 | stored-only | controlPower, ecam, source, systemEffects |
+| SEL (`rmp2.sel`) | ped.rmp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF1 (`acp1.txvhf1`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF2 (`acp1.txvhf2`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF3 (`acp1.txvhf3`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF1 (`acp1.txhf1`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF2 (`acp1.txhf2`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| INT (`acp1.txint`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| CAB (`acp1.txcab`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| PA (`acp1.txpa`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| INT/RAD (`acp1.intrad`) | ped.acp1 | stored-only | controlPower, ecam, source, systemEffects |
+| VOICE (`acp1.voice`) | ped.acp1 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| RESET (`acp1.reset`) | ped.acp1 | stored-only | controlPower, ecam, source, systemEffects |
+| VHF1 (`acp2.txvhf1`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF2 (`acp2.txvhf2`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VHF3 (`acp2.txvhf3`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF1 (`acp2.txhf1`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| HF2 (`acp2.txhf2`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| INT (`acp2.txint`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| CAB (`acp2.txcab`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| PA (`acp2.txpa`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| INT/RAD (`acp2.intrad`) | ped.acp2 | stored-only | controlPower, ecam, source, systemEffects |
+| VOICE (`acp2.voice`) | ped.acp2 | stored-only | controlPower, ecam, lights, source, systemEffects |
+| RESET (`acp2.reset`) | ped.acp2 | stored-only | controlPower, ecam, source, systemEffects |
+| XPDR CODE (`atc.code`) | ped.atc | stored-only | controlPower, ecam, positions, source, systemEffects |
+| XPDR (`atc.mode`) | ped.atc | stored-only | controlPower, ecam, source, systemEffects |
+| ALT RPTG (`atc.altrptg`) | ped.atc | stored-only | controlPower, ecam, source, systemEffects |
+| ATC SYS (`atc.sys`) | ped.atc | stored-only | controlPower, ecam, source, systemEffects |
+| IDENT (`atc.ident`) | ped.atc | stored-only | controlPower, ecam, source, systemEffects |
+| TCAS (`tcas.mode`) | ped.atc | stored-only | controlPower, source, systemEffects |
+| TRAFFIC (`tcas.traffic`) | ped.atc | stored-only | controlPower, ecam, source, systemEffects |
+| WX SYS (`wxr.sys`) | ped.wxr | stored-only | controlPower, ecam, source, systemEffects |
+| PWS (`wxr.pws`) | ped.wxr | stored-only | controlPower, source, systemEffects |
+| MODE (`wxr.mode`) | ped.wxr | stored-only | controlPower, ecam, source, systemEffects |
+| GAIN (`wxr.gain`) | ped.wxr | stored-only | controlPower, ecam, source, systemEffects |
+| TILT (`wxr.tilt`) | ped.wxr | stored-only | controlPower, ecam, source, systemEffects |
+| MULTISCAN (`wxr.multiscan`) | ped.wxr | stored-only | controlPower, ecam, source, systemEffects |
+| PITCH TRIM (`trim.pitch`) | ped.trim | fbw-rust | ecam, positions, systemEffects |
+| RUD TRIM (`trim.rudder`) | ped.trim | fbw-rust | ecam, positions, systemEffects |
+| COCKPIT DOOR (`door.switch`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| ATT HDG (`sw.atthdg`) | ped.trim | stored-only | controlPower, source, systemEffects |
+| AIR DATA (`sw.airdata`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| EIS DMC (`sw.eisdmc`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| ECAM/ND XFR (`sw.ecamndxfr`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| PED FLOOD (`lt.flood`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| PED INTEG LT (`lt.integ`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| DFDR EVENT (`dfdr.event`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| PRINTER FEED (`printer.feed`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
+| GRAVITY GEAR EXTN (`gravgear`) | ped.trim | fbw-rust | ecam |
 
 <!-- END GENERATED CONTROLS -->

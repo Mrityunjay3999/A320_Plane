@@ -1,0 +1,39 @@
+{
+  "id": "atc.code",
+  "panel": "ped.atc",
+  "label": "XPDR CODE",
+  "positions": [],
+  "mechanics": {
+    "kind": "fcuKnob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {},
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.atc/atc.code.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "positions",
+    "source",
+    "systemEffects"
+  ]
+}

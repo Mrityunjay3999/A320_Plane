@@ -1,0 +1,52 @@
+{
+  "id": "door.switch",
+  "panel": "ped.trim",
+  "label": "COCKPIT DOOR",
+  "positions": [
+    "UNLOCK",
+    "NORM",
+    "LOCK"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": 1
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "UNLOCK": {
+      "COCKPIT_DOOR_LOCKED": 0
+    },
+    "NORM": {
+      "COCKPIT_DOOR_LOCKED": 1
+    },
+    "LOCK": {
+      "COCKPIT_DOOR_LOCKED": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.trim/door.switch.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/cockpit-door/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

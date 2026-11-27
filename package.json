@@ -20,7 +20,7 @@
     "build:data": "tsx tools/build-panels.ts && tsx tools/gen-failures.ts && tsx tools/extract-ecam.ts",
     "extract:panels": "tsx tools/extract-panels.ts ovhd",
     "audit:coverage": "tsx tools/audit-coverage.ts",
-    "e2e": "node tests/e2e/cold-dark-to-extpwr.mjs && node tests/e2e/engine-start.mjs && node tests/e2e/fire-drill.mjs"
+    "e2e": "node tests/e2e/cold-dark-to-extpwr.mjs && node tests/e2e/engine-start.mjs && node tests/e2e/fire-drill.mjs && node tests/e2e/mcdu.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

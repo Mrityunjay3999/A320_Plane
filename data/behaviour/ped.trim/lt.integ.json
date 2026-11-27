@@ -1,0 +1,52 @@
+{
+  "id": "lt.integ",
+  "panel": "ped.trim",
+  "label": "PED INTEG LT",
+  "positions": [
+    "OFF",
+    "MID",
+    "BRT"
+  ],
+  "mechanics": {
+    "kind": "knob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "OFF": {
+      "LIGHT POTENTIOMETER:85": 0
+    },
+    "MID": {
+      "LIGHT POTENTIOMETER:85": 50
+    },
+    "BRT": {
+      "LIGHT POTENTIOMETER:85": 100
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.trim/lt.integ.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/lighting-capt/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

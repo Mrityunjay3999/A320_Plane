@@ -125,8 +125,8 @@ export function runControlSpec(id: string) {
       });
     }
     if (c.display) {
-      it('display shows its variable only when powered', () => {
-        const r = new Rig();
+      it('display shows its variable when its supply is powered', () => {
+        const r = new Rig().preset('extPwr');
         expect(legendState({ text: '', color: 'white', code: '1', power: c.display!.power, source: '', status: 'verified', noAnnTest: true }, r.get)).toBe(1);
         expect(Number.isFinite(r.get(c.display!.simVar))).toBe(true);
         r.free();
@@ -143,7 +143,7 @@ export function runControlSpec(id: string) {
         expect(after).not.toBe(before);
         expect(after).toBeGreaterThanOrEqual(k.min);
         expect(after).toBeLessThanOrEqual(k.max);
-        for (let i = 0; i < 2000; i++) operate(c, r, { type: 'turn', steps: 1 });
+        for (let i = 0; i < 8000; i++) operate(c, r, { type: 'turn', steps: 1 });
         r.wait(100);
         if (!k.wrap) expect(r.get(k.valueVar)).toBe(k.max);
         if (k.managedVar) {

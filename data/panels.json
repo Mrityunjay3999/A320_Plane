@@ -705,6 +705,191 @@
      "efis.navaid2_2"
     ]
    ]
+  },
+  {
+   "id": "ped.rmp1",
+   "title": "RMP 1",
+   "area": "pedestal",
+   "docPage": "pedestal/rmp",
+   "grid": {
+    "col": 1,
+    "row": 3
+   },
+   "rows": [
+    [
+     "rmp1.active",
+     "rmp1.standby",
+     "rmp1.xfer"
+    ],
+    [
+     "rmp1.vhf1",
+     "rmp1.vhf2",
+     "rmp1.vhf3",
+     "rmp1.hf1",
+     "rmp1.hf2",
+     "rmp1.am",
+     "rmp1.nav",
+     "rmp1.vor",
+     "rmp1.ils",
+     "rmp1.mls",
+     "rmp1.adf",
+     "rmp1.bfo",
+     "rmp1.onoff",
+     "rmp1.sel"
+    ]
+   ]
+  },
+  {
+   "id": "ped.rmp2",
+   "title": "RMP 2",
+   "area": "pedestal",
+   "docPage": "pedestal/rmp",
+   "grid": {
+    "col": 2,
+    "row": 3
+   },
+   "rows": [
+    [
+     "rmp2.active",
+     "rmp2.standby",
+     "rmp2.xfer"
+    ],
+    [
+     "rmp2.vhf1",
+     "rmp2.vhf2",
+     "rmp2.vhf3",
+     "rmp2.hf1",
+     "rmp2.hf2",
+     "rmp2.am",
+     "rmp2.nav",
+     "rmp2.vor",
+     "rmp2.ils",
+     "rmp2.mls",
+     "rmp2.adf",
+     "rmp2.bfo",
+     "rmp2.onoff",
+     "rmp2.sel"
+    ]
+   ]
+  },
+  {
+   "id": "ped.acp1",
+   "title": "ACP 1",
+   "area": "pedestal",
+   "docPage": "pedestal/console",
+   "grid": {
+    "col": 1,
+    "row": 4
+   },
+   "rows": [
+    [
+     "acp1.txvhf1",
+     "acp1.txvhf2",
+     "acp1.txvhf3",
+     "acp1.txhf1",
+     "acp1.txhf2",
+     "acp1.txint",
+     "acp1.txcab",
+     "acp1.txpa",
+     "acp1.intrad",
+     "acp1.voice",
+     "acp1.reset"
+    ]
+   ]
+  },
+  {
+   "id": "ped.acp2",
+   "title": "ACP 2",
+   "area": "pedestal",
+   "docPage": "pedestal/console",
+   "grid": {
+    "col": 2,
+    "row": 4
+   },
+   "rows": [
+    [
+     "acp2.txvhf1",
+     "acp2.txvhf2",
+     "acp2.txvhf3",
+     "acp2.txhf1",
+     "acp2.txhf2",
+     "acp2.txint",
+     "acp2.txcab",
+     "acp2.txpa",
+     "acp2.intrad",
+     "acp2.voice",
+     "acp2.reset"
+    ]
+   ]
+  },
+  {
+   "id": "ped.atc",
+   "title": "ATC / TCAS",
+   "area": "pedestal",
+   "docPage": "pedestal/atc-tcas",
+   "grid": {
+    "col": 1,
+    "row": 5
+   },
+   "rows": [
+    [
+     "atc.code",
+     "atc.mode",
+     "atc.altrptg",
+     "atc.sys",
+     "atc.ident",
+     "tcas.mode",
+     "tcas.traffic"
+    ]
+   ]
+  },
+  {
+   "id": "ped.wxr",
+   "title": "WEATHER RADAR",
+   "area": "pedestal",
+   "docPage": "pedestal/radar",
+   "grid": {
+    "col": 2,
+    "row": 5
+   },
+   "rows": [
+    [
+     "wxr.sys",
+     "wxr.pws",
+     "wxr.mode",
+     "wxr.gain",
+     "wxr.tilt",
+     "wxr.multiscan"
+    ]
+   ]
+  },
+  {
+   "id": "ped.trim",
+   "title": "TRIM / DOOR / SWITCHING",
+   "area": "pedestal",
+   "docPage": "pedestal/rudder-trim",
+   "grid": {
+    "col": 1,
+    "row": 6
+   },
+   "rows": [
+    [
+     "trim.pitch",
+     "trim.rudder",
+     "door.switch",
+     "sw.atthdg",
+     "sw.airdata",
+     "sw.eisdmc",
+     "sw.ecamndxfr"
+    ],
+    [
+     "lt.flood",
+     "lt.integ",
+     "dfdr.event",
+     "printer.feed",
+     "gravgear"
+    ]
+   ]
   }
  ],
  "controls": [
@@ -12501,6 +12686,3493 @@
     "ecam",
     "source",
     "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.active",
+   "panel": "ped.rmp1",
+   "label": "RMP 1 ACTIVE",
+   "kind": "display",
+   "positions": [],
+   "display": {
+    "simVar": "RMP_1_ACTIVE_FREQ",
+    "format": "mhz",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer"
+   },
+   "description": "Active frequency of the selected radio.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.standby",
+   "panel": "ped.rmp1",
+   "label": "RMP 1 STBY/CRS",
+   "kind": "fcuKnob",
+   "simVar": "RMP_1_STBY_FREQ",
+   "positions": [],
+   "initial": 122.8,
+   "knob": {
+    "valueVar": "RMP_1_STBY_FREQ",
+    "min": 118,
+    "max": 136.975,
+    "step": 0.025,
+    "format": "mhz"
+   },
+   "description": "Standby frequency / course knob: turn to set the standby frequency (25 kHz steps here; outer ring 1 MHz on the aircraft).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.xfer",
+   "panel": "ped.rmp1",
+   "label": "XFER",
+   "kind": "pb",
+   "simVar": "RMP_1_XFER",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Transfers the standby frequency to active and the active to standby.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.vhf1",
+   "panel": "ped.rmp1",
+   "label": "VHF1",
+   "kind": "pb",
+   "simVar": "RMP_1_SEL_VHF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_SEL_VHF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects VHF1 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.vhf2",
+   "panel": "ped.rmp1",
+   "label": "VHF2",
+   "kind": "pb",
+   "simVar": "RMP_1_SEL_VHF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_SEL_VHF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects VHF2 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.vhf3",
+   "panel": "ped.rmp1",
+   "label": "VHF3",
+   "kind": "pb",
+   "simVar": "RMP_1_SEL_VHF3",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_SEL_VHF3, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects VHF3 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.hf1",
+   "panel": "ped.rmp1",
+   "label": "HF1",
+   "kind": "pb",
+   "simVar": "RMP_1_SEL_HF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_SEL_HF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects HF1 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.hf2",
+   "panel": "ped.rmp1",
+   "label": "HF2",
+   "kind": "pb",
+   "simVar": "RMP_1_SEL_HF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_SEL_HF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects HF2 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.am",
+   "panel": "ped.rmp1",
+   "label": "AM",
+   "kind": "pb",
+   "simVar": "RMP_1_SEL_AM",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_SEL_AM, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects AM for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.nav",
+   "panel": "ped.rmp1",
+   "label": "NAV",
+   "kind": "pb",
+   "simVar": "RMP_1_NAV",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_NAV, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Guarded NAV key: allows back-up radio navigation tuning from the RMP when both FMGCs have failed.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.vor",
+   "panel": "ped.rmp1",
+   "label": "VOR",
+   "kind": "pb",
+   "simVar": "RMP_1_VOR",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_VOR, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the VOR receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.ils",
+   "panel": "ped.rmp1",
+   "label": "ILS",
+   "kind": "pb",
+   "simVar": "RMP_1_ILS",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_ILS, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the ILS receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.mls",
+   "panel": "ped.rmp1",
+   "label": "MLS",
+   "kind": "pb",
+   "simVar": "RMP_1_MLS",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_MLS, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the MLS receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.adf",
+   "panel": "ped.rmp1",
+   "label": "ADF",
+   "kind": "pb",
+   "simVar": "RMP_1_ADF",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_ADF, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the ADF receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.bfo",
+   "panel": "ped.rmp1",
+   "label": "BFO",
+   "kind": "pb",
+   "simVar": "RMP_1_BFO",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_1_BFO, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the BFO receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.onoff",
+   "panel": "ped.rmp1",
+   "label": "ON/OFF",
+   "kind": "toggle",
+   "simVar": "RMP_1_ON",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "description": "Switches the radio management panel on or off.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp1.sel",
+   "panel": "ped.rmp1",
+   "label": "SEL",
+   "kind": "annunciator",
+   "positions": [],
+   "upper": {
+    "text": "SEL",
+    "color": "white",
+    "code": "0",
+    "power": "1",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Lights when a radio normally tuned by one RMP is tuned by another.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.active",
+   "panel": "ped.rmp2",
+   "label": "RMP 2 ACTIVE",
+   "kind": "display",
+   "positions": [],
+   "display": {
+    "simVar": "RMP_2_ACTIVE_FREQ",
+    "format": "mhz",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer"
+   },
+   "description": "Active frequency of the selected radio.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.standby",
+   "panel": "ped.rmp2",
+   "label": "RMP 2 STBY/CRS",
+   "kind": "fcuKnob",
+   "simVar": "RMP_2_STBY_FREQ",
+   "positions": [],
+   "initial": 122.8,
+   "knob": {
+    "valueVar": "RMP_2_STBY_FREQ",
+    "min": 118,
+    "max": 136.975,
+    "step": 0.025,
+    "format": "mhz"
+   },
+   "description": "Standby frequency / course knob: turn to set the standby frequency (25 kHz steps here; outer ring 1 MHz on the aircraft).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.xfer",
+   "panel": "ped.rmp2",
+   "label": "XFER",
+   "kind": "pb",
+   "simVar": "RMP_2_XFER",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Transfers the standby frequency to active and the active to standby.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.vhf1",
+   "panel": "ped.rmp2",
+   "label": "VHF1",
+   "kind": "pb",
+   "simVar": "RMP_2_SEL_VHF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_SEL_VHF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects VHF1 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.vhf2",
+   "panel": "ped.rmp2",
+   "label": "VHF2",
+   "kind": "pb",
+   "simVar": "RMP_2_SEL_VHF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_SEL_VHF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects VHF2 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.vhf3",
+   "panel": "ped.rmp2",
+   "label": "VHF3",
+   "kind": "pb",
+   "simVar": "RMP_2_SEL_VHF3",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_SEL_VHF3, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects VHF3 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.hf1",
+   "panel": "ped.rmp2",
+   "label": "HF1",
+   "kind": "pb",
+   "simVar": "RMP_2_SEL_HF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_SEL_HF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects HF1 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.hf2",
+   "panel": "ped.rmp2",
+   "label": "HF2",
+   "kind": "pb",
+   "simVar": "RMP_2_SEL_HF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_SEL_HF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects HF2 for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.am",
+   "panel": "ped.rmp2",
+   "label": "AM",
+   "kind": "pb",
+   "simVar": "RMP_2_SEL_AM",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_SEL_AM, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Selects AM for tuning on this RMP.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.nav",
+   "panel": "ped.rmp2",
+   "label": "NAV",
+   "kind": "pb",
+   "simVar": "RMP_2_NAV",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_NAV, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Guarded NAV key: allows back-up radio navigation tuning from the RMP when both FMGCs have failed.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.vor",
+   "panel": "ped.rmp2",
+   "label": "VOR",
+   "kind": "pb",
+   "simVar": "RMP_2_VOR",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_VOR, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the VOR receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.ils",
+   "panel": "ped.rmp2",
+   "label": "ILS",
+   "kind": "pb",
+   "simVar": "RMP_2_ILS",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_ILS, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the ILS receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.mls",
+   "panel": "ped.rmp2",
+   "label": "MLS",
+   "kind": "pb",
+   "simVar": "RMP_2_MLS",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_MLS, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the MLS receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.adf",
+   "panel": "ped.rmp2",
+   "label": "ADF",
+   "kind": "pb",
+   "simVar": "RMP_2_ADF",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_ADF, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the ADF receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.bfo",
+   "panel": "ped.rmp2",
+   "label": "BFO",
+   "kind": "pb",
+   "simVar": "RMP_2_BFO",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_RMP_2_BFO, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Back-up tuning of the BFO receiver (with NAV selected).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.onoff",
+   "panel": "ped.rmp2",
+   "label": "ON/OFF",
+   "kind": "toggle",
+   "simVar": "RMP_2_ON",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "description": "Switches the radio management panel on or off.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "rmp2.sel",
+   "panel": "ped.rmp2",
+   "label": "SEL",
+   "kind": "annunciator",
+   "positions": [],
+   "upper": {
+    "text": "SEL",
+    "color": "white",
+    "code": "0",
+    "power": "1",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Lights when a radio normally tuned by one RMP is tuned by another.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txvhf1",
+   "panel": "ped.acp1",
+   "label": "VHF1",
+   "kind": "pb",
+   "simVar": "ACP1_TX_VHF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_VHF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects VHF1 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txvhf2",
+   "panel": "ped.acp1",
+   "label": "VHF2",
+   "kind": "pb",
+   "simVar": "ACP1_TX_VHF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_VHF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects VHF2 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txvhf3",
+   "panel": "ped.acp1",
+   "label": "VHF3",
+   "kind": "pb",
+   "simVar": "ACP1_TX_VHF3",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_VHF3, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects VHF3 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txhf1",
+   "panel": "ped.acp1",
+   "label": "HF1",
+   "kind": "pb",
+   "simVar": "ACP1_TX_HF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_HF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects HF1 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txhf2",
+   "panel": "ped.acp1",
+   "label": "HF2",
+   "kind": "pb",
+   "simVar": "ACP1_TX_HF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_HF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects HF2 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txint",
+   "panel": "ped.acp1",
+   "label": "INT",
+   "kind": "pb",
+   "simVar": "ACP1_TX_INT",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_INT, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects INT for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txcab",
+   "panel": "ped.acp1",
+   "label": "CAB",
+   "kind": "pb",
+   "simVar": "ACP1_TX_CAB",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_CAB, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects CAB for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.txpa",
+   "panel": "ped.acp1",
+   "label": "PA",
+   "kind": "pb",
+   "simVar": "ACP1_TX_PA",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_TX_PA, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects PA for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.intrad",
+   "panel": "ped.acp1",
+   "label": "INT/RAD",
+   "kind": "toggle",
+   "simVar": "ACP1_INT_RAD",
+   "positions": [
+    {
+     "label": "INT",
+     "value": 0
+    },
+    {
+     "label": "NEUTRAL",
+     "value": 1
+    },
+    {
+     "label": "RAD",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Boom/mask microphone keying: INT for interphone, RAD for radio transmission.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.voice",
+   "panel": "ped.acp1",
+   "label": "VOICE",
+   "kind": "pb",
+   "simVar": "ACP1_VOICE",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_ACP1_VOICE, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Filters navaid identification to hear voice messages.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp1.reset",
+   "panel": "ped.acp1",
+   "label": "RESET",
+   "kind": "pb",
+   "simVar": "ACP1_RESET",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Cancels call lights and chimes.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txvhf1",
+   "panel": "ped.acp2",
+   "label": "VHF1",
+   "kind": "pb",
+   "simVar": "ACP2_TX_VHF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_VHF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects VHF1 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txvhf2",
+   "panel": "ped.acp2",
+   "label": "VHF2",
+   "kind": "pb",
+   "simVar": "ACP2_TX_VHF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_VHF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects VHF2 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txvhf3",
+   "panel": "ped.acp2",
+   "label": "VHF3",
+   "kind": "pb",
+   "simVar": "ACP2_TX_VHF3",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_VHF3, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects VHF3 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txhf1",
+   "panel": "ped.acp2",
+   "label": "HF1",
+   "kind": "pb",
+   "simVar": "ACP2_TX_HF1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_HF1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects HF1 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txhf2",
+   "panel": "ped.acp2",
+   "label": "HF2",
+   "kind": "pb",
+   "simVar": "ACP2_TX_HF2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_HF2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects HF2 for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txint",
+   "panel": "ped.acp2",
+   "label": "INT",
+   "kind": "pb",
+   "simVar": "ACP2_TX_INT",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_INT, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects INT for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txcab",
+   "panel": "ped.acp2",
+   "label": "CAB",
+   "kind": "pb",
+   "simVar": "ACP2_TX_CAB",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_CAB, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects CAB for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.txpa",
+   "panel": "ped.acp2",
+   "label": "PA",
+   "kind": "pb",
+   "simVar": "ACP2_TX_PA",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "CALL",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_TX_PA, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Transmission key: selects PA for transmission on this audio control panel.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.intrad",
+   "panel": "ped.acp2",
+   "label": "INT/RAD",
+   "kind": "toggle",
+   "simVar": "ACP2_INT_RAD",
+   "positions": [
+    {
+     "label": "INT",
+     "value": 0
+    },
+    {
+     "label": "NEUTRAL",
+     "value": 1
+    },
+    {
+     "label": "RAD",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Boom/mask microphone keying: INT for interphone, RAD for radio transmission.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.voice",
+   "panel": "ped.acp2",
+   "label": "VOICE",
+   "kind": "pb",
+   "simVar": "ACP2_VOICE",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_ACP2_VOICE, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Filters navaid identification to hear voice messages.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "acp2.reset",
+   "panel": "ped.acp2",
+   "label": "RESET",
+   "kind": "pb",
+   "simVar": "ACP2_RESET",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Cancels call lights and chimes.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "atc.code",
+   "panel": "ped.atc",
+   "label": "XPDR CODE",
+   "kind": "fcuKnob",
+   "simVar": "XPDR_CODE",
+   "positions": [],
+   "initial": 2000,
+   "knob": {
+    "valueVar": "XPDR_CODE",
+    "min": 0,
+    "max": 7777,
+    "step": 1,
+    "format": "xpdr"
+   },
+   "description": "Transponder code (four octal digits, set with the keypad on the aircraft). Turning steps the code here; digits 8 and 9 are skipped.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "atc.mode",
+   "panel": "ped.atc",
+   "label": "XPDR",
+   "kind": "rotary",
+   "simVar": "XPDR_MODE",
+   "positions": [
+    {
+     "label": "STBY",
+     "value": 0
+    },
+    {
+     "label": "AUTO",
+     "value": 1
+    },
+    {
+     "label": "ON",
+     "value": 2
+    }
+   ],
+   "initial": 0,
+   "description": "Transponder mode: STBY, AUTO (replies in flight only) or ON.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "atc.altrptg",
+   "panel": "ped.atc",
+   "label": "ALT RPTG",
+   "kind": "toggle",
+   "simVar": "XPDR_ALT_RPTG",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "description": "Altitude reporting on or off.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "atc.sys",
+   "panel": "ped.atc",
+   "label": "ATC SYS",
+   "kind": "toggle",
+   "simVar": "XPDR_SYS",
+   "positions": [
+    {
+     "label": "1",
+     "value": 1
+    },
+    {
+     "label": "2",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Selects transponder 1 or 2.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "atc.ident",
+   "panel": "ped.atc",
+   "label": "IDENT",
+   "kind": "pb",
+   "simVar": "XPDR_IDENT",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Sends the identification pulse to ATC.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "tcas.mode",
+   "panel": "ped.atc",
+   "label": "TCAS",
+   "kind": "rotary",
+   "simVar": "TCAS_MODE",
+   "positions": [
+    {
+     "label": "STBY",
+     "value": 0
+    },
+    {
+     "label": "TA",
+     "value": 1
+    },
+    {
+     "label": "TA/RA",
+     "value": 2
+    }
+   ],
+   "initial": 0,
+   "description": "TCAS mode: standby, traffic advisories only, or traffic and resolution advisories.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "TCAS STBY memo (PseudoFWC 0000320) in flight.",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "tcas.traffic",
+   "panel": "ped.atc",
+   "label": "TRAFFIC",
+   "kind": "rotary",
+   "simVar": "TCAS_TRAFFIC",
+   "positions": [
+    {
+     "label": "THRT",
+     "value": 0
+    },
+    {
+     "label": "ALL",
+     "value": 1
+    },
+    {
+     "label": "ABV",
+     "value": 2
+    },
+    {
+     "label": "BLW",
+     "value": 3
+    }
+   ],
+   "initial": 1,
+   "description": "Traffic display range on the ND: threat only, all, above or below.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "wxr.sys",
+   "panel": "ped.wxr",
+   "label": "WX SYS",
+   "kind": "toggle",
+   "simVar": "WXR_SYS",
+   "positions": [
+    {
+     "label": "1",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "2",
+     "value": 2
+    }
+   ],
+   "initial": 0,
+   "description": "Weather radar transceiver 1, off or 2.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "wxr.pws",
+   "panel": "ped.wxr",
+   "label": "PWS",
+   "kind": "toggle",
+   "simVar": "WXR_PWS",
+   "positions": [
+    {
+     "label": "AUTO",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 0,
+   "description": "Predictive windshear: AUTO scans for windshear below 1500 ft.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "PRED W/S OFF memo.",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "wxr.mode",
+   "panel": "ped.wxr",
+   "label": "MODE",
+   "kind": "rotary",
+   "simVar": "WXR_MODE",
+   "positions": [
+    {
+     "label": "WX",
+     "value": 0
+    },
+    {
+     "label": "WX+T",
+     "value": 1
+    },
+    {
+     "label": "TURB",
+     "value": 2
+    },
+    {
+     "label": "MAP",
+     "value": 3
+    }
+   ],
+   "initial": 0,
+   "description": "Radar mode: weather, weather plus turbulence, turbulence only, or ground mapping.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "wxr.gain",
+   "panel": "ped.wxr",
+   "label": "GAIN",
+   "kind": "knob",
+   "simVar": "WXR_GAIN",
+   "positions": [
+    {
+     "label": "CAL",
+     "value": 0
+    },
+    {
+     "label": "MID",
+     "value": 50
+    },
+    {
+     "label": "MAX",
+     "value": 100
+    }
+   ],
+   "initial": 0,
+   "description": "Receiver gain; CAL is the calibrated setting.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "wxr.tilt",
+   "panel": "ped.wxr",
+   "label": "TILT",
+   "kind": "knob",
+   "simVar": "WXR_TILT",
+   "positions": [
+    {
+     "label": "-15",
+     "value": -15
+    },
+    {
+     "label": "-5",
+     "value": -5
+    },
+    {
+     "label": "0",
+     "value": 0
+    },
+    {
+     "label": "+5",
+     "value": 5
+    },
+    {
+     "label": "+15",
+     "value": 15
+    }
+   ],
+   "initial": 0,
+   "description": "Antenna tilt in degrees (or AUTO tilt with MULTISCAN).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "wxr.multiscan",
+   "panel": "ped.wxr",
+   "label": "MULTISCAN",
+   "kind": "toggle",
+   "simVar": "WXR_MULTISCAN",
+   "positions": [
+    {
+     "label": "AUTO",
+     "value": 1
+    },
+    {
+     "label": "MAN",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "description": "Automatic multi-tilt scanning.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "trim.pitch",
+   "panel": "ped.trim",
+   "label": "PITCH TRIM",
+   "kind": "knob",
+   "simVar": "THS_1_COMMANDED_POSITION",
+   "positions": [
+    {
+     "label": "DN 4",
+     "value": -4
+    },
+    {
+     "label": "DN 2",
+     "value": -2
+    },
+    {
+     "label": "0",
+     "value": 0
+    },
+    {
+     "label": "UP 2",
+     "value": 2
+    },
+    {
+     "label": "UP 4",
+     "value": 4
+    },
+    {
+     "label": "UP 8",
+     "value": 8
+    },
+    {
+     "label": "UP 13.5",
+     "value": 13.5
+    }
+   ],
+   "initial": 0,
+   "description": "Pitch trim wheels (mechanical THS control) with the take-off trim scale. Turning commands the trimmable horizontal stabiliser; it moves with green or yellow hydraulic pressure.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/thrust-pitch-trim/",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "Writes the THS position command FBW Rust THS actuator reads (normally from the ELAC, C++, Phase 7). UNVERIFIED routing.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs (THS)"
+   ],
+   "unverified": [
+    "ecam",
+    "positions",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "trim.rudder",
+   "panel": "ped.trim",
+   "label": "RUD TRIM",
+   "kind": "knob",
+   "simVar": "RUDDER_TRIM_1_COMMANDED_POSITION",
+   "positions": [
+    {
+     "label": "L 20",
+     "value": -20
+    },
+    {
+     "label": "L 5",
+     "value": -5
+    },
+    {
+     "label": "L 1",
+     "value": -1
+    },
+    {
+     "label": "0",
+     "value": 0
+    },
+    {
+     "label": "R 1",
+     "value": 1
+    },
+    {
+     "label": "R 5",
+     "value": 5
+    },
+    {
+     "label": "R 20",
+     "value": 20
+    }
+   ],
+   "initial": 0,
+   "description": "Rudder trim rotary switch (and RESET): trims the rudder at 1°/s up to 20° each side; the indicator shows the trim position.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rudder-trim/",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "Writes the rudder trim command FBW Rust rudder trim actuator reads (normally from the FAC, C++, Phase 7). UNVERIFIED routing.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-common/src/wasm/systems/systems/src/hydraulic/rudder_trim.rs"
+   ],
+   "unverified": [
+    "ecam",
+    "positions",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "door.switch",
+   "panel": "ped.trim",
+   "label": "COCKPIT DOOR",
+   "kind": "toggle",
+   "simVar": "COCKPIT_DOOR_LOCKED",
+   "positions": [
+    {
+     "label": "UNLOCK",
+     "value": 0
+    },
+    {
+     "label": "NORM",
+     "value": 1
+    },
+    {
+     "label": "LOCK",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "springReturn": 1,
+   "description": "Cockpit door lock: spring-loaded to NORM; UNLOCK opens it (for example after an emergency access request); LOCK keeps it locked and stops emergency access for a time.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/cockpit-door/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "sw.atthdg",
+   "panel": "ped.trim",
+   "label": "ATT HDG",
+   "kind": "rotary",
+   "simVar": "ATT_HDG_SWITCHING_KNOB",
+   "positions": [
+    {
+     "label": "CAPT 3",
+     "value": 0
+    },
+    {
+     "label": "NORM",
+     "value": 1
+    },
+    {
+     "label": "F/O 3",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Replaces IR 1 (CAPT 3) or IR 2 (F/O 3) by IR 3 for the displays.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "SWITCHING PNL memo.",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "sw.airdata",
+   "panel": "ped.trim",
+   "label": "AIR DATA",
+   "kind": "rotary",
+   "simVar": "AIR_DATA_SWITCHING_KNOB",
+   "positions": [
+    {
+     "label": "CAPT 3",
+     "value": 0
+    },
+    {
+     "label": "NORM",
+     "value": 1
+    },
+    {
+     "label": "F/O 3",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Replaces ADR 1 or ADR 2 by ADR 3 for the displays.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "sw.eisdmc",
+   "panel": "ped.trim",
+   "label": "EIS DMC",
+   "kind": "rotary",
+   "simVar": "EIS_DMC_SWITCHING_KNOB",
+   "positions": [
+    {
+     "label": "CAPT 3",
+     "value": 0
+    },
+    {
+     "label": "NORM",
+     "value": 1
+    },
+    {
+     "label": "F/O 3",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Replaces DMC 1 or DMC 2 by DMC 3.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "sw.ecamndxfr",
+   "panel": "ped.trim",
+   "label": "ECAM/ND XFR",
+   "kind": "rotary",
+   "simVar": "ECAM_ND_XFR_SWITCHING_KNOB",
+   "positions": [
+    {
+     "label": "CAPT",
+     "value": 0
+    },
+    {
+     "label": "NORM",
+     "value": 1
+    },
+    {
+     "label": "F/O",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Transfers the SD page to the captain or F/O ND.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "lt.flood",
+   "panel": "ped.trim",
+   "label": "PED FLOOD",
+   "kind": "knob",
+   "simVar": "LIGHT POTENTIOMETER:76",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "MID",
+     "value": 50
+    },
+    {
+     "label": "BRT",
+     "value": 100
+    }
+   ],
+   "initial": 0,
+   "description": "Pedestal floodlight brightness.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/lighting-capt/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "lt.integ",
+   "panel": "ped.trim",
+   "label": "PED INTEG LT",
+   "kind": "knob",
+   "simVar": "LIGHT POTENTIOMETER:85",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "MID",
+     "value": 50
+    },
+    {
+     "label": "BRT",
+     "value": 100
+    }
+   ],
+   "initial": 0,
+   "description": "Pedestal panel integral lighting.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/lighting-capt/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "dfdr.event",
+   "panel": "ped.trim",
+   "label": "DFDR EVENT",
+   "kind": "pb",
+   "simVar": "DFDR_EVENT_ON",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Marks an event on the flight data recorder.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/lighting-aids-dfdr/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "printer.feed",
+   "panel": "ped.trim",
+   "label": "PRINTER FEED",
+   "kind": "pb",
+   "simVar": "PRINTER_FEED",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Advances the printer paper.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/printer/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "gravgear",
+   "panel": "ped.trim",
+   "label": "GRAVITY GEAR EXTN",
+   "kind": "lever",
+   "simVar": "GRAVITYGEAR_ROTATE_PCT",
+   "positions": [
+    {
+     "label": "NORM",
+     "value": 0
+    },
+    {
+     "label": "1 TURN",
+     "value": 33
+    },
+    {
+     "label": "2 TURNS",
+     "value": 66
+    },
+    {
+     "label": "3 TURNS",
+     "value": 100
+    }
+   ],
+   "initial": 0,
+   "description": "Gravity gear extension handle: three clockwise turns isolate the gear hydraulics and release the uplocks so the gear free-falls.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/gravity-gear-ext/",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "FBW Rust system model (see source).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-common/src/wasm/systems/systems/src/landing_gear/mod.rs"
+   ],
+   "unverified": [
+    "ecam"
    ]
   }
  ]

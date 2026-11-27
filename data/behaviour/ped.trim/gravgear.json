@@ -1,0 +1,54 @@
+{
+  "id": "gravgear",
+  "panel": "ped.trim",
+  "label": "GRAVITY GEAR EXTN",
+  "positions": [
+    "NORM",
+    "1 TURN",
+    "2 TURNS",
+    "3 TURNS"
+  ],
+  "mechanics": {
+    "kind": "lever",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "NORM": {
+      "GRAVITYGEAR_ROTATE_PCT": 0
+    },
+    "1 TURN": {
+      "GRAVITYGEAR_ROTATE_PCT": 33
+    },
+    "2 TURNS": {
+      "GRAVITYGEAR_ROTATE_PCT": 66
+    },
+    "3 TURNS": {
+      "GRAVITYGEAR_ROTATE_PCT": 100
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ped.trim/gravgear.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/landing_gear/mod.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/gravity-gear-ext/"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

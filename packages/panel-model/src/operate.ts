@@ -60,10 +60,18 @@ export function operate(c: ControlDef, io: Io, a: Action): Result {
     if (a.type === 'turn') {
       const big = k.bigStepVar && k.bigStep && io.get(k.bigStepVar) > 0.5 ? k.bigStep : k.step;
       let v = io.get(k.valueVar) + a.steps * big;
+      if (k.format === 'xpdr') {
+        // octal code: step over values containing 8 or 9
+        let cur = io.get(k.valueVar);
+        const dir = Math.sign(a.steps);
+        for (let i = 0; i < Math.abs(a.steps); i++) { do { cur += dir; } while (cur >= k.min && cur <= k.max && /[89]/.test(String(Math.round(cur)))); }
+        io.set(k.valueVar, Math.max(k.min, Math.min(k.max, cur)));
+        return { ok: true };
+      }
       if (k.wrap) v = ((v % (k.max + k.step)) + (k.max + k.step)) % (k.max + k.step);
       else v = Math.max(k.min, Math.min(k.max, v));
       if (big > k.step) v = Math.round(v / big) * big || (a.steps > 0 ? big : k.min);
-      io.set(k.valueVar, Math.round(v * 100) / 100);
+      io.set(k.valueVar, Math.round(v * 1000) / 1000);
       // Turning a managed SPD/HDG (dashes) shows the value for selection: still managed until pulled.
       return { ok: true };
     }

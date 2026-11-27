@@ -1,0 +1,68 @@
+{
+  "id": "trim.rudder",
+  "panel": "ped.trim",
+  "label": "RUD TRIM",
+  "positions": [
+    "L 20",
+    "L 5",
+    "L 1",
+    "0",
+    "R 1",
+    "R 5",
+    "R 20"
+  ],
+  "mechanics": {
+    "kind": "knob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "0": {
+      "RUDDER_TRIM_1_COMMANDED_POSITION": 0
+    },
+    "L 20": {
+      "RUDDER_TRIM_1_COMMANDED_POSITION": -20
+    },
+    "L 5": {
+      "RUDDER_TRIM_1_COMMANDED_POSITION": -5
+    },
+    "L 1": {
+      "RUDDER_TRIM_1_COMMANDED_POSITION": -1
+    },
+    "R 1": {
+      "RUDDER_TRIM_1_COMMANDED_POSITION": 1
+    },
+    "R 5": {
+      "RUDDER_TRIM_1_COMMANDED_POSITION": 5
+    },
+    "R 20": {
+      "RUDDER_TRIM_1_COMMANDED_POSITION": 20
+    }
+  },
+  "systemEffects": "Writes the rudder trim command FBW Rust rudder trim actuator reads (normally from the FAC, C++, Phase 7). UNVERIFIED routing.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ped.trim/trim.rudder.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/hydraulic/rudder_trim.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rudder-trim/"
+  ],
+  "unverified": [
+    "ecam",
+    "positions",
+    "systemEffects"
+  ]
+}

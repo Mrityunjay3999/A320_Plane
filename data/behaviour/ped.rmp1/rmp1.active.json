@@ -1,0 +1,41 @@
+{
+  "id": "rmp1.active",
+  "panel": "ped.rmp1",
+  "label": "RMP 1 ACTIVE",
+  "positions": [],
+  "mechanics": {
+    "kind": "display",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "display": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.rmp1/rmp1.active.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "source",
+    "systemEffects"
+  ]
+}

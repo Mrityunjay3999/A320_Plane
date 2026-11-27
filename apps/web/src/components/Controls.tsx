@@ -188,11 +188,11 @@ export function Display({ c }: { c: ControlDef }) {
   const v = useSim(() => {
     const d = c.display!;
     const on = legendState({ text: '', color: 'white', code: '1', power: d.power, source: '', status: 'verified', noAnnTest: true }, io.get) > 0;
-    return on ? (d.format === 'psi' ? (Math.round(io.get(d.simVar) / 50) * 50).toFixed(0) : io.get(d.simVar).toFixed(1)) : '';
+    return on ? (d.format === 'psi' ? (Math.round(io.get(d.simVar) / 50) * 50).toFixed(0) : d.format === 'mhz' ? io.get(d.simVar).toFixed(3) : io.get(d.simVar).toFixed(1)) : '';
   });
   return (
     <div className="ctl ctl-display" data-control={c.id} {...usePressHandlers(c, () => {})}>
-      <div className="seg7" aria-label={`${c.label} ${v || 'blank'}`}>{v ? <>{v}<span className="unit">{c.display?.format === 'psi' ? 'PSI' : 'V'}</span></> : <>&nbsp;</>}</div>
+      <div className="seg7" aria-label={`${c.label} ${v || 'blank'}`}>{v ? <>{v}<span className="unit">{c.display?.format === 'psi' ? 'PSI' : c.display?.format === 'mhz' ? '' : 'V'}</span></> : <>&nbsp;</>}</div>
       <Caption c={c} />
     </div>
   );
@@ -271,6 +271,8 @@ export function fcuText(c: ControlDef, get: (n: string) => number): { text: stri
     case 'alt': return { text: String(Math.round(v)).padStart(5, '0'), dot: managed };
     case 'vs': return { text: managed ? '-----' : `${v >= 0 ? '+' : '-'}${String(Math.abs(Math.round(v / 100))).padStart(2, '0')}oo`, dot: false };
     case 'qnh': return { text: managed ? 'Std' : String(Math.round(v)).padStart(4, '0'), dot: false };
+    case 'mhz': return { text: v.toFixed(3), dot: false };
+    case 'xpdr': return { text: String(Math.round(v)).padStart(4, '0'), dot: false };
   }
 }
 
