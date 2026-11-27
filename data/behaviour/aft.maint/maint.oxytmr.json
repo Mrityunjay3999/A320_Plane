@@ -1,0 +1,48 @@
+{
+  "id": "maint.oxytmr",
+  "panel": "aft.maint",
+  "label": "OXY TMR RESET",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "PRESS": {
+      "OXY_TMR_RESET": 1
+    },
+    "REL": {
+      "OXY_TMR_RESET": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/aft.maint/maint.oxytmr.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

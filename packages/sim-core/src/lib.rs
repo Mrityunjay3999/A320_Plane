@@ -122,6 +122,7 @@ pub struct SimCore {
     names: Vec<String>,
     ids: FxHashMap<String, VariableIdentifier>,
     failure_map: FxHashMap<u64, FailureType>,
+    cb_out: FxHashSet<u64>,
     active_failures: FxHashSet<u64>,
     sim_time_s: f64,
 }
@@ -145,6 +146,7 @@ impl SimCore {
             names,
             ids,
             failure_map: failures::failure_map().into_iter().collect(),
+            cb_out: Default::default(),
             active_failures: FxHashSet::default(),
             sim_time_s: 0.,
         };
@@ -407,6 +409,7 @@ impl SimCore {
             self.update_aux();
             self.update_fcu_glue();
             self.update_fadec(dt / 1000.);
+            self.update_circuit_breakers();
             self.bed.run_with_delta(Duration::from_secs_f64(dt / 1000.));
             self.sim_time_s += dt / 1000.;
             remaining -= dt;
@@ -494,6 +497,25 @@ impl SimCore {
                 true
             }
             None => false,
+        }
+    }
+
+    /// Emergency C/B panel (overhead aft). FBW has no circuit breaker model; a pulled trainer C/B
+    /// fails the FBW element it feeds (UNVERIFIED approximation). Not recorded separately: the
+    /// C/B variable itself is in the input log.
+    fn update_circuit_breakers(&mut self) {
+        for (var, id) in aux_systems::CIRCUIT_BREAKERS {
+            let out = self.aux.get(var).unwrap_or(0.) > 0.5;
+            let tripped = self.cb_out.contains(id);
+            if out == tripped { continue; }
+            let Some(f) = self.failure_map.get(id).copied() else { continue };
+            if out {
+                self.bed.fail(f);
+                self.cb_out.insert(*id);
+            } else {
+                self.cb_out.remove(id);
+                if !self.active_failures.contains(id) { self.bed.unfail(f); }
+            }
         }
     }
 

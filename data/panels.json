@@ -890,6 +890,76 @@
      "gravgear"
     ]
    ]
+  },
+  {
+   "id": "aft.cb",
+   "title": "EMER CIRCUIT BREAKERS",
+   "area": "ovhd-aft",
+   "docPage": "ovhd-aft/circuit",
+   "grid": {
+    "col": 1,
+    "row": 1
+   },
+   "rows": [
+    [
+     "cb.esstr",
+     "cb.statinv",
+     "cb.acessshed",
+     "cb.dcessshed",
+     "cb.tr1",
+     "cb.tr2"
+    ],
+    [
+     "cb.ra1",
+     "cb.ra2",
+     "cb.egpwc"
+    ]
+   ]
+  },
+  {
+   "id": "aft.maint",
+   "title": "MAINTENANCE",
+   "area": "ovhd-aft",
+   "docPage": "ovhd-aft/maintenance",
+   "grid": {
+    "col": 2,
+    "row": 1
+   },
+   "rows": [
+    [
+     "maint.bluepumpovrd",
+     "maint.leakg",
+     "maint.leakb",
+     "maint.leaky"
+    ],
+    [
+     "maint.apuauto",
+     "maint.apureset",
+     "maint.fadec1",
+     "maint.fadec2",
+     "maint.svceint",
+     "maint.avncomp",
+     "maint.oxytmr"
+    ]
+   ]
+  },
+  {
+   "id": "aft.misc",
+   "title": "DOOR / ELT / FMS LOAD / READING LT",
+   "area": "ovhd-aft",
+   "docPage": "ovhd-aft/cockpit-door",
+   "grid": {
+    "col": 3,
+    "row": 1
+   },
+   "rows": [
+    [
+     "aft.doorpwr",
+     "aft.elt",
+     "aft.fmsload",
+     "aft.readcapt"
+    ]
+   ]
   }
  ],
  "controls": [
@@ -16173,6 +16243,1144 @@
    ],
    "unverified": [
     "ecam"
+   ]
+  },
+  {
+   "id": "cb.esstr",
+   "panel": "aft.cb",
+   "label": "ESS TR",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_ESS_TR",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_ESS_TR, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (ESS TR). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"ESS TR\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.statinv",
+   "panel": "aft.cb",
+   "label": "STAT INV",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_STAT_INV",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_STAT_INV, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (static inverter). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"static inverter\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.acessshed",
+   "panel": "aft.cb",
+   "label": "AC ESS SHED",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_AC_ESS_SHED",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_AC_ESS_SHED, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (AC ESS SHED bus). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"AC ESS SHED bus\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [
+    {
+     "name": "OUT removes power from AC ESS SHED bus, IN restores it",
+     "preset": "extPwr",
+     "steps": [
+      {
+       "select": [
+        "cb.acessshed",
+        "OUT"
+       ]
+      },
+      {
+       "wait": 500
+      },
+      {
+       "expect": [
+        "ELEC_AC_ESS_SHED_BUS_IS_POWERED",
+        "==",
+        0
+       ]
+      },
+      {
+       "select": [
+        "cb.acessshed",
+        "IN"
+       ]
+      },
+      {
+       "wait": 500
+      },
+      {
+       "expect": [
+        "ELEC_AC_ESS_SHED_BUS_IS_POWERED",
+        "==",
+        1
+       ]
+      }
+     ],
+     "source": "packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS"
+    }
+   ],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.dcessshed",
+   "panel": "aft.cb",
+   "label": "DC ESS SHED",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_DC_ESS_SHED",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_DC_ESS_SHED, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (DC ESS SHED bus). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"DC ESS SHED bus\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [
+    {
+     "name": "OUT removes power from DC ESS SHED bus, IN restores it",
+     "preset": "extPwr",
+     "steps": [
+      {
+       "select": [
+        "cb.dcessshed",
+        "OUT"
+       ]
+      },
+      {
+       "wait": 500
+      },
+      {
+       "expect": [
+        "ELEC_DC_ESS_SHED_BUS_IS_POWERED",
+        "==",
+        0
+       ]
+      },
+      {
+       "select": [
+        "cb.dcessshed",
+        "IN"
+       ]
+      },
+      {
+       "wait": 500
+      },
+      {
+       "expect": [
+        "ELEC_DC_ESS_SHED_BUS_IS_POWERED",
+        "==",
+        1
+       ]
+      }
+     ],
+     "source": "packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS"
+    }
+   ],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.tr1",
+   "panel": "aft.cb",
+   "label": "TR 1",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_TR1",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_TR1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (TR 1). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"TR 1\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.tr2",
+   "panel": "aft.cb",
+   "label": "TR 2",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_TR2",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_TR2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (TR 2). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"TR 2\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.ra1",
+   "panel": "aft.cb",
+   "label": "RA 1",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_RA1",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_RA1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (radio altimeter 1). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"radio altimeter 1\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.ra2",
+   "panel": "aft.cb",
+   "label": "RA 2",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_RA2",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_RA2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (radio altimeter 2). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"radio altimeter 2\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cb.egpwc",
+   "panel": "aft.cb",
+   "label": "EGPWS",
+   "kind": "pb",
+   "simVar": "TRAINER_CB_EGPWC",
+   "positions": [
+    {
+     "label": "IN",
+     "value": 0
+    },
+    {
+     "label": "OUT",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "OUT",
+    "color": "white",
+    "code": "(L:A32NX_TRAINER_CB_EGPWC, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Emergency circuit breaker (EGPWC). Pull (OUT) to remove power from the protected item; push back IN to reset. Green-collared C/Bs out for more than a minute trigger a C/B TRIPPED caution (not modelled).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "impl": "aux-unverified",
+   "controlPower": "unverified",
+   "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"EGPWC\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "maint.bluepumpovrd",
+   "panel": "aft.maint",
+   "label": "BLUE PUMP OVRD",
+   "kind": "pb",
+   "simVar": "OVHD_HYD_EPUMPY_OVRD_IS_PRESSED",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "guard": "local",
+   "lower": {
+    "text": "ON",
+    "color": "blue",
+    "code": "(L:A32NX_OVHD_HYD_EPUMPY_OVRD_IS_ON, Bool)",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs (blue_epump_override_push_button)",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Guarded maintenance pb: runs the blue electric pump on the ground (when the BLUE ELEC PUMP pb is AUTO) without an engine running. Press again to stop.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "FBW Rust system model (see source).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4534"
+   ],
+   "unverified": [
+    "ecam",
+    "lightPower",
+    "lights"
+   ]
+  },
+  {
+   "id": "maint.leakg",
+   "panel": "aft.maint",
+   "label": "LEAK MEAS G",
+   "kind": "pb",
+   "simVar": "OVHD_HYD_LEAK_MEASUREMENT_G_PB_IS_AUTO",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "guard": "local",
+   "lower": {
+    "text": "OFF",
+    "color": "white",
+    "code": "(L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_G_PB_IS_AUTO, Bool) !",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4538",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Guarded HYD leak measurement valve (green). OFF closes the valve and cuts hydraulic supply to the primary flight controls (used by maintenance to measure leakage).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "FBW Rust system model (see source).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {
+    "all": "ON"
+   },
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4538"
+   ],
+   "unverified": [
+    "ecam",
+    "lightPower",
+    "lights"
+   ]
+  },
+  {
+   "id": "maint.leakb",
+   "panel": "aft.maint",
+   "label": "LEAK MEAS B",
+   "kind": "pb",
+   "simVar": "OVHD_HYD_LEAK_MEASUREMENT_B_PB_IS_AUTO",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "guard": "local",
+   "lower": {
+    "text": "OFF",
+    "color": "white",
+    "code": "(L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_B_PB_IS_AUTO, Bool) !",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4538",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Guarded HYD leak measurement valve (blue). OFF closes the valve and cuts hydraulic supply to the primary flight controls (used by maintenance to measure leakage).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "FBW Rust system model (see source).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {
+    "all": "ON"
+   },
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4538"
+   ],
+   "unverified": [
+    "ecam",
+    "lightPower",
+    "lights"
+   ]
+  },
+  {
+   "id": "maint.leaky",
+   "panel": "aft.maint",
+   "label": "LEAK MEAS Y",
+   "kind": "pb",
+   "simVar": "OVHD_HYD_LEAK_MEASUREMENT_Y_PB_IS_AUTO",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "guard": "local",
+   "lower": {
+    "text": "OFF",
+    "color": "white",
+    "code": "(L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_Y_PB_IS_AUTO, Bool) !",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4538",
+    "status": "unverified",
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+   },
+   "description": "Guarded HYD leak measurement valve (yellow). OFF closes the valve and cuts hydraulic supply to the primary flight controls (used by maintenance to measure leakage).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "FBW Rust system model (see source).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {
+    "all": "ON"
+   },
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4538"
+   ],
+   "unverified": [
+    "ecam",
+    "lightPower",
+    "lights"
+   ]
+  },
+  {
+   "id": "maint.apuauto",
+   "panel": "aft.maint",
+   "label": "APU AUTO EXTING TEST",
+   "kind": "pb",
+   "simVar": "APU_AUTOEXITING_TEST_ON",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Tests the APU fire warning, automatic extinguishing and shutdown circuits (APU MASTER ON). The APU shuts down if running. INOP in FBW.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "maint.apureset",
+   "panel": "aft.maint",
+   "label": "APU AUTO EXTING RESET",
+   "kind": "pb",
+   "simVar": "APU_AUTOEXITING_RESET",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Resets the APU auto-extinguishing test circuit. INOP in FBW.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "maint.fadec1",
+   "panel": "aft.maint",
+   "label": "ENG 1 FADEC GND PWR",
+   "kind": "pb",
+   "simVar": "ENG_1_FADEC_GND_PWR",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "On the ground, supplies FADEC 1 from the aircraft network (when the FADEC alternator does not and the ENG FIRE pb is not pushed).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "maint.fadec2",
+   "panel": "aft.maint",
+   "label": "ENG 2 FADEC GND PWR",
+   "kind": "pb",
+   "simVar": "ENG_2_FADEC_GND_PWR",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "Same for FADEC 2.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "maint.svceint",
+   "panel": "aft.maint",
+   "label": "SVCE INT OVRD",
+   "kind": "pb",
+   "simVar": "SVCE_INT_OVRD",
+   "positions": [
+    {
+     "label": "AUTO",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "Service interphone override: allows ground crew interphone with the gear not compressed. INOP in FBW.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "maint.avncomp",
+   "panel": "aft.maint",
+   "label": "AVIONICS COMPT LT",
+   "kind": "pb",
+   "simVar": "AVIONICS_COMPT_LT",
+   "positions": [
+    {
+     "label": "AUTO",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "Avionics compartment lighting: AUTO follows the access door, ON forces it on. INOP in FBW.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "maint.oxytmr",
+   "panel": "aft.maint",
+   "label": "OXY TMR RESET",
+   "kind": "pb",
+   "simVar": "OXY_TMR_RESET",
+   "positions": [
+    {
+     "label": "PRESS",
+     "value": 1
+    },
+    {
+     "label": "REL",
+     "value": 0
+    }
+   ],
+   "momentary": true,
+   "description": "Resets the passenger oxygen timer circuit (PASSENGER SYS ON light goes off). INOP in FBW.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "aft.doorpwr",
+   "panel": "aft.misc",
+   "label": "COCKPIT DOOR CONT",
+   "kind": "toggle",
+   "simVar": "COCKPIT_DOOR_CTL_PWR",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "description": "Cockpit door control unit power. Status lights show faulty locking latches or pressure sensors. INOP in FBW.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/cockpit-door/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "aft.elt",
+   "panel": "aft.misc",
+   "label": "ELT",
+   "kind": "toggle",
+   "simVar": "ELT_SWITCH",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 2
+    },
+    {
+     "label": "ARM",
+     "value": 1
+    },
+    {
+     "label": "TEST/RESET",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "description": "Emergency locator transmitter remote switch: ARM (normal, triggers on impact), ON transmits on 121.5 MHz, TEST/RESET tests or resets the ELT. INOP in FBW.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/elt/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "aft.fmsload",
+   "panel": "aft.misc",
+   "label": "FMS LOAD",
+   "kind": "toggle",
+   "simVar": "FMS_LOAD_SEL",
+   "positions": [
+    {
+     "label": "FMS 1",
+     "value": 0
+    },
+    {
+     "label": "OFF",
+     "value": 1
+    },
+    {
+     "label": "FMS 2",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Maintenance selector used to load FMS software and databases. The trainer database is built in (see Sources).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/fms-load/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "aft.readcapt",
+   "panel": "aft.misc",
+   "label": "READING LT JUMP SEAT",
+   "kind": "knob",
+   "simVar": "LIGHT POTENTIOMETER:98",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "MID",
+     "value": 50
+    },
+    {
+     "label": "BRT",
+     "value": 100
+    }
+   ],
+   "initial": 0,
+   "description": "Reading lights for the jump seats.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/reading-light/",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
    ]
   }
  ]

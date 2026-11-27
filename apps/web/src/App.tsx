@@ -13,6 +13,7 @@ import { setSound } from './sound';
 const VIEWS = [
   { id: 'split', label: 'Overhead + ECAM' },
   { id: 'ovhd', label: 'Overhead' },
+  { id: 'aft', label: 'Overhead aft' },
   { id: 'ecam', label: 'ECAM' },
   { id: 'glare', label: 'Glareshield + Main', phase: 5 },
   { id: 'ped', label: 'Pedestal' },
@@ -46,6 +47,7 @@ function Shell() {
         {error && <div className="loading error" role="alert">The simulator could not start: {error}</div>}
         {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="main" label="Main panel: gear, autobrake, brakes" /><OverheadView area="pedestal" label="Pedestal" /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
+        {ready && view === 'aft' && <OverheadView area="ovhd-aft" label="Overhead panel, aft" />}
         {ready && view === 'ecam' && <EcamView />}
         {ready && view === 'ped' && <><div className="pedestal-mcdus"><Mcdu side={1} /><Mcdu side={2} /></div><OverheadView area="pedestal" label="Pedestal" /></>}
         {ready && view === 'glare' && (

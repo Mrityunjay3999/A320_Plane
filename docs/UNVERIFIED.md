@@ -48,7 +48,7 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
 
 <!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->
-## Controls with unverified fields (294 of 300)
+## Controls with unverified fields (318 of 324)
 
 | Control | Panel | Implementation | Unverified fields |
 |---|---|---|---|
@@ -346,5 +346,29 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | DFDR EVENT (`dfdr.event`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
 | PRINTER FEED (`printer.feed`) | ped.trim | stored-only | controlPower, ecam, source, systemEffects |
 | GRAVITY GEAR EXTN (`gravgear`) | ped.trim | fbw-rust | ecam |
+| ESS TR (`cb.esstr`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| STAT INV (`cb.statinv`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| AC ESS SHED (`cb.acessshed`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| DC ESS SHED (`cb.dcessshed`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| TR 1 (`cb.tr1`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| TR 2 (`cb.tr2`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| RA 1 (`cb.ra1`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| RA 2 (`cb.ra2`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| EGPWS (`cb.egpwc`) | aft.cb | aux-unverified | controlPower, ecam, lightPower, lights, positions, source, systemEffects |
+| BLUE PUMP OVRD (`maint.bluepumpovrd`) | aft.maint | fbw-rust | ecam, lightPower, lights |
+| LEAK MEAS G (`maint.leakg`) | aft.maint | fbw-rust | ecam, lightPower, lights |
+| LEAK MEAS B (`maint.leakb`) | aft.maint | fbw-rust | ecam, lightPower, lights |
+| LEAK MEAS Y (`maint.leaky`) | aft.maint | fbw-rust | ecam, lightPower, lights |
+| APU AUTO EXTING TEST (`maint.apuauto`) | aft.maint | stored-only | controlPower, ecam, source, systemEffects |
+| APU AUTO EXTING RESET (`maint.apureset`) | aft.maint | stored-only | controlPower, ecam, source, systemEffects |
+| ENG 1 FADEC GND PWR (`maint.fadec1`) | aft.maint | stored-only | controlPower, ecam, source, systemEffects |
+| ENG 2 FADEC GND PWR (`maint.fadec2`) | aft.maint | stored-only | controlPower, ecam, source, systemEffects |
+| SVCE INT OVRD (`maint.svceint`) | aft.maint | stored-only | controlPower, ecam, source, systemEffects |
+| AVIONICS COMPT LT (`maint.avncomp`) | aft.maint | stored-only | controlPower, ecam, source, systemEffects |
+| OXY TMR RESET (`maint.oxytmr`) | aft.maint | stored-only | controlPower, ecam, source, systemEffects |
+| COCKPIT DOOR CONT (`aft.doorpwr`) | aft.misc | stored-only | controlPower, ecam, source, systemEffects |
+| ELT (`aft.elt`) | aft.misc | stored-only | controlPower, ecam, source, systemEffects |
+| FMS LOAD (`aft.fmsload`) | aft.misc | stored-only | controlPower, ecam, source, systemEffects |
+| READING LT JUMP SEAT (`aft.readcapt`) | aft.misc | stored-only | controlPower, ecam, source, systemEffects |
 
 <!-- END GENERATED CONTROLS -->

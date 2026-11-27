@@ -123,3 +123,17 @@ impl Default for AuxSystems {
         Self::new()
     }
 }
+
+/// Trainer emergency C/Bs (overhead aft panel) and the FBW failure id of the element each one
+/// feeds. FBW A32NX has no C/B model (FBW docs: "INOP"); mapping is a trainer approximation.
+pub const CIRCUIT_BREAKERS: &[(&str, u64)] = &[
+    ("TRAINER_CB_ESS_TR", 24002),
+    ("TRAINER_CB_STAT_INV", 24004),
+    ("TRAINER_CB_AC_ESS_SHED", 24103),
+    ("TRAINER_CB_DC_ESS_SHED", 24109),
+    ("TRAINER_CB_TR1", 24000),
+    ("TRAINER_CB_TR2", 24001),
+    ("TRAINER_CB_RA1", 34000),
+    ("TRAINER_CB_RA2", 34001),
+    ("TRAINER_CB_EGPWC", 34030),
+];

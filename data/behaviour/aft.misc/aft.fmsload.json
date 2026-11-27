@@ -1,0 +1,52 @@
+{
+  "id": "aft.fmsload",
+  "panel": "aft.misc",
+  "label": "FMS LOAD",
+  "positions": [
+    "FMS 1",
+    "OFF",
+    "FMS 2"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "FMS 1": {
+      "FMS_LOAD_SEL": 0
+    },
+    "OFF": {
+      "FMS_LOAD_SEL": 1
+    },
+    "FMS 2": {
+      "FMS_LOAD_SEL": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/aft.misc/aft.fmsload.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/fms-load/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

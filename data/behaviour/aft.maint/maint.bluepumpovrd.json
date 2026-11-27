@@ -1,0 +1,59 @@
+{
+  "id": "maint.bluepumpovrd",
+  "panel": "aft.maint",
+  "label": "BLUE PUMP OVRD",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": "local",
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "ON": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "PRESS": {
+      "OVHD_HYD_EPUMPY_OVRD_IS_PRESSED": 1
+    },
+    "REL": {
+      "OVHD_HYD_EPUMPY_OVRD_IS_PRESSED": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "ON",
+      "colour": "blue",
+      "condition": "(L:A32NX_OVHD_HYD_EPUMPY_OVRD_IS_ON, Bool)",
+      "status": "unverified",
+      "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs (blue_epump_override_push_button)",
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/aft.maint/maint.bluepumpovrd.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs:4534",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/"
+  ],
+  "unverified": [
+    "ecam",
+    "lightPower",
+    "lights"
+  ]
+}

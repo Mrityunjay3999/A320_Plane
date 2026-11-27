@@ -1,0 +1,62 @@
+{
+  "id": "cb.egpwc",
+  "panel": "aft.cb",
+  "label": "EGPWS",
+  "positions": [
+    "IN",
+    "OUT"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "OUT": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "IN": {
+      "TRAINER_CB_EGPWC": 0
+    },
+    "OUT": {
+      "TRAINER_CB_EGPWC": 1
+    }
+  },
+  "systemEffects": "FBW has no C/B model: the trainer fails the FBW element \"EGPWC\" while the C/B is out (packages/sim-core/src/aux_systems.rs CIRCUIT_BREAKERS).",
+  "lights": [
+    {
+      "legend": "OUT",
+      "colour": "white",
+      "condition": "(L:A32NX_TRAINER_CB_EGPWC, Bool)",
+      "status": "unverified",
+      "source": "Trainer-authored",
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "aux-unverified",
+  "tests": [
+    "tests/controls/generated/aft.cb/cb.egpwc.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lightPower",
+    "lights",
+    "positions",
+    "source",
+    "systemEffects"
+  ]
+}
