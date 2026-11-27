@@ -13,7 +13,10 @@ export type Action =
   | { type: 'release' } // end of a momentary press / spring-loaded toggle
   | { type: 'select'; label: string }
   | { type: 'value'; value: number } // continuous knob
-  | { type: 'guard'; open: boolean };
+  | { type: 'guard'; open: boolean }
+  | { type: 'turn'; steps: number } // FCU/EFIS knob detents (+ = clockwise)
+  | { type: 'push' } // FCU knob push: managed / STD
+  | { type: 'pull' }; // FCU knob pull: selected
 
 export interface Result {
   ok: boolean;
@@ -52,6 +55,23 @@ export function operate(c: ControlDef, io: Io, a: Action): Result {
     return { ok: true };
   }
   if (c.kind === 'display' || c.kind === 'annunciator') return { ok: false, reason: 'indicator only' };
+  if (c.knob && (a.type === 'turn' || a.type === 'push' || a.type === 'pull')) {
+    const k = c.knob;
+    if (a.type === 'turn') {
+      const big = k.bigStepVar && k.bigStep && io.get(k.bigStepVar) > 0.5 ? k.bigStep : k.step;
+      let v = io.get(k.valueVar) + a.steps * big;
+      if (k.wrap) v = ((v % (k.max + k.step)) + (k.max + k.step)) % (k.max + k.step);
+      else v = Math.max(k.min, Math.min(k.max, v));
+      if (big > k.step) v = Math.round(v / big) * big || (a.steps > 0 ? big : k.min);
+      io.set(k.valueVar, Math.round(v * 100) / 100);
+      // Turning a managed SPD/HDG (dashes) shows the value for selection: still managed until pulled.
+      return { ok: true };
+    }
+    if (!k.managedVar) return { ok: false, reason: 'no push/pull function' };
+    if (a.type === 'push') { io.set(k.managedVar, 1); if (k.pushSetsValue !== undefined) io.set(k.valueVar, k.pushSetsValue); return { ok: true }; }
+    io.set(k.managedVar, 0);
+    return { ok: true };
+  }
   if (!guardIsOpen(c, io) && a.type !== 'release') return { ok: false, reason: 'guard closed' };
   if (!c.simVar) return { ok: false, reason: 'no variable' };
   switch (a.type) {
@@ -75,5 +95,7 @@ export function operate(c: ControlDef, io: Io, a: Action): Result {
     }
     case 'value':
       return write(c, io, a.value);
+    default:
+      return { ok: false, reason: 'not a knob' };
   }
 }

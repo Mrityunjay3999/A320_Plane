@@ -215,6 +215,7 @@ export function Control({ c }: { c: ControlDef }) {
     case 'display': return <Display c={c} />;
     case 'annunciator': return <Annunciator c={c} />;
     case 'lever': return <Lever c={c} />;
+    case 'fcuKnob': return <FcuKnob c={c} />;
   }
 }
 
@@ -253,6 +254,68 @@ export function Lever({ c }: { c: ControlDef }) {
             <span>{p.label}</span>{i === idx && <span className="lever-knob" aria-hidden />}
           </button>
         ))}
+      </div>
+      <Caption c={c} />
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ FCU / EFIS knob
+export function fcuText(c: ControlDef, get: (n: string) => number): { text: string; dot: boolean } {
+  const k = c.knob!;
+  const v = get(k.valueVar);
+  const managed = k.managedVar ? get(k.managedVar) > 0.5 : false;
+  switch (k.format) {
+    case 'spd': return { text: managed ? '---' : String(Math.round(v)).padStart(3, '0'), dot: managed };
+    case 'hdg': return { text: managed ? '---' : String(Math.round(v) % 360).padStart(3, '0'), dot: managed };
+    case 'alt': return { text: String(Math.round(v)).padStart(5, '0'), dot: managed };
+    case 'vs': return { text: managed ? '-----' : `${v >= 0 ? '+' : '-'}${String(Math.abs(Math.round(v / 100))).padStart(2, '0')}oo`, dot: false };
+    case 'qnh': return { text: managed ? 'Std' : String(Math.round(v)).padStart(4, '0'), dot: false };
+  }
+}
+
+/** FCU/EFIS knob: tap = push, long press or swipe up = pull, wheel / horizontal drag = turn. */
+export function FcuKnob({ c }: { c: ControlDef }) {
+  const t = useSim(() => {
+    const powered = io.get('ELEC_DC_ESS_BUS_IS_POWERED') > 0.5 || io.get('ELEC_DC_2_BUS_IS_POWERED') > 0.5;
+    return powered ? fcuText(c, io.get) : { text: '', dot: false };
+  });
+  const explore = useExplore();
+  const st = useRef<{ x: number; y: number; t: number; acc: number; pulled: boolean } | null>(null);
+  const timer = useRef<number | null>(null);
+  const act = (a: Parameters<typeof operate>[2]) => { const r = operate(c, io, a); click(r.ok ? (a.type === 'turn' ? 'detent' : 'pb') : 'deny'); };
+  return (
+    <div className="ctl ctl-fcu" data-control={c.id}>
+      <div className="fcu-win" aria-live="polite">{t.text}{t.dot && <span className="fcu-dot">●</span>}</div>
+      <div
+        className="fcu-knob" role="spinbutton" tabIndex={0} aria-label={`${c.label} ${t.text}`} aria-valuenow={io.get(c.knob!.valueVar)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); act({ type: 'turn', steps: 1 }); }
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); act({ type: 'turn', steps: -1 }); }
+          if (e.key === 'Enter') act({ type: 'push' });
+          if (e.key === 'p') act({ type: 'pull' });
+        }}
+        onWheel={(e) => act({ type: 'turn', steps: e.deltaY < 0 ? 1 : -1 })}
+        onContextMenu={(e) => { e.preventDefault(); explore.open(c.id); }}
+        onPointerDown={(e) => {
+          if (explore.mode) { explore.open(c.id); return; }
+          try { (e.target as Element).setPointerCapture?.(e.pointerId); } catch { /* synthetic */ }
+          st.current = { x: e.clientX, y: e.clientY, t: Date.now(), acc: 0, pulled: false };
+          timer.current = window.setTimeout(() => { if (st.current && st.current.acc === 0) { st.current.pulled = true; act({ type: 'pull' }); } }, 500);
+        }}
+        onPointerMove={(e) => {
+          const s = st.current; if (!s || !e.buttons) return;
+          const steps = Math.trunc((e.clientX - s.x) / 12) - s.acc;
+          if (steps) { s.acc += steps; act({ type: 'turn', steps }); if (timer.current) window.clearTimeout(timer.current); }
+          if (s.y - e.clientY > 25 && !s.pulled && s.acc === 0) { s.pulled = true; act({ type: 'pull' }); if (timer.current) window.clearTimeout(timer.current); }
+        }}
+        onPointerUp={() => {
+          if (timer.current) window.clearTimeout(timer.current);
+          const s = st.current; st.current = null;
+          if (s && !s.pulled && s.acc === 0) act({ type: 'push' });
+        }}
+      >
+        <div className="fcu-knob-cap" />
       </div>
       <Caption c={c} />
     </div>

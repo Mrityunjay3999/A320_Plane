@@ -10,6 +10,7 @@ import { rpnVars, ALIASES } from '../packages/panel-model/src';
 import { DOCS, type LegendSpec, type PanelSpec, type Spec } from './panels/dsl';
 import { OVHD_FWD } from './panels/ovhd-fwd';
 import { MAIN_PANEL, PEDESTAL } from './panels/pedestal';
+import { GLARESHIELD } from './panels/glareshield';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -21,7 +22,7 @@ const INTERIOR_PATH = 'fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects
 const errors: string[] = [];
 const powerDefaulted = new Set<string>();
 const ANN_SUPPLY = '(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or';
-const PANELS: PanelSpec[] = [...OVHD_FWD, ...PEDESTAL, ...MAIN_PANEL];
+const PANELS: PanelSpec[] = [...OVHD_FWD, ...PEDESTAL, ...MAIN_PANEL, ...GLARESHIELD];
 
 function resolveXml(s: Spec) {
   if (!s.xml) return undefined;
@@ -68,7 +69,7 @@ for (const p of PANELS) {
         id: s.id, panel: p.id, label: s.label, kind: s.kind, simVar: s.simVar, positions: s.positions ?? [],
         initial: s.initial, momentary: s.momentary, latch: s.latch, guard: s.guard, oneWay: s.oneWay, springReturn: s.springReturn,
         upper: legend(s, s.upper, 1), lower: legend(s, s.lower, 2), lights: s.lights?.map((l) => legend(s, l, 1)!).filter(Boolean),
-        display: s.display, description: s.description, docPage: DOCS + s.doc + '/', docHeading: s.heading,
+        display: s.display, knob: s.knob, description: s.description, docPage: DOCS + s.doc + '/', docHeading: s.heading,
         impl, controlPower: s.controlPower ?? (impl === 'fbw-rust' ? 'Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).' : 'unverified'),
         systemEffects: s.systemEffects ?? (impl === 'fbw-rust' ? 'FBW Rust system model (see source).' : impl === 'aux-sourced' ? 'Trainer aux logic ported from FBW XML (see source).' : 'unverified'),
         ecam: s.ecam ?? 'Pending FWC port (Phase 2/4).', sounds: s.sounds ?? 'Mechanical click.', interlocks: s.interlocks ?? 'none known',

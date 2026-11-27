@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { ExploreProvider, useExplore } from './components/Explore';
 import { Instructor } from './components/Instructor';
 import { OverheadView } from './components/OverheadView';
-import { EcamProvider, EcamView } from './components/Ecam';
+import { EcamProvider, EcamView, Ewd, Sd, WarningPanel } from './components/Ecam';
+import { Clock, Isis, Nd, Pfd } from './components/Instruments';
 import { useReady } from './sim';
 import { setSound } from './sound';
 
@@ -41,7 +42,18 @@ function Shell() {
         {ready && view === 'ovhd' && <OverheadView />}
         {ready && view === 'ecam' && <EcamView />}
         {ready && view === 'ped' && <><OverheadView area="pedestal" label="Pedestal" /><div className="placeholder">Engine panel, thrust levers, flaps, speed brake and parking brake built. MCDU, RMP/ACP, ATC/TCAS, weather radar and trims are the next Phase 5 items.</div></>}
-        {ready && view === 'glare' && <><OverheadView area="main" label="Main panel" /><div className="placeholder">Gear, autobrake and brake indicator built. FCU, EFIS, PFD/ND, ISIS and clock are the next Phase 5 items.</div></>}
+        {ready && view === 'glare' && (
+          <div className="mainview">
+            <OverheadView area="glareshield" label="Glareshield" />
+            <WarningPanel />
+            <div className="main-instruments">
+              <Pfd side={1} /><Nd side={1} />
+              <div className="main-ecam"><Ewd /><Sd /></div>
+              <Nd side={2} /><Pfd side={2} />
+            </div>
+            <div className="main-lower"><Isis /><Clock /><OverheadView area="main" label="Main panel: gear, autobrake, brakes" /></div>
+          </div>
+        )}
       </main>
       {instr && <Instructor onClose={() => setInstr(false)} />}
       <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>

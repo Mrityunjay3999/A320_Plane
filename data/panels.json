@@ -625,6 +625,86 @@
      "brk.right"
     ]
    ]
+  },
+  {
+   "id": "glare.efis.l",
+   "title": "EFIS CAPT",
+   "area": "glareshield",
+   "docPage": "glareshield/efis_control",
+   "grid": {
+    "col": 1,
+    "row": 1
+   },
+   "rows": [
+    [
+     "efis.qnh1",
+     "efis.fd1",
+     "efis.ls1",
+     "efis.cstr1",
+     "efis.wpt1",
+     "efis.vord1",
+     "efis.ndb1",
+     "efis.arpt1",
+     "efis.ndmode1",
+     "efis.range1",
+     "efis.navaid1_1",
+     "efis.navaid2_1"
+    ]
+   ]
+  },
+  {
+   "id": "glare.fcu",
+   "title": "FCU",
+   "area": "glareshield",
+   "docPage": "glareshield/fcu",
+   "grid": {
+    "col": 2,
+    "row": 1
+   },
+   "rows": [
+    [
+     "fcu.spdmach",
+     "fcu.loc",
+     "fcu.spd",
+     "fcu.hdg",
+     "fcu.trkfpa",
+     "fcu.ap1",
+     "fcu.ap2",
+     "fcu.athr",
+     "fcu.alt",
+     "fcu.altinc",
+     "fcu.metric",
+     "fcu.exped",
+     "fcu.vs",
+     "fcu.appr"
+    ]
+   ]
+  },
+  {
+   "id": "glare.efis.r",
+   "title": "EFIS F/O",
+   "area": "glareshield",
+   "docPage": "glareshield/efis_control",
+   "grid": {
+    "col": 3,
+    "row": 1
+   },
+   "rows": [
+    [
+     "efis.qnh2",
+     "efis.fd2",
+     "efis.ls2",
+     "efis.cstr2",
+     "efis.wpt2",
+     "efis.vord2",
+     "efis.ndb2",
+     "efis.arpt2",
+     "efis.ndmode2",
+     "efis.range2",
+     "efis.navaid1_2",
+     "efis.navaid2_2"
+    ]
+   ]
   }
  ],
  "controls": [
@@ -10661,6 +10741,1766 @@
    ],
    "unverified": [
     "ecam"
+   ]
+  },
+  {
+   "id": "efis.qnh1",
+   "panel": "glare.efis.l",
+   "label": "CAPT QNH",
+   "kind": "fcuKnob",
+   "simVar": "EFIS_L_BARO_HPA",
+   "positions": [],
+   "initial": 1013,
+   "knob": {
+    "valueVar": "EFIS_L_BARO_HPA",
+    "managedVar": "EFIS_L_BARO_STD",
+    "min": 745,
+    "max": 1100,
+    "step": 1,
+    "format": "qnh"
+   },
+   "description": "Barometric reference. Turn to set QNH (hPa), push for STD (1013 standard setting), pull to return to QNH. The setting goes to the ADIRS for the baro-corrected altitude.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "BARO REF",
+   "impl": "aux-sourced",
+   "controlPower": "unverified",
+   "systemEffects": "Sets the barometric reference: sim-core encodes it as the FCU ARINC 429 word FBW Rust ADIRS reads (FCU_LEFT/RIGHT_EIS_BARO_HPA), giving the baro-corrected altitude on the PFD.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks"
+   ]
+  },
+  {
+   "id": "efis.fd1",
+   "panel": "glare.efis.l",
+   "label": "CAPT FD",
+   "kind": "pb",
+   "simVar": "FD_1_ON",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FD_1_ON, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Flight director bars on the onside PFD.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "FD pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.ls1",
+   "panel": "glare.efis.l",
+   "label": "CAPT LS",
+   "kind": "pb",
+   "simVar": "EFIS_LS_1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_LS_1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows the localizer and glide slope scales on the PFD.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "LS pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.cstr1",
+   "panel": "glare.efis.l",
+   "label": "CSTR",
+   "kind": "pb",
+   "simVar": "EFIS_L_OPTION_0",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_L_OPTION_0, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows flight plan constraints on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.wpt1",
+   "panel": "glare.efis.l",
+   "label": "WPT",
+   "kind": "pb",
+   "simVar": "EFIS_L_OPTION_1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_L_OPTION_1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows waypoints on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.vord1",
+   "panel": "glare.efis.l",
+   "label": "VOR.D",
+   "kind": "pb",
+   "simVar": "EFIS_L_OPTION_2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_L_OPTION_2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows VOR and DME stations on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.ndb1",
+   "panel": "glare.efis.l",
+   "label": "NDB",
+   "kind": "pb",
+   "simVar": "EFIS_L_OPTION_3",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_L_OPTION_3, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows NDB stations on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.arpt1",
+   "panel": "glare.efis.l",
+   "label": "ARPT",
+   "kind": "pb",
+   "simVar": "EFIS_L_OPTION_4",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_L_OPTION_4, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows airports on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.ndmode1",
+   "panel": "glare.efis.l",
+   "label": "CAPT ND MODE",
+   "kind": "rotary",
+   "simVar": "EFIS_L_ND_MODE",
+   "positions": [
+    {
+     "label": "LS",
+     "value": 0
+    },
+    {
+     "label": "VOR",
+     "value": 1
+    },
+    {
+     "label": "NAV",
+     "value": 2
+    },
+    {
+     "label": "ARC",
+     "value": 3
+    },
+    {
+     "label": "PLAN",
+     "value": 4
+    }
+   ],
+   "initial": 3,
+   "description": "Navigation display mode: rose LS, rose VOR, rose NAV, ARC (forward sector) or PLAN (north up, centred on the selected waypoint).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Mode Selector",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "Read by FBW Rust EGPWC (terrain on ND) and drives the trainer ND.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-common/src/wasm/systems/systems/src/enhanced_gpwc/navigation_display.rs (mode u8 0..4)"
+   ],
+   "unverified": [
+    "ecam"
+   ]
+  },
+  {
+   "id": "efis.range1",
+   "panel": "glare.efis.l",
+   "label": "CAPT ND RANGE",
+   "kind": "rotary",
+   "simVar": "EFIS_L_ND_RANGE",
+   "positions": [
+    {
+     "label": "10",
+     "value": 0
+    },
+    {
+     "label": "20",
+     "value": 1
+    },
+    {
+     "label": "40",
+     "value": 2
+    },
+    {
+     "label": "80",
+     "value": 3
+    },
+    {
+     "label": "160",
+     "value": 4
+    },
+    {
+     "label": "320",
+     "value": 5
+    }
+   ],
+   "initial": 0,
+   "description": "ND range in nautical miles.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Range Selector",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "Read by FBW Rust EGPWC (ND terrain range) and drives the trainer ND.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-common/src/wasm/systems/systems/src/enhanced_gpwc/navigation_display.rs (knob position = index into 10..320 NM table)"
+   ],
+   "unverified": [
+    "ecam"
+   ]
+  },
+  {
+   "id": "efis.navaid1_1",
+   "panel": "glare.efis.l",
+   "label": "ADF/VOR 1",
+   "kind": "toggle",
+   "simVar": "EFIS_L_NAVAID_1_MODE",
+   "positions": [
+    {
+     "label": "VOR",
+     "value": 2
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ADF",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "Shows bearing pointer 1 for the selected ADF or VOR on the ND.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "ADF/VOR Switches",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.navaid2_1",
+   "panel": "glare.efis.l",
+   "label": "ADF/VOR 2",
+   "kind": "toggle",
+   "simVar": "EFIS_L_NAVAID_2_MODE",
+   "positions": [
+    {
+     "label": "VOR",
+     "value": 2
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ADF",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "Shows bearing pointer 2 for the selected ADF or VOR on the ND.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "ADF/VOR Switches",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.spdmach",
+   "panel": "glare.fcu",
+   "label": "SPD/MACH",
+   "kind": "pb",
+   "simVar": "FCU_SPD_MACH_IS_MACH",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_SPD_MACH_IS_MACH, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Switches the speed target between IAS and Mach.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "SPD MACH pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.loc",
+   "panel": "glare.fcu",
+   "label": "LOC",
+   "kind": "pb",
+   "simVar": "FCU_LOC_ARMED",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_LOC_ARMED, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Arms or engages the localizer mode.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "LOC pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.spd",
+   "panel": "glare.fcu",
+   "label": "SPD",
+   "kind": "fcuKnob",
+   "simVar": "FCU_SPD_VALUE",
+   "positions": [],
+   "initial": 100,
+   "knob": {
+    "valueVar": "FCU_SPD_VALUE",
+    "managedVar": "FCU_SPD_MANAGED",
+    "min": 100,
+    "max": 399,
+    "step": 1,
+    "format": "spd"
+   },
+   "description": "Speed knob: push for managed speed (dashes and dot), pull for selected speed, turn to change the value (1 kt steps).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "SPD-MACH window",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Selected target stored and shown on the FCU and PFD; guidance (FBW autoflight, C++) in Phase 7.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.hdg",
+   "panel": "glare.fcu",
+   "label": "HDG/TRK",
+   "kind": "fcuKnob",
+   "simVar": "FCU_HDG_VALUE",
+   "positions": [],
+   "initial": 0,
+   "knob": {
+    "valueVar": "FCU_HDG_VALUE",
+    "managedVar": "FCU_HDG_MANAGED",
+    "min": 0,
+    "max": 359,
+    "step": 1,
+    "wrap": true,
+    "format": "hdg"
+   },
+   "description": "Heading knob: push for managed navigation (NAV), pull for selected heading, turn to change the value (1° steps).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "HDG/TRK window",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Selected target stored and shown on the FCU and PFD; guidance (FBW autoflight, C++) in Phase 7.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.trkfpa",
+   "panel": "glare.fcu",
+   "label": "HDG-V/S / TRK-FPA",
+   "kind": "pb",
+   "simVar": "FCU_TRK_FPA_MODE",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_TRK_FPA_MODE, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Toggles the HDG and V/S references to TRK and FPA (and the PFD flight path vector).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "HDG-V/S / TRK-FPA pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.ap1",
+   "panel": "glare.fcu",
+   "label": "AP 1",
+   "kind": "pb",
+   "simVar": "FCU_AP_1_LIGHT_ON",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_AP_1_LIGHT_ON, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Engages or disengages autopilot 1.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "AP pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.ap2",
+   "panel": "glare.fcu",
+   "label": "AP 2",
+   "kind": "pb",
+   "simVar": "FCU_AP_2_LIGHT_ON",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_AP_2_LIGHT_ON, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Engages or disengages autopilot 2.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "AP pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.athr",
+   "panel": "glare.fcu",
+   "label": "A/THR",
+   "kind": "pb",
+   "simVar": "FCU_ATHR_LIGHT_ON",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_ATHR_LIGHT_ON, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Arms, engages or disconnects autothrust.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "A/THR pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.alt",
+   "panel": "glare.fcu",
+   "label": "ALT",
+   "kind": "fcuKnob",
+   "simVar": "FCU_ALT_VALUE",
+   "positions": [],
+   "initial": 5000,
+   "knob": {
+    "valueVar": "FCU_ALT_VALUE",
+    "managedVar": "FCU_ALT_MANAGED",
+    "min": 100,
+    "max": 49000,
+    "step": 100,
+    "bigStepVar": "FCU_ALT_INCREMENT_1000",
+    "bigStep": 1000,
+    "format": "alt"
+   },
+   "description": "Altitude knob: turn to set the target altitude (100 ft or 1000 ft steps with the outer selector), push for a managed climb/descent (dot), pull for an open climb/descent.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "ALT window",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Selected target stored and shown on the FCU and PFD; guidance (FBW autoflight, C++) in Phase 7.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.altinc",
+   "panel": "glare.fcu",
+   "label": "ALT 100/1000",
+   "kind": "toggle",
+   "simVar": "FCU_ALT_INCREMENT_1000",
+   "positions": [
+    {
+     "label": "100",
+     "value": 0
+    },
+    {
+     "label": "1000",
+     "value": 1
+    }
+   ],
+   "initial": 1,
+   "description": "Selects the altitude knob increment: 100 ft or 1000 ft.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "ALT window",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.metric",
+   "panel": "glare.fcu",
+   "label": "METRIC ALT",
+   "kind": "pb",
+   "simVar": "FCU_METRIC_ALT",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_METRIC_ALT, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Shows the selected altitude in metres on the ECAM.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "METRIC ALT pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.exped",
+   "panel": "glare.fcu",
+   "label": "EXPED",
+   "kind": "pb",
+   "simVar": "FCU_EXPED_ON",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_EXPED_ON, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Expedite climb or descent.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "EXPED pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.vs",
+   "panel": "glare.fcu",
+   "label": "V/S/FPA",
+   "kind": "fcuKnob",
+   "simVar": "FCU_VS_VALUE",
+   "positions": [],
+   "initial": 0,
+   "knob": {
+    "valueVar": "FCU_VS_VALUE",
+    "managedVar": "FCU_VS_MANAGED",
+    "min": -6000,
+    "max": 6000,
+    "step": 100,
+    "format": "vs",
+    "pushSetsValue": 0
+   },
+   "description": "Vertical speed knob: pull to engage V/S (or FPA) with the selected value, push for an immediate level-off (V/S 0), turn to change the value (100 ft/min steps).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "V/S/FPA window",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Selected target stored and shown on the FCU and PFD; guidance (FBW autoflight, C++) in Phase 7.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "fcu.appr",
+   "panel": "glare.fcu",
+   "label": "APPR",
+   "kind": "pb",
+   "simVar": "FCU_APPR_ARMED",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FCU_APPR_ARMED, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "source": "Trainer-authored (FBW FCU light logic in C++)",
+    "status": "unverified"
+   },
+   "description": "Arms the approach modes (LOC and G/S, or the FMS approach).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "docHeading": "APPR pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.qnh2",
+   "panel": "glare.efis.r",
+   "label": "F/O QNH",
+   "kind": "fcuKnob",
+   "simVar": "EFIS_R_BARO_HPA",
+   "positions": [],
+   "initial": 1013,
+   "knob": {
+    "valueVar": "EFIS_R_BARO_HPA",
+    "managedVar": "EFIS_R_BARO_STD",
+    "min": 745,
+    "max": 1100,
+    "step": 1,
+    "format": "qnh"
+   },
+   "description": "Barometric reference. Turn to set QNH (hPa), push for STD (1013 standard setting), pull to return to QNH. The setting goes to the ADIRS for the baro-corrected altitude.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "BARO REF",
+   "impl": "aux-sourced",
+   "controlPower": "unverified",
+   "systemEffects": "Sets the barometric reference: sim-core encodes it as the FCU ARINC 429 word FBW Rust ADIRS reads (FCU_LEFT/RIGHT_EIS_BARO_HPA), giving the baro-corrected altitude on the PFD.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks"
+   ]
+  },
+  {
+   "id": "efis.fd2",
+   "panel": "glare.efis.r",
+   "label": "F/O FD",
+   "kind": "pb",
+   "simVar": "FD_2_ON",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 1,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_FD_2_ON, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Flight director bars on the onside PFD.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "FD pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.ls2",
+   "panel": "glare.efis.r",
+   "label": "F/O LS",
+   "kind": "pb",
+   "simVar": "EFIS_LS_2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_LS_2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows the localizer and glide slope scales on the PFD.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "LS pb",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.cstr2",
+   "panel": "glare.efis.r",
+   "label": "CSTR",
+   "kind": "pb",
+   "simVar": "EFIS_R_OPTION_0",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_R_OPTION_0, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows flight plan constraints on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.wpt2",
+   "panel": "glare.efis.r",
+   "label": "WPT",
+   "kind": "pb",
+   "simVar": "EFIS_R_OPTION_1",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_R_OPTION_1, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows waypoints on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.vord2",
+   "panel": "glare.efis.r",
+   "label": "VOR.D",
+   "kind": "pb",
+   "simVar": "EFIS_R_OPTION_2",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_R_OPTION_2, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows VOR and DME stations on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.ndb2",
+   "panel": "glare.efis.r",
+   "label": "NDB",
+   "kind": "pb",
+   "simVar": "EFIS_R_OPTION_3",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_R_OPTION_3, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows NDB stations on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.arpt2",
+   "panel": "glare.efis.r",
+   "label": "ARPT",
+   "kind": "pb",
+   "simVar": "EFIS_R_OPTION_4",
+   "positions": [
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ON",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "lower": {
+    "text": "▬",
+    "color": "green",
+    "code": "(L:A32NX_EFIS_R_OPTION_4, Bool)",
+    "power": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "source": "Trainer-authored",
+    "status": "unverified"
+   },
+   "description": "Shows airports on the ND (one option at a time).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Option pbs",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.ndmode2",
+   "panel": "glare.efis.r",
+   "label": "F/O ND MODE",
+   "kind": "rotary",
+   "simVar": "EFIS_R_ND_MODE",
+   "positions": [
+    {
+     "label": "LS",
+     "value": 0
+    },
+    {
+     "label": "VOR",
+     "value": 1
+    },
+    {
+     "label": "NAV",
+     "value": 2
+    },
+    {
+     "label": "ARC",
+     "value": 3
+    },
+    {
+     "label": "PLAN",
+     "value": 4
+    }
+   ],
+   "initial": 3,
+   "description": "Navigation display mode: rose LS, rose VOR, rose NAV, ARC (forward sector) or PLAN (north up, centred on the selected waypoint).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Mode Selector",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "Read by FBW Rust EGPWC (terrain on ND) and drives the trainer ND.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-common/src/wasm/systems/systems/src/enhanced_gpwc/navigation_display.rs (mode u8 0..4)"
+   ],
+   "unverified": [
+    "ecam"
+   ]
+  },
+  {
+   "id": "efis.range2",
+   "panel": "glare.efis.r",
+   "label": "F/O ND RANGE",
+   "kind": "rotary",
+   "simVar": "EFIS_R_ND_RANGE",
+   "positions": [
+    {
+     "label": "10",
+     "value": 0
+    },
+    {
+     "label": "20",
+     "value": 1
+    },
+    {
+     "label": "40",
+     "value": 2
+    },
+    {
+     "label": "80",
+     "value": 3
+    },
+    {
+     "label": "160",
+     "value": 4
+    },
+    {
+     "label": "320",
+     "value": 5
+    }
+   ],
+   "initial": 0,
+   "description": "ND range in nautical miles.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "Range Selector",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "Read by FBW Rust EGPWC (ND terrain range) and drives the trainer ND.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [
+    "fbw-common/src/wasm/systems/systems/src/enhanced_gpwc/navigation_display.rs (knob position = index into 10..320 NM table)"
+   ],
+   "unverified": [
+    "ecam"
+   ]
+  },
+  {
+   "id": "efis.navaid1_2",
+   "panel": "glare.efis.r",
+   "label": "ADF/VOR 1",
+   "kind": "toggle",
+   "simVar": "EFIS_R_NAVAID_1_MODE",
+   "positions": [
+    {
+     "label": "VOR",
+     "value": 2
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ADF",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "Shows bearing pointer 1 for the selected ADF or VOR on the ND.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "ADF/VOR Switches",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "efis.navaid2_2",
+   "panel": "glare.efis.r",
+   "label": "ADF/VOR 2",
+   "kind": "toggle",
+   "simVar": "EFIS_R_NAVAID_2_MODE",
+   "positions": [
+    {
+     "label": "VOR",
+     "value": 2
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    },
+    {
+     "label": "ADF",
+     "value": 1
+    }
+   ],
+   "initial": 0,
+   "description": "Shows bearing pointer 2 for the selected ADF or VOR on the ND.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "docHeading": "ADF/VOR Switches",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
    ]
   }
  ]

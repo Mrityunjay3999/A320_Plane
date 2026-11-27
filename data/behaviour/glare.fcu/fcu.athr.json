@@ -1,0 +1,61 @@
+{
+  "id": "fcu.athr",
+  "panel": "glare.fcu",
+  "label": "A/THR",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "▬": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "OFF": {
+      "FCU_ATHR_LIGHT_ON": 0
+    },
+    "ON": {
+      "FCU_ATHR_LIGHT_ON": 1
+    }
+  },
+  "systemEffects": "Autoflight engagement logic is FBW C++ (Phase 7). The pb toggles its light and is stored.",
+  "lights": [
+    {
+      "legend": "▬",
+      "colour": "green",
+      "condition": "(L:A32NX_FCU_ATHR_LIGHT_ON, Bool)",
+      "status": "unverified",
+      "source": "Trainer-authored (FBW FCU light logic in C++)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/glare.fcu/fcu.athr.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/ § A/THR pb"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "lights",
+    "systemEffects"
+  ]
+}

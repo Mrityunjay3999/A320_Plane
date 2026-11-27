@@ -132,6 +132,30 @@ export function runControlSpec(id: string) {
         r.free();
       });
     }
+    if (c.knob) {
+      it('knob: turn changes the value in its steps and limits; push/pull set managed/selected', () => {
+        const r = new Rig().preset('extPwr');
+        const k = c.knob!;
+        const before = r.get(k.valueVar);
+        operate(c, r, { type: 'turn', steps: 1 });
+        r.wait(100);
+        const after = r.get(k.valueVar);
+        expect(after).not.toBe(before);
+        expect(after).toBeGreaterThanOrEqual(k.min);
+        expect(after).toBeLessThanOrEqual(k.max);
+        for (let i = 0; i < 2000; i++) operate(c, r, { type: 'turn', steps: 1 });
+        r.wait(100);
+        if (!k.wrap) expect(r.get(k.valueVar)).toBe(k.max);
+        if (k.managedVar) {
+          operate(c, r, { type: 'pull' }); r.wait(100);
+          expect(r.get(k.managedVar)).toBe(0);
+          operate(c, r, { type: 'push' }); r.wait(100);
+          expect(r.get(k.managedVar)).toBe(1);
+          if (k.pushSetsValue !== undefined) expect(r.get(k.valueVar)).toBe(k.pushSetsValue);
+        }
+        r.free();
+      });
+    }
     for (const e of c.effects) {
       it(`effect: ${e.name}`, () => {
         const r = new Rig().preset(e.preset);

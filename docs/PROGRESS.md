@@ -13,7 +13,16 @@ Done so far (2026-11-28):
 - **ECAM**: PARK BRK and GND SPLRS ARMED memos, ENG FIRE "THR LEVER(S) IDLE" lines now active, E/WD slat/flap configuration, SD WHEEL and F/CTL pages.
 - Tests: Rust 13, Vitest 186 files / 450 tests, E2E 45 checks.
 
-Not done yet in Phase 5: FCU, EFIS control panels, PFD, ND, ISIS, clock, DCDU, MCDU and the FMGS (7A) with nav database, RMP/ACP, ATC/TCAS, weather radar, pitch/rudder trim, cockpit door, printer, lighting knobs, switching panel.
+Added (2026-11-28, part 2):
+- **Glareshield**: FCU (SPD, HDG/TRK, ALT with 100/1000 selector, V/S/FPA knobs with push = managed / pull = selected / turn with real step sizes, managed dashes and dots; SPD/MACH, LOC, HDG-V/S/TRK-FPA, AP1, AP2, A/THR, METRIC ALT, EXPED, APPR pbs) and both EFIS panels (QNH knob with STD push/pull, FD, LS, CSTR/WPT/VOR.D/NDB/ARPT, ND mode and range, ADF/VOR switches).
+- **EFIS QNH drives FBW ADIRS**: the knob value is encoded as the FCU ARINC 429 word FBW's ADIRS reads (`adirs.rs` read_arinc429); +10 hPa gives about +275 ft baro-corrected altitude (Rust test).
+- **ND mode/range use FBW's encoding** (range knob = index into the 10–320 NM table). The panel validator caught that a plain 10/20/… value would have crashed FBW's EGPWC range lookup.
+- **PFD (CAPT/F/O)**: attitude, speed and altitude tapes, V/S, heading, FMA column layout with AP/FD/A/THR states, QNH/STD, selected altitude; red ATT/SPD/ALT/HDG/V/S flags when the ADIRS word is invalid (NCD airspeed below 30 kt shown as the tape bottom).
+- **ND**: ARC and ROSE compass, range, GS/TAS, MAP NOT AVAIL / HDG flag during alignment, PLAN placeholder; **ISIS** (attitude, speed, altitude) and **clock** (UTC, CHR, ET RUN/STP/RST).
+- **Glareshield + Main view**: EFIS CAPT, FCU, EFIS F/O, MASTER WARN/CAUT, PFD/ND both sides around the E/WD and SD, ISIS, clock, gear/autobrake panel.
+- Tests: Rust 14, Vitest 224 files / 534 tests (every FCU/EFIS knob: steps, limits, push/pull), E2E 45 checks.
+
+Not done yet in Phase 5: MCDU and the FMGS (7A) with the free nav database (largest item), FMA modes and guidance (FBW autoflight C++, Phase 7), radio receivers (ILS/VOR/ADF on PFD/ND), RMP/ACP, ATC/TCAS, weather radar, pitch/rudder trim, DCDU, cockpit door, printer, lighting knobs, switching panel.
 
 ## Phase 4: FWC warnings/cautions, failure injection UI, STATUS page, aurals — PARTLY DONE (2026-11-28)
 

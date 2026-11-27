@@ -200,3 +200,25 @@ footer { padding: 8px 16px; font-size: 12px; color: var(--muted); background: va
 .lever-detent.sel { color: #fff; background: #0d0f11; }
 .lever-knob { position: absolute; left: 4px; width: 16px; height: 16px; border-radius: 3px; background: linear-gradient(#e9e9e9, #9a9a9a); box-shadow: 0 0 0 2px #000; }
 .srcbox-red { fill: none; stroke: #ff2a2a; stroke-width: 2; }
+
+.ctl-fcu { min-width: 86px; }
+.fcu-win { min-width: 78px; height: 30px; padding: 0 6px; background: #0b0b0b; border: 2px solid #000; border-radius: 3px; color: #ffb64a; font-family: 'B612', monospace; font-size: 18px; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 4px; text-shadow: 0 0 4px #ff9a00aa; }
+.fcu-dot { font-size: 10px; }
+.fcu-knob { width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #6a6a6a, #1a1a1a 70%); border: 2px solid #000; cursor: pointer; touch-action: none; display: flex; align-items: center; justify-content: center; }
+.fcu-knob-cap { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #888, #333); box-shadow: inset 0 0 2px #000; }
+.glareshield { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.glareshield .panel { background: #4b545d; }
+
+.mainview { display: grid; gap: 10px; }
+.main-instruments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr) repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.main-ecam { display: grid; gap: 8px; }
+.main-lower { display: grid; grid-template-columns: 220px 260px minmax(0, 1fr); gap: 10px; align-items: start; }
+@media (max-width: 1100px) { .main-instruments { grid-template-columns: repeat(2, minmax(0, 1fr)); } .main-lower { grid-template-columns: 1fr; } .glareshield { grid-template-columns: 1fr; } }
+.du-small { max-width: 220px; }
+.tape { fill: #2a2d30; stroke: #f0f0f0; stroke-width: 2; }
+.clock { background: #1d2024; border: 2px solid #000; border-radius: 8px; padding: 8px; display: grid; gap: 4px; font-family: 'B612', monospace; }
+.clock-chr, .clock-utc, .clock-et { background: #0b0d0b; color: #ffb64a; text-align: center; min-height: 26px; font-size: 20px; border-radius: 3px; }
+.clock-utc { font-size: 24px; }
+.clock-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+.clock-btns button { min-height: 44px; flex: 1; background: #2b2f34; border: 1px solid #000; border-radius: 4px; cursor: pointer; font-size: 11px; }
+.clock-btns button.on { background: #1f4f7a; }

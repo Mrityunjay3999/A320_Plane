@@ -1,0 +1,39 @@
+{
+  "id": "efis.qnh1",
+  "panel": "glare.efis.l",
+  "label": "CAPT QNH",
+  "positions": [],
+  "mechanics": {
+    "kind": "fcuKnob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {},
+  "systemEffects": "Sets the barometric reference: sim-core encodes it as the FCU ARINC 429 word FBW Rust ADIRS reads (FCU_LEFT/RIGHT_EIS_BARO_HPA), giving the baro-corrected altitude on the PFD.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "aux-sourced",
+  "tests": [
+    "tests/controls/generated/glare.efis.l/efis.qnh1.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/ § BARO REF"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks"
+  ]
+}

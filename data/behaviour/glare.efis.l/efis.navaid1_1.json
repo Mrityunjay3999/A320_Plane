@@ -1,0 +1,52 @@
+{
+  "id": "efis.navaid1_1",
+  "panel": "glare.efis.l",
+  "label": "ADF/VOR 1",
+  "positions": [
+    "VOR",
+    "OFF",
+    "ADF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "VOR": {
+      "EFIS_L_NAVAID_1_MODE": 2
+    },
+    "OFF": {
+      "EFIS_L_NAVAID_1_MODE": 0
+    },
+    "ADF": {
+      "EFIS_L_NAVAID_1_MODE": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/glare.efis.l/efis.navaid1_1.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/ § ADF/VOR Switches"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

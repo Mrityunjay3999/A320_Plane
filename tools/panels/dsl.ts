@@ -44,6 +44,7 @@ export interface Spec {
   lower?: LegendSpec;
   lights?: LegendSpec[];
   display?: ControlDef['display'];
+  knob?: ControlDef['knob'];
   description: string;
   doc: string; // page relative to DOCS, e.g. 'ovhd/elec'
   heading?: string;

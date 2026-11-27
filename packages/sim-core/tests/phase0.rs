@@ -231,3 +231,23 @@ fn thrust_lever_drives_n1_egt_ff() {
     sim.step(20000.);
     assert!((sim.get("ENGINE_N1:1") - n1_idle).abs() < 1.);
 }
+
+#[test]
+fn efis_baro_reaches_adirs_as_arinc_word() {
+    let mut sim = SimCore::new_cold_and_dark();
+    for (n, v) in [("OVHD_ELEC_BAT_1_PB_IS_AUTO", 1.), ("OVHD_ELEC_BAT_2_PB_IS_AUTO", 1.), ("EXT_PWR_AVAIL:1", 1.)] { sim.set(n, v); }
+    sim.step(1500.);
+    sim.set("OVHD_ELEC_EXT_PWR_PB_IS_ON", 1.);
+    sim.set("OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB", 1.);
+    sim.set("EFIS_L_BARO_HPA", 1013.);
+    sim.step(20000.);
+    let (alt_std, s1) = sim_core::decode_arinc429(sim.get("ADIRS_ADR_1_ALTITUDE"));
+    let (alt_qnh, s2) = sim_core::decode_arinc429(sim.get("ADIRS_ADR_1_BARO_CORRECTED_ALTITUDE_1"));
+    assert_eq!((s1, s2), (3, 3), "std and baro-corrected altitude valid");
+    // Raising QNH by 10 hPa raises the corrected altitude by about 270 ft (~27 ft/hPa)
+    sim.set("EFIS_L_BARO_HPA", 1023.);
+    sim.step(2000.);
+    let (alt_qnh2, _) = sim_core::decode_arinc429(sim.get("ADIRS_ADR_1_BARO_CORRECTED_ALTITUDE_1"));
+    println!("std {alt_std:.0} ft, QNH1013 {alt_qnh:.0} ft, QNH1023 {alt_qnh2:.0} ft");
+    assert!((alt_qnh2 - alt_qnh - 270.).abs() < 40.);
+}

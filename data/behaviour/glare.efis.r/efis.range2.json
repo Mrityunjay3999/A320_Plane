@@ -1,0 +1,62 @@
+{
+  "id": "efis.range2",
+  "panel": "glare.efis.r",
+  "label": "F/O ND RANGE",
+  "positions": [
+    "10",
+    "20",
+    "40",
+    "80",
+    "160",
+    "320"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "10": {
+      "EFIS_R_ND_RANGE": 0
+    },
+    "20": {
+      "EFIS_R_ND_RANGE": 1
+    },
+    "40": {
+      "EFIS_R_ND_RANGE": 2
+    },
+    "80": {
+      "EFIS_R_ND_RANGE": 3
+    },
+    "160": {
+      "EFIS_R_ND_RANGE": 4
+    },
+    "320": {
+      "EFIS_R_ND_RANGE": 5
+    }
+  },
+  "systemEffects": "Read by FBW Rust EGPWC (ND terrain range) and drives the trainer ND.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/glare.efis.r/efis.range2.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/enhanced_gpwc/navigation_display.rs (knob position = index into 10..320 NM table)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/ § Range Selector"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

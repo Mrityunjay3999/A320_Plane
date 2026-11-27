@@ -106,6 +106,11 @@ pub fn decode_arinc429(raw: f64) -> (f64, u32) {
     (f32::from_bits((v & 0xffff_ffff) as u32) as f64, (v >> 32) as u32)
 }
 
+/// Encode a value as an FBW ARINC 429 word with normal-operation SSM (inverse of decode_arinc429).
+pub fn encode_arinc429(value: f64) -> f64 {
+    (((value as f32).to_bits() as u64) | (3u64 << 32)) as f64
+}
+
 pub struct SimCore {
     aux: AuxSystems,
     engines: [Engine; 2],
@@ -297,6 +302,15 @@ impl SimCore {
         }
     }
 
+    /// FCU glue: the EFIS baro knobs store hPa in EFIS_L/R_BARO_HPA (trainer variables);
+    /// FBW ADIRS reads the FCU output as an ARINC 429 word (adirs.rs read_arinc429).
+    fn update_fcu_glue(&mut self) {
+        for (efis, fcu) in [("EFIS_L_BARO_HPA", "FCU_LEFT_EIS_BARO_HPA"), ("EFIS_R_BARO_HPA", "FCU_RIGHT_EIS_BARO_HPA")] {
+            let v = self.aux.get(efis).unwrap_or(1013.);
+            self.set_raw(fcu, encode_arinc429(v));
+        }
+    }
+
     fn update_aux(&mut self) {
         let mut aux = std::mem::take(&mut self.aux);
         let mut pending: Vec<(String, f64)> = Vec::new();
@@ -355,6 +369,7 @@ impl SimCore {
             let dt = remaining.min(50.);
             self.apply_glue();
             self.update_aux();
+            self.update_fcu_glue();
             self.update_fadec(dt / 1000.);
             self.bed.run_with_delta(Duration::from_secs_f64(dt / 1000.));
             self.sim_time_s += dt / 1000.;

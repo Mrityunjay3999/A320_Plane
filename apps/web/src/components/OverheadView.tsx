@@ -5,7 +5,7 @@ import { Control } from './Controls';
 export function OverheadView({ area = 'ovhd-fwd', label = 'Overhead panel, forward' }: { area?: string; label?: string }) {
   const panels = DATA.panels.filter((p) => p.area === area);
   return (
-    <div className={area === 'ovhd-fwd' ? 'overhead' : 'pedestal'} aria-label={label}>
+    <div className={area === 'ovhd-fwd' ? 'overhead' : area === 'glareshield' ? 'glareshield' : 'pedestal'} aria-label={label}>
       {panels.map((p) => (
         <section key={p.id} className="panel" aria-label={p.title} style={{ gridColumn: `${p.grid.col} / span ${p.grid.colSpan ?? 1}`, gridRow: `${p.grid.row} / span ${p.grid.rowSpan ?? 1}` }}>
           <h3>{p.title}</h3>

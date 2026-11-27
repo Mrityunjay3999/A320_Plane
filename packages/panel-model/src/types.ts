@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 export type LightColor = 'amber' | 'white' | 'blue' | 'green' | 'red' | 'cyan';
-export type ControlKind = 'pb' | 'guardedPb' | 'firePb' | 'rotary' | 'toggle' | 'knob' | 'display' | 'annunciator' | 'lever';
+export type ControlKind = 'pb' | 'guardedPb' | 'firePb' | 'rotary' | 'toggle' | 'knob' | 'display' | 'annunciator' | 'lever' | 'fcuKnob';
 export type Status = 'verified' | 'unverified';
 
 export interface Legend {
@@ -63,6 +63,8 @@ export interface ControlDef {
   /** Additional standalone lights (FAULT light, ON BAT ...). */
   lights?: Legend[];
   display?: { simVar: string; format: string; power: string; source: string };
+  /** FCU/EFIS knob: turn changes valueVar; push/pull set managedVar (1 = managed/STD, 0 = selected). */
+  knob?: { valueVar: string; managedVar?: string; min: number; max: number; step: number; bigStepVar?: string; bigStep?: number; wrap?: boolean; format: 'spd' | 'hdg' | 'alt' | 'vs' | 'qnh'; pushSetsValue?: number };
   description: string;
   docPage: string;
   docHeading?: string;

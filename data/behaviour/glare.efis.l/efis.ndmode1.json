@@ -1,0 +1,58 @@
+{
+  "id": "efis.ndmode1",
+  "panel": "glare.efis.l",
+  "label": "CAPT ND MODE",
+  "positions": [
+    "LS",
+    "VOR",
+    "NAV",
+    "ARC",
+    "PLAN"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "LS": {
+      "EFIS_L_ND_MODE": 0
+    },
+    "VOR": {
+      "EFIS_L_ND_MODE": 1
+    },
+    "NAV": {
+      "EFIS_L_ND_MODE": 2
+    },
+    "ARC": {
+      "EFIS_L_ND_MODE": 3
+    },
+    "PLAN": {
+      "EFIS_L_ND_MODE": 4
+    }
+  },
+  "systemEffects": "Read by FBW Rust EGPWC (terrain on ND) and drives the trainer ND.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/glare.efis.l/efis.ndmode1.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/enhanced_gpwc/navigation_display.rs (mode u8 0..4)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/ § Mode Selector"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

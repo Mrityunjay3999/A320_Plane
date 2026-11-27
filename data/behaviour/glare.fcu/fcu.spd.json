@@ -1,0 +1,40 @@
+{
+  "id": "fcu.spd",
+  "panel": "glare.fcu",
+  "label": "SPD",
+  "positions": [],
+  "mechanics": {
+    "kind": "fcuKnob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {},
+  "systemEffects": "Selected target stored and shown on the FCU and PFD; guidance (FBW autoflight, C++) in Phase 7.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/glare.fcu/fcu.spd.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/fbw_a320/src/fcu (C++, not yet compiled)",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fcu-panel",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/ § SPD-MACH window"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "systemEffects"
+  ]
+}

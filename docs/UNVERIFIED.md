@@ -29,10 +29,13 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | STATUS page content | INOP SYS and limitations per alert are trainer-authored from public descriptions | Trainer-authored |
 | Thrust lever detent angles and N1 mapping | TOGA 45°, FLX/MCT 35°, CL 25°, IDLE 0°, REV IDLE −6°, MAX REV −20° (common published values, not taken from FBW); N1 linear between FBW idle and 93 % TOGA / 70 % max reverse until FBW thrust limit tables are ported | Unverified |
 | Speed brake lever | Stored only: FBW spoiler logic is in the SEC (C++), Phase 7 | Pending |
+| FCU behaviour | FBW FCU/autoflight is C++ (fbw_a320), compiled in Phase 7. Trainer FCU stores selections and shows managed/selected states; power-up state (managed SPD/HDG/ALT, ALT 5000) and pb lights are trainer-authored | Unverified |
+| Display unit power (PFD CAPT AC ESS, ND CAPT AC 1, PFD/ND F/O AC 2, ISIS/clock DC ESS or HOT 1) | Trainer assumption; FBW gives E/WD AC ESS and SD AC 2 only (those two are sourced) | Unverified |
+| ISIS data | Approximated with ADIRU 3 words (the real ISIS has its own sensors) | Simplification |
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
 
 <!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->
-## Controls with unverified fields (175 of 181)
+## Controls with unverified fields (213 of 219)
 
 | Control | Panel | Implementation | Unverified fields |
 |---|---|---|---|
@@ -211,5 +214,43 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | ACCU PRESS (`brk.accu`) | main.gear | fbw-rust | ecam |
 | BRAKES L (`brk.left`) | main.gear | fbw-rust | ecam |
 | BRAKES R (`brk.right`) | main.gear | fbw-rust | ecam |
+| CAPT QNH (`efis.qnh1`) | glare.efis.l | aux-sourced | controlPower, ecam, interlocks |
+| CAPT FD (`efis.fd1`) | glare.efis.l | stored-only | controlPower, ecam, lights, source, systemEffects |
+| CAPT LS (`efis.ls1`) | glare.efis.l | stored-only | controlPower, ecam, lights, source, systemEffects |
+| CSTR (`efis.cstr1`) | glare.efis.l | stored-only | controlPower, ecam, lights, source, systemEffects |
+| WPT (`efis.wpt1`) | glare.efis.l | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VOR.D (`efis.vord1`) | glare.efis.l | stored-only | controlPower, ecam, lights, source, systemEffects |
+| NDB (`efis.ndb1`) | glare.efis.l | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ARPT (`efis.arpt1`) | glare.efis.l | stored-only | controlPower, ecam, lights, source, systemEffects |
+| CAPT ND MODE (`efis.ndmode1`) | glare.efis.l | fbw-rust | ecam |
+| CAPT ND RANGE (`efis.range1`) | glare.efis.l | fbw-rust | ecam |
+| ADF/VOR 1 (`efis.navaid1_1`) | glare.efis.l | stored-only | controlPower, ecam, source, systemEffects |
+| ADF/VOR 2 (`efis.navaid2_1`) | glare.efis.l | stored-only | controlPower, ecam, source, systemEffects |
+| SPD/MACH (`fcu.spdmach`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| LOC (`fcu.loc`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| SPD (`fcu.spd`) | glare.fcu | stored-only | controlPower, ecam, interlocks, systemEffects |
+| HDG/TRK (`fcu.hdg`) | glare.fcu | stored-only | controlPower, ecam, interlocks, systemEffects |
+| HDG-V/S / TRK-FPA (`fcu.trkfpa`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| AP 1 (`fcu.ap1`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| AP 2 (`fcu.ap2`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| A/THR (`fcu.athr`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| ALT (`fcu.alt`) | glare.fcu | stored-only | controlPower, ecam, interlocks, systemEffects |
+| ALT 100/1000 (`fcu.altinc`) | glare.fcu | stored-only | controlPower, ecam, source, systemEffects |
+| METRIC ALT (`fcu.metric`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| EXPED (`fcu.exped`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| V/S/FPA (`fcu.vs`) | glare.fcu | stored-only | controlPower, ecam, interlocks, systemEffects |
+| APPR (`fcu.appr`) | glare.fcu | stored-only | controlPower, ecam, interlocks, lights, systemEffects |
+| F/O QNH (`efis.qnh2`) | glare.efis.r | aux-sourced | controlPower, ecam, interlocks |
+| F/O FD (`efis.fd2`) | glare.efis.r | stored-only | controlPower, ecam, lights, source, systemEffects |
+| F/O LS (`efis.ls2`) | glare.efis.r | stored-only | controlPower, ecam, lights, source, systemEffects |
+| CSTR (`efis.cstr2`) | glare.efis.r | stored-only | controlPower, ecam, lights, source, systemEffects |
+| WPT (`efis.wpt2`) | glare.efis.r | stored-only | controlPower, ecam, lights, source, systemEffects |
+| VOR.D (`efis.vord2`) | glare.efis.r | stored-only | controlPower, ecam, lights, source, systemEffects |
+| NDB (`efis.ndb2`) | glare.efis.r | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ARPT (`efis.arpt2`) | glare.efis.r | stored-only | controlPower, ecam, lights, source, systemEffects |
+| F/O ND MODE (`efis.ndmode2`) | glare.efis.r | fbw-rust | ecam |
+| F/O ND RANGE (`efis.range2`) | glare.efis.r | fbw-rust | ecam |
+| ADF/VOR 1 (`efis.navaid1_2`) | glare.efis.r | stored-only | controlPower, ecam, source, systemEffects |
+| ADF/VOR 2 (`efis.navaid2_2`) | glare.efis.r | stored-only | controlPower, ecam, source, systemEffects |
 
 <!-- END GENERATED CONTROLS -->
