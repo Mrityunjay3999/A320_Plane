@@ -27,10 +27,12 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | HYD G/B/Y SYS LO PR | Not in FBW PseudoFWC at the pinned commit. Trainer wording and conditions (pressure < 1450 psi with the system's source running; pump/PTU OFF once reservoir low) | Trainer-authored |
 | MASTER WARN/CAUT, CRC, single chime, CLR/RCL/EMER CANC | Behaviour written from the FBW docs ECAM pages and FWC structure; aurals are synthesised tones, not recordings | Trainer implementation |
 | STATUS page content | INOP SYS and limitations per alert are trainer-authored from public descriptions | Trainer-authored |
+| Thrust lever detent angles and N1 mapping | TOGA 45°, FLX/MCT 35°, CL 25°, IDLE 0°, REV IDLE −6°, MAX REV −20° (common published values, not taken from FBW); N1 linear between FBW idle and 93 % TOGA / 70 % max reverse until FBW thrust limit tables are ported | Unverified |
+| Speed brake lever | Stored only: FBW spoiler logic is in the SEC (C++), Phase 7 | Pending |
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
 
 <!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->
-## Controls with unverified fields (164 of 164)
+## Controls with unverified fields (175 of 181)
 
 | Control | Panel | Implementation | Unverified fields |
 |---|---|---|---|
@@ -198,5 +200,16 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | ENG 2 MASTER (`eng.master2`) | ped.eng | aux-sourced | controlPower, ecam, timing |
 | ENG 2 FIRE (`eng.fire2`) | ped.eng | aux-sourced | controlPower, ecam, lights, source |
 | ENG 2 FAULT (`eng.fault2`) | ped.eng | stored-only | controlPower, ecam, lights, source, systemEffects |
+| SPEED BRAKE (`spdbrk.lever`) | ped.levers | stored-only | controlPower, simWrites, systemEffects |
+| THR LEVER 1 (`thr.lever1`) | ped.levers | fbw-rust | ecam, positions, systemEffects, timing |
+| THR LEVER 2 (`thr.lever2`) | ped.levers | fbw-rust | ecam, positions, systemEffects, timing |
+| LDG GEAR (`gear.lever`) | main.gear | fbw-rust | ecam |
+| L (`gear.ind0`) | main.gear | fbw-rust | ecam, lights, source |
+| NOSE (`gear.ind1`) | main.gear | fbw-rust | ecam, lights, source |
+| R (`gear.ind2`) | main.gear | fbw-rust | ecam, lights, source |
+| A/SKID & N/W STRG (`askid`) | main.gear | fbw-rust | ecam |
+| ACCU PRESS (`brk.accu`) | main.gear | fbw-rust | ecam |
+| BRAKES L (`brk.left`) | main.gear | fbw-rust | ecam |
+| BRAKES R (`brk.right`) | main.gear | fbw-rust | ecam |
 
 <!-- END GENERATED CONTROLS -->

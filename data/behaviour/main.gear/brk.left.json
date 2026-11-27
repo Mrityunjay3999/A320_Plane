@@ -1,0 +1,38 @@
+{
+  "id": "brk.left",
+  "panel": "main.gear",
+  "label": "BRAKES L",
+  "positions": [],
+  "mechanics": {
+    "kind": "display",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "display": "1"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/main.gear/brk.left.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/hydraulic/brake_circuit.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/accu/"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

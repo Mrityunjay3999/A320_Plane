@@ -37,11 +37,11 @@ function Shell() {
       <main style={{ zoom }}>
         {!ready && !error && <div className="loading">Loading FlyByWire systems…</div>}
         {error && <div className="loading error" role="alert">The simulator could not start: {error}</div>}
-        {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="pedestal" label="Pedestal: engine panel" /></div></div>}
+        {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="main" label="Main panel: gear, autobrake, brakes" /><OverheadView area="pedestal" label="Pedestal" /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
         {ready && view === 'ecam' && <EcamView />}
-        {ready && view === 'ped' && <><OverheadView area="pedestal" label="Pedestal" /><div className="placeholder">Engine panel built (Phase 3). The rest of the pedestal (MCDU, RMP, thrust levers, flaps…) is Phase 5.</div></>}
-        {ready && view === 'glare' && <div className="placeholder">This view is built in Phase 5. See docs/PROGRESS.md.</div>}
+        {ready && view === 'ped' && <><OverheadView area="pedestal" label="Pedestal" /><div className="placeholder">Engine panel, thrust levers, flaps, speed brake and parking brake built. MCDU, RMP/ACP, ATC/TCAS, weather radar and trims are the next Phase 5 items.</div></>}
+        {ready && view === 'glare' && <><OverheadView area="main" label="Main panel" /><div className="placeholder">Gear, autobrake and brake indicator built. FCU, EFIS, PFD/ND, ISIS and clock are the next Phase 5 items.</div></>}
       </main>
       {instr && <Instructor onClose={() => setInstr(false)} />}
       <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>

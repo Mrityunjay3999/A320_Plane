@@ -1,0 +1,48 @@
+{
+  "id": "askid",
+  "panel": "main.gear",
+  "label": "A/SKID & N/W STRG",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "ANTISKID BRAKES ACTIVE": 1
+    },
+    "OFF": {
+      "ANTISKID BRAKES ACTIVE": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/main.gear/askid.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#autobrake-gear-lever-and-gear-annunciation",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/autobrake-gear/"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

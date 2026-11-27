@@ -1,0 +1,62 @@
+{
+  "id": "brkfan",
+  "panel": "main.gear",
+  "label": "BRK FAN",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "HOT": "(L:A32NX_ELEC_AC_2_BUS_IS_POWERED, Bool)",
+    "ON": "(L:A32NX_ELEC_AC_2_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "OFF": {
+      "BRAKE_FAN_BTN_PRESSED": 0
+    },
+    "ON": {
+      "BRAKE_FAN_BTN_PRESSED": 1
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "HOT",
+      "colour": "amber",
+      "condition": "(L:A32NX_BRAKES_HOT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:1053 (PUSH_BKRFAN_IMPORTED)"
+    },
+    {
+      "legend": "ON",
+      "colour": "blue",
+      "condition": "(L:A32NX_BRAKE_FAN_BTN_PRESSED, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:1053 (PUSH_BKRFAN_IMPORTED)"
+    }
+  ],
+  "ecam": "BRAKE FAN memo.",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/main.gear/brkfan.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/autobrake-gear/"
+  ],
+  "unverified": []
+}

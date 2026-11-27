@@ -160,12 +160,18 @@ pub struct Inputs {
     pub alt_ft: f64,
     pub mach: f64,
     pub p_hpa: f64,
+    /// Thrust lever angle (AUTOTHRUST_TLA:n), degrees: IDLE 0, CL 25, FLX/MCT 35, TOGA 45, reverse < 0.
+    pub tla: f64,
 }
 
 /// UNVERIFIED engine-core stand-in parameters (MSFS turbine model replacement).
 const MOTORING_RATE: f64 = 2.6; // %N2 per s with starter air at low N2
 const MOTORING_MAX: f64 = 28.; // dry motoring stabilises around this N2
 const COMBUSTION_RATE: f64 = 0.11; // 1/s toward idle once fuel flows
+/// UNVERIFIED thrust mapping end points (sea level ISA, LEAP-1A): TOGA N1/N2, max reverse N1.
+const TOGA_N1: f64 = 93.0;
+const TOGA_N2: f64 = 98.0;
+const MAX_REV_N1: f64 = 70.0;
 
 impl Engine {
     pub fn new(number: usize) -> Self {
@@ -255,12 +261,24 @@ impl Engine {
                 self.sim_n2 = self.sim_n2.min(self.n2.max(0.));
             }
             EngineState::On => {
-                // Thrust levers arrive in Phase 5: engine held at idle (UNVERIFIED simplification of
-                // FBW updatePrimaryParameters/updateEGT, which follow the MSFS core at any thrust).
-                self.n1 = idle.n1;
-                self.n2 = idle.n2;
-                self.ff = idle.ff;
-                self.egt += (idle.egt - self.egt) * (1. - (-0.5 * dt).exp());
+                // N1 from thrust lever angle (UNVERIFIED linear mapping until FBW's thrust limit
+                // tables are ported), spooling with a first-order lag. EGT and FF at that N1 use
+                // FBW's corrected EGT / fuel-flow polynomials as in generateIdleParameters.
+                let target_n1 = if i.tla >= 0. {
+                    idle.n1 + (i.tla.min(45.) / 45.) * (TOGA_N1 - idle.n1)
+                } else {
+                    idle.n1 + (-i.tla).min(20.) / 20. * (MAX_REV_N1 - idle.n1)
+                };
+                let tau = if target_n1 > self.n1 { 3.0 } else { 2.0 };
+                self.n1 += (target_n1 - self.n1) * (1. - (-dt / tau).exp());
+                let frac = ((self.n1 - idle.n1) / (TOGA_N1 - idle.n1)).clamp(0., 1.2);
+                self.n2 = idle.n2 + frac * (TOGA_N2 - idle.n2);
+                let t2 = model::theta2(i.mach, i.ambient_c);
+                let cn1 = self.n1 / t2.sqrt();
+                let cff = model::corrected_ff(cn1, i.mach, i.alt_ft).max(0.);
+                self.ff = cff * 0.453592 * model::delta2(i.mach, i.p_hpa) * t2.sqrt();
+                let egt_target = model::corrected_egt(cn1, cff, i.mach, i.alt_ft) * t2;
+                self.egt += (egt_target - self.egt) * (1. - (-0.5 * dt).exp());
                 self.oil_temp += (i.ambient_c + 75. - self.oil_temp) * (1. - (-0.01 * dt).exp());
             }
             _ => {

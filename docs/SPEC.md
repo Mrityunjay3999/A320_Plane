@@ -1,10 +1,10 @@
 # Claude Code Build Prompt: A320 Flight Deck Procedure Trainer (Web)
 
-This is the single, complete master prompt. It contains every requirement: scope, rules, open source resources, the exact source map (section 2A), the full control inventory (section 4), and the functional fidelity contract that every control must meet (section 5A).
+This is the single, complete master prompt. It contains every requirement: scope, rules, open source resources, the exact source map (section 2A), the full control inventory (section 4), the functional fidelity contract that every control must meet (section 5A), the full FMS (section 7A), completeness items (section 7B) and the immersive 3D flight deck (section 10A).
 
 Copy everything below the line into Claude Code, run from an empty project folder. Claude Code should also save this file as `docs/SPEC.md` in the repo and treat it as the source of truth.
 
-**Section index**: 0 Role and goal · 1 Hard rules · 2 Resources · 2A Exact source map · 3 Architecture · 4 Control inventory · 5 Control primitives · 5A Functional fidelity contract · 6 ECAM · 7 Systems · 8 Failures · 9 Training engine · 10 UI · 11 Phases and tests · 12 Output
+**Section index**: 0 Role and goal · 1 Hard rules · 2 Resources · 2A Exact source map · 3 Architecture · 4 Control inventory · 5 Control primitives · 5A Functional fidelity contract · 6 ECAM · 7 Systems · 7A FMGS / MCDU · 7B Completeness items · 8 Failures · 9 Training engine · 10 UI · 10A 3D flight deck · 11 Phases and tests · 12 Output
 
 ---
 
@@ -368,6 +368,71 @@ Use FBW Rust/TS logic for all of these; list any gaps in `UNVERIFIED.md`.
 
 ---
 
+## 7A. FMGS / MCDU (full flight management system)
+
+The FMS must be complete enough to do a real **FMGS preparation** and fly every phase with managed guidance. Reuse FBW code: `fbw-a32nx/src/systems/fmgc/`, `fbw-common/src/systems/fmgc/`, `fbw-common/src/systems/navdata/`, `fbw-a32nx/src/systems/instruments/src/MCDU/` (section 2A). Every page, field, colour and format must follow FBW; anything FBW lacks is built from FBW docs (`docs/pilots-corner/a32nx/a32nx-beginner-guide/preparing-mcdu.md` and the MCDU briefing pages) and tagged `unverified`.
+
+### 7A.1 MCDU hardware behaviour
+- All keys: DIR, PROG, PERF, INIT, DATA, F-PLN, RAD NAV, FUEL PRED, SEC F-PLN, ATC COMM, MCDU MENU, AIRPORT, slew up/down, NEXT PAGE, alphanumeric keys, CLR (single and long press), OVFY, "/", "+/-", SP, BRT/DIM, line select keys 1L to 6L and 1R to 6R.
+- Annunciators: FAIL, FM, FM1, FM2, IND, RDY, MCDU MENU.
+- Scratchpad rules: entry, format checking, "FORMAT ERROR", "NOT ALLOWED", "ENTRY OUT OF RANGE" and other scratchpad messages exactly as FBW.
+- Colour and font rules: amber boxes (mandatory), blue dashes (optional), cyan (modifiable), green (FMS computed), magenta (constraints), yellow (temporary), white (labels), small vs large font for computed vs entered.
+- Two independent MCDUs (CM1 and CM2) sharing FMGC data, with dual/independent/single FMGC modes.
+
+### 7A.2 Pages that must work
+| Group | Pages |
+|---|---|
+| Startup | MCDU MENU, A/C STATUS (database, IDLE/PERF factor, CHG CODE), INIT A, INIT B (or FUEL PRED on ground per variant), IRS INIT (position alignment) |
+| Flight plan | F-PLN A and B, LAT REV (DEPARTURE, ARRIVAL, VIA/GO TO airways, HOLD, NEXT WPT, NEW DEST, ENABLE ALTN), VERT REV (speed/altitude constraints, wind, step climb, descent speed limit), DEPARTURE (runway, SID, transition), ARRIVAL (approach, via, STAR, transition), AIRWAYS, HOLD, DIR TO (including ABEAM, radial in/out), F-PLN discontinuities, TMPY insert/erase, OVFY |
+| Secondary | SEC F-PLN (copy active, swap, delete, activate) |
+| Navigation | RAD NAV (VOR, ILS, ADF manual and auto tuning), PROG (CRZ level, OPT/REC MAX, BRG/DIST TO, required/estimated accuracy, GPS PRIMARY), FIX INFO, POSITION MONITOR, SELECTED NAVAIDS, GPS MONITOR, IRS MONITOR |
+| Performance | PERF TAKE OFF (V1/VR/V2, TRANS ALT, THR RED/ACC, FLAPS/THS, FLEX TO TEMP, ENG OUT ACC), PERF CLB, PERF CRZ, PERF DES, PERF APPR (QNH, TEMP, MAG WIND, TRANS ALT, VAPP, MDA/DH, LDG CONF), PERF GO AROUND, ACTIVATE APPR phase |
+| Fuel | FUEL PRED (in flight), FOB, extra fuel, ALTN, final reserve |
+| Wind | CLIMB WIND, CRUISE WIND, DESCENT WIND, HISTORY WIND |
+| Data | DATA INDEX (POSITION MONITOR, IRS MONITOR, GPS MONITOR, A/C STATUS, CLOSEST AIRPORTS, EQUITIME POINT, WAYPOINTS, NAVAIDS, RUNWAYS, ROUTES, pilot stored elements) |
+| Datalink (simplified) | ATSU / AOC menu (W/B request, flight plan init request), ATC COMM pages as text only |
+
+### 7A.3 Guidance and links to the rest of the aircraft
+- FMGC drives FD, AP, A/THR and FMA modes (managed vs selected) via the FCU, using FBW autoflight logic.
+- Flight phases: PREFLIGHT, TAKEOFF, CLIMB, CRUISE, DESCENT, APPROACH, GO AROUND, DONE, with automatic and manual transitions.
+- ND shows the active and temporary flight plan, constraints, pseudo-waypoints (T/C, T/D, SPD LIM, DECEL), holds and missed approach.
+- PFD shows V-speeds from PERF, speed targets, MDA/DH, ILS frequency and course.
+- FMS predictions (time, fuel, altitude at each waypoint) computed by FBW's prediction code.
+- FM failures (FM1/FM2 FAULT, single FMGC operation) available in the failure list and reflected on the MCDU annunciators and ECAM.
+
+### 7A.4 Navigation database (free and legal only)
+- Do not use Navigraph or Microsoft Flight Simulator data (both licensed).
+- Use free sources: **FAA CIFP** (public domain ARINC 424 data for US airports, procedures and navaids, https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/cifp/), **OurAirports** (public domain airports and runways, https://ourairports.com/data/), and FBW's own test navdata if its licence allows.
+- Write `tools/build-navdb.ts` that converts these into the format FBW's `navdata` code expects. Show the database name and validity on A/C STATUS.
+- Ship at least 10 airports with full SIDs, STARs and approaches (for example KPHX, KLAX, KSFO, KJFK, KBOS, KDFW, KDEN, KSEA, KORD, KLAS) and allow importing more.
+
+### 7A.5 FMGS training and validation
+- **Guided FMGS preparation** flow in the standard order (A/C STATUS, INIT A, F-PLN with departure, airways and arrival, RAD NAV, INIT B / FUEL PRED, PERF TAKE OFF, SEC F-PLN), with each field validated against a generated flight plan briefing (route, weights, fuel, runway, V-speeds).
+- Cross-check exercise: trainee compares F-PLN against the briefing; discrepancies are scored.
+- Scenarios: runway change before takeoff, DIR TO, new destination, hold entry, approach change, go-around and second approach, diversion with ALTN, FM1 failure.
+- Each MCDU page has an Explore help card (what each line means, which entries are allowed), paraphrased from FBW docs.
+- Tests: every page renders, every line select key performs its action, every scratchpad error case, plus golden tests for a full KPHX to KLAX preparation and flight plan.
+
+---
+
+## 7B. Completeness items (fill the remaining gaps)
+
+1. **Aircraft variants**: default A320neo (CFM LEAP-1A26, matching FBW). Add a variant switch for A320ceo (CFM56 and IAE V2500) only where FBW or FlightGear provides the logic; show differences (for example engine indications, fuel tank pumps, ECAM pages) and tag gaps `unverified`.
+2. **Ground services panel** (instructor station): GPU connect/disconnect, ground air (HP/LP), chocks, wheel chocks warning, doors (passenger, cargo, catering) open/close for the DOOR page, refuelling to a target fuel load, boarding/payload, pushback with tug and steering disconnect, ground crew interphone calls.
+3. **Weight and balance and loadsheet**: generated loadsheet (ZFW, ZFWCG, TOW, fuel) feeding INIT B / FUEL PRED and PERF TAKE OFF; simple trim sheet for THS setting.
+4. **Takeoff and landing performance**: use FBW `shared/src/performance/` code for V-speeds and FLEX; show them in an EFB page.
+5. **Normal checklist content**: build `data/checklists.json` from FBW docs (beginner guide) and cross-check with FlightGear `A32X-Checklists.xml`; wording paraphrased; operator-variable items marked.
+6. **Weather and environment**: OAT, QNH, wind, visibility, cloud, precipitation, icing conditions (drive anti-ice and icing ECAM), windshear events; METAR-style input in the instructor station.
+7. **Time controls**: pause, 1x, 2x, 4x, 8x, plus "skip" buttons for IRS alignment and APU start; scoring ignores time compression.
+8. **Multi-crew**: virtual PM/PF that reads ECAM actions, makes standard callouts and confirms guarded actions; optional two-person online crew mode is out of scope for now (document as future work).
+9. **In-app manual**: getting started, controls guide for 2D and 3D, system explanations (paraphrased with source links), glossary, keyboard shortcuts, and a "what is simulated" page listing coverage and `unverified` items.
+10. **Data persistence**: save/load sessions, progress and settings in IndexedDB; export/import JSON; no account or server required.
+11. **Hosting**: build as a static PWA deployable to GitHub Pages or Vercel (free tiers), works offline after first load; include deployment instructions in `README.md`.
+12. **Quality gates**: lint, type check, unit, control, parity, E2E and visual tests run in GitHub Actions on every push; the coverage audit (section 11) must not regress.
+13. **Legal and safety notices**: unofficial trainer disclaimer on the start screen and in the manual; credits page listing every open source project and licence.
+
+---
+
 ## 8. Failures and scenarios
 
 1. Load the **full FBW failure list** (`fbw-a32nx/src/systems/failures/src/a320.ts`, see section 2A) into `data/failures.json`, and cross-check against FlightGear `AircraftConfig/fail.xml`. Every failure available in FBW must be injectable.
@@ -445,6 +510,82 @@ Use FBW Rust/TS logic for all of these; list any gaps in `UNVERIFIED.md`.
 
 ---
 
+## 10A. Immersive 3D flight deck (feels like sitting in the real cockpit)
+
+### 10A.1 Goal
+The trainee must be able to sit in a **full 3D A320 flight deck**, look in every direction (forward panels, overhead, pedestal, side consoles, behind to the aft overhead and circuit breakers, out of the windows), and **touch and operate every control in 3D** with exactly the same behaviour as the 2D panels (section 5A). The 3D cockpit and the 2D panels share one sim state: a switch moved in 3D is moved in 2D and vice versa.
+
+### 10A.2 Technology (free and open source only)
+| Need | Use | Licence |
+|---|---|---|
+| 3D engine | Three.js (https://github.com/mrdoob/three.js) with React Three Fiber (https://github.com/pmndrs/react-three-fiber) and drei helpers | MIT |
+| Post effects (annunciator glow, display bloom) | pmndrs postprocessing | MIT |
+| Physics-free interaction | Three.js Raycaster | MIT |
+| VR / headset mode | WebXR (built into browsers), @react-three/xr | MIT |
+| Model creation | Blender (https://www.blender.org) driven by Python (bpy) scripts kept in `tools/blender/` | Blender is GPL; the models you create are yours |
+| Model format | glTF 2.0 / GLB with Draco or Meshopt compression | Open standard |
+| Textures | KTX2 / Basis Universal compressed textures | Apache-2.0 |
+| Fonts on panels and displays | B612 (SIL OFL) or the FBW fonts listed in section 2A | OFL / GPL |
+
+### 10A.3 3D model rules
+1. **Build an original model.** Do not use FlyByWire's 3D models or textures (Microsoft Flight Simulator assets), any model ripped from a commercial simulator, or any model with an unclear licence. FlightGear's A320 cockpit model is GPL-2.0 only and cannot be merged into this GPL-3.0 project; use it only as a visual layout reference.
+2. Generate the cockpit procedurally with Blender Python scripts so the model is reproducible and editable: shell, windows and frames, glareshield, main instrument panel, overhead fwd and aft, pedestal, side consoles, two pilot seats, sidesticks, tillers, rudder pedals, observer seat area, cockpit door, sun visors, window handles, oxygen mask boxes, cup holders and document holders.
+3. Panel layout and spacing must follow section 4 and the FBW docs panel pages (section 2A). Use real-world proportions; mark any measurement that is estimated as `unverified` in `docs/UNVERIFIED.md`.
+4. Every control from section 4 is a **separate named 3D object** (`ctl_<panel>_<control>`) with its own pivot, so it can animate (pushbuttons depress, guards flip, knobs rotate with detents, toggles snap, levers travel through gates, C/B collars pull out).
+5. **Live panels and displays**: render each panel face and each display (PFD, ND, E/WD, SD, MCDU, FCU, RMP, ISIS, clock, DCDU, battery voltage, ATC panel) from the same React/SVG components used in 2D into canvas textures (render-to-texture), updated at display refresh rate. Lights use emissive materials driven by sim state so annunciators glow realistically.
+6. Asset budget: total compressed 3D assets under 40 MB, under 300k triangles for the full cockpit, LOD for distant parts, lazy load the aft overhead and side consoles.
+
+### 10A.4 Views and camera
+- Default eye position: Captain seat (CM1); switch to First Officer seat (CM2) and observer seat.
+- Free look: mouse drag or right-drag on desktop, one-finger drag on iPad, gyroscope look on tablets (optional toggle), WASD/arrow keys for small head movement, scroll or pinch to zoom.
+- Head limits like a real seated pilot (lean forward toward the pedestal and FCU, look up at the overhead, turn to see the aft overhead and C/B panel).
+- **Quick views** (buttons and number keys): Forward/PFD, FCU and glareshield, ECAM, MCDU CM1, MCDU CM2, Pedestal, Overhead fwd, Overhead aft, Captain side console, F/O side console, Outside left, Outside right, Wide.
+- **Tap-to-focus**: double tap any panel to glide the camera close to it; double tap again to return.
+- 2D/3D toggle at any time, with the same panel focused in both.
+
+### 10A.5 Interaction in 3D (must match section 5A behaviour)
+| Control type | 3D gesture |
+|---|---|
+| Pushbutton | Tap; button visibly depresses and lights change |
+| Guarded pushbutton | Tap guard to lift (animated), tap button to press; guard closes on second tap of the guard |
+| Rotary selector | Drag in a circle or tap left/right side; snaps to detents with click sound |
+| Continuous knob | Drag or scroll to turn; FCU knobs: tap = push, swipe up or long press = pull |
+| Toggle switch | Drag up/down or tap upper/lower half; spring-loaded switches return |
+| Lift-to-move switch (ENG MASTER) | Long press to lift, then drag |
+| Levers (thrust, flaps, speedbrake, gear, parking brake) | Drag along the travel path; gates and detents must be respected (for example flaps lever must be lifted through each gate, reverse requires idle first) |
+| Circuit breakers | Tap to pull, tap to push |
+| Sidestick, tiller, pedals | Drag the 3D stick, or gamepad/joystick; takeover pb works |
+
+- Hover (desktop) or press-and-hold (touch) shows the control name and current position; long press opens the Explore card (section 9.1).
+- In Guided flows, the target control pulses with a soft outline in 3D, and an arrow appears at the screen edge if it is out of view.
+- Wrong-control detection and scoring work identically in 3D (section 9.3).
+
+### 10A.6 Lighting, sound and environment
+- Day, dusk and night presets; real light controls drive the scene: DOME, OVHD INTEG LT, main panel flood, pedestal flood, console/floor lights, reading lights, display brightness knobs, ANN LT BRT/DIM/TEST.
+- Sun position and window glare by time of day; displays readable with correct brightness behaviour.
+- Positional (3D) audio: switch clicks from the control position, chimes from the speakers, engine and APU sound from outside, PTU sound, airflow, rain.
+- **Outside view**: simple but believable airport environment around the parked aircraft (apron, stand markings, terminal blocks, runway and taxiway with lights, sky and clouds); scripted motion for taxi, takeoff, cruise and approach phases (section 7 world model). Ground crew/GPU visible when connected (instructor station).
+
+### 10A.7 VR mode (optional but planned)
+- WebXR session for standalone headsets (for example Meta Quest browser): seated scale, hand tracking or controllers to press, turn and pull controls; same behaviour and scoring.
+- Comfort: no artificial camera motion while seated, snap-turn only in walk-around mode.
+
+### 10A.8 Exterior walk-around (optional)
+- Third-person mode to walk around the aircraft for the exterior inspection flow, with checkpoints (probes, static ports, tyres, brakes, engines, doors, lights) and a checklist; uses its own original low-poly exterior model.
+
+### 10A.9 Performance and fallback
+- 60 fps on a 2020+ laptop, 30 fps minimum on iPad (A12 or newer), measured with an in-app FPS meter.
+- Quality presets: Low / Medium / High (resolution scale, shadows, bloom, texture size).
+- If WebGL2 is unavailable or fps is too low, offer the 2D panel mode automatically.
+
+### 10A.10 Tests
+- Raycast test for every control: clicking its 3D object triggers the same sim action as the 2D control.
+- Animation test: each control's 3D pose matches its sim position.
+- Visual regression screenshots (Playwright) for each quick view in day and night.
+- Performance test on a recorded camera path with a frame-time budget.
+
+---
+
 ## 11. Build phases and acceptance criteria
 
 | Phase | Deliverable | Done when |
@@ -454,11 +595,13 @@ Use FBW Rust/TS logic for all of these; list any gaps in `UNVERIFIED.md`.
 | 2 | Electrical + APU + lighting wired to sim, ECAM E/WD memos, SD ELEC/APU pages, ECP | Cold & dark to APU running with correct memos and SD pages; ANN LT TEST works |
 | 3 | Bleed, packs, fuel, hydraulics, engines start, SD pages for each | Full automatic engine start on both engines matches FBW behaviour in a recorded test |
 | 4 | FWC full port, failure injection UI, STATUS page, aural alerts | All curated scenarios in section 8.3 trigger the right ECAM; actions auto-clear |
-| 5 | Glareshield, main panel, pedestal, MCDU basic FMGS, PFD/ND | Complete cockpit preparation possible using only in-app controls |
+| 5 | Glareshield, main panel, pedestal, PFD/ND, full FMGS/MCDU per section 7A, free nav database | Complete cockpit preparation including full FMGS preparation (7A.5) possible using only in-app controls; all 7A.2 pages pass their tests |
 | 6 | Training engine: flows, checklists, validations, scoring, debrief, exam | Every flow in 9.2 runs in Guided, Practice and Exam modes with correct scoring |
 | 7 | Flight phases via scripted profiles: taxi, takeoff, cruise, approach | Flight-phase inhibitions and T.O/LDG memos verified in tests |
 | 8 (optional) | JSBSim WASM flight model, sidestick flying, autopilot | Hand-flown circuit possible |
 | 9 | Polish: overhead aft, C/Bs, sounds, PWA offline, accessibility, docs | Lighthouse PWA pass; all E2E tests green |
+| 10 | 3D flight deck (10A.1 to 10A.6, 10A.9): procedural Blender model, live panel textures, all controls interactive in 3D, views, lighting, positional sound, outside view | Every section 4 control passes its 3D raycast and animation tests; quick views pass visual tests; fps targets met |
+| 11 | Completeness items (7B), VR mode (10A.7), exterior walk-around (10A.8) | All 7B items implemented and tested; VR session works in a WebXR browser; walk-around checklist runs end to end |
 
 **Rule for every phase**: a control wired in that phase counts as done only when its section 5A behaviour spec is complete and its control tests (5A.5) pass. Report the per-panel count in `docs/PROGRESS.md`.
 
@@ -477,4 +620,5 @@ Use FBW Rust/TS logic for all of these; list any gaps in `UNVERIFIED.md`.
 2. Keep `docs/PROGRESS.md` updated (phase, what works, what is blocked, coverage numbers).
 3. Keep `docs/UNVERIFIED.md` and `CREDITS.md` updated.
 4. Never stop at a mock: if something cannot be done with real sourced logic, say so in PROGRESS.md and continue with the next item.
-5. At the end of each phase, give me the exact command to run the app locally (`npm install && npm run dev`) and the URL.
+5. After Phase 10, give me the command to launch the 3D view and the list of quick-view keys.
+6. At the end of each phase, give me the exact command to run the app locally (`npm install && npm run dev`) and the URL.

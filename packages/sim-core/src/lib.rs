@@ -274,6 +274,7 @@ impl SimCore {
                 alt_ft: 0.,
                 mach: 0.,
                 p_hpa,
+                tla: self.get(&format!("AUTOTHRUST_TLA:{n}")),
             };
             self.engines[idx].update(dt, &inputs);
             let e = &self.engines[idx];

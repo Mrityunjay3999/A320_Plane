@@ -68,6 +68,8 @@ export function computeMemos(get: Get, s = computeState(get)): MemoLine[] {
     const code = t === 3 ? '000003101' : t === 2 ? '000003104' : '000003107';
     add('0000031', s.engineRunning ? String(+code + 2).padStart(9, '0') : code, 'LEFT', 7185, 'unverified', 'IR IN ALIGN 1-3 MN code selection follows the >= 4 MN pattern');
   }
+  // GND SPLRS ARMED (PseudoFWC 0000055): spoilers armed = speed brake lever in ARM (trainer handle value -0.1)
+  if (get('SPOILERS_HANDLE_POSITION') < -0.05) add('0000055', '000005501', 'LEFT', 7260);
   if (get('CABIN SEATBELTS ALERT SWITCH') > 0.5) add('0000080', '000008001', 'LEFT', 7269);
   // FBW reads L:A32NX_NO_SMOKING_MEMO (set by model XML). Trainer: switch ON (0). UNVERIFIED for AUTO.
   if (get('XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION') === 0) add('0000090', '000009001', 'LEFT', 7278, 'unverified', 'NO_SMOKING_MEMO derived from switch ON; AUTO with gear down not modelled');
@@ -89,5 +91,7 @@ export function computeMemos(get: Get, s = computeState(get)): MemoLine[] {
   const ldg = (v: number) => get(v === 2 ? 'LIGHTING_LANDING_2' : 'LIGHTING_LANDING_3') < 2;
   if (ldg(2) || ldg(3)) add('0000190', '000019001', 'RIGHT', 7573, 'unverified', 'Extended as soon as the switch leaves RETRACT');
   if (get('BRAKE_FAN_BTN_PRESSED') > 0.5) add('0000220', '000022001', 'RIGHT', 7587);
+  // PARK BRK (PseudoFWC 0000200): parking brake set, flight phases 1, 2, 9, 10 (trainer: lever position, phases 1-2)
+  if (get('PARK_BRAKE_LEVER_POS') > 0.5 && (s.flightPhase === 1 || s.flightPhase === 2)) add('0000200', '000020001', 'RIGHT', 7395);
   return s.powered ? out : [];
 }

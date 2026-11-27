@@ -1,0 +1,55 @@
+{
+  "id": "gear.ind0",
+  "panel": "main.gear",
+  "label": "L",
+  "positions": [],
+  "mechanics": {
+    "kind": "annunciator",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "▼": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or",
+    "UNLK": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "▼",
+      "colour": "green",
+      "condition": "(L:A32NX_LGCIU_1_LEFT_GEAR_DOWNLOCKED, Bool)",
+      "status": "unverified",
+      "source": "FBW Rust LGCIU 1 discrete"
+    },
+    {
+      "legend": "UNLK",
+      "colour": "red",
+      "condition": "(L:A32NX_LGCIU_1_LEFT_GEAR_UNLOCKED, Bool)",
+      "status": "unverified",
+      "source": "FBW Rust LGCIU 1 discrete"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/main.gear/gear.ind0.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/autobrake-gear/"
+  ],
+  "unverified": [
+    "ecam",
+    "lights",
+    "source"
+  ]
+}

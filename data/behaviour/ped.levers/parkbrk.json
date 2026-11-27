@@ -1,0 +1,47 @@
+{
+  "id": "parkbrk",
+  "panel": "ped.levers",
+  "label": "PARK BRK",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "PARK_BRAKE_LEVER_POS": 1
+    },
+    "OFF": {
+      "PARK_BRAKE_LEVER_POS": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "PARK BRK memo (PseudoFWC 0000200); CONFIG PARK BRK ON at T.O power.",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "coldDark": "ON",
+    "taxi": "OFF"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ped.levers/parkbrk.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#parking-brake",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/parking-brake/"
+  ],
+  "unverified": []
+}

@@ -60,8 +60,8 @@ function engFire(n: 1 | 2): AlertDef {
     // (ENG ON FIRE, set by the trainer fire failure) so the warning precedes the crew action.
     active: (c) => on(c, `FIRE_TEST_ENG${n}`) || on(c, pb) || on(c, `ENG ON FIRE:${n}`),
     lines: [
-      { code: code(2), show: () => false }, // THR LEVER IDLE (flight, TLA != 0): thrust levers Phase 5
-      { code: code(3), show: () => false }, // THR LEVERS IDLE (ground, TLA != 0)
+      { code: code(2), show: (c) => !c.onGround && c.get(`AUTOTHRUST_TLA:${n}`) !== 0 },
+      { code: code(3), show: (c) => c.onGround && (c.get('AUTOTHRUST_TLA:1') !== 0 || c.get('AUTOTHRUST_TLA:2') !== 0) },
       { code: code(4), show: (c) => c.onGround && !on(c, 'PARK_BRAKE_LEVER_POS') },
       { code: code(5), show: (c) => c.onGround && !on(c, 'PARK_BRAKE_LEVER_POS') },
       { code: code(6), show: (c) => c.onGround },

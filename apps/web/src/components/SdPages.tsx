@@ -215,3 +215,70 @@ export function PressPage() {
     </g>
   );
 }
+
+// ---------------------------------------------------------------- WHEEL
+export function WheelPage() {
+  const s = useSim(() => ({
+    gear: (['LEFT', 'NOSE', 'RIGHT'] as const).map((g) => ({ down: on(`LGCIU_1_${g}_GEAR_DOWNLOCKED`), unlk: on(`LGCIU_1_${g}_GEAR_UNLOCKED`) })),
+    temps: [1, 2, 3, 4].map((n) => io.get(`REPORTED_BRAKE_TEMPERATURE_${n}`)),
+    hot: on('BRAKES_HOT'), park: on('PARK_BRAKE_LEVER_POS'), askid: on('ANTISKID BRAKES ACTIVE'), abrk: io.get('AUTOBRAKES_ARMED_MODE'),
+    nw: on('HYD_NW_STRG_DISC_ECAM_MEMO'),
+    spl: [1, 2, 3, 4, 5].map((n) => [io.get(`HYD_SPOILER_${n}_LEFT_DEFLECTION`), io.get(`HYD_SPOILER_${n}_RIGHT_DEFLECTION`)]),
+  }));
+  const gx = [180, 384, 588];
+  return (
+    <g>
+      <Title t="WHEEL" />
+      {s.gear.map((g, i) => (
+        <g key={i}>
+          <rect x={gx[i] - 40} y={200} width="80" height="60" className={g.down ? 'srcbox-green' : g.unlk ? 'srcbox-red' : 'line-white'} fill="none" />
+          <text x={gx[i]} y={240} textAnchor="middle" className={g.down ? 'e-green' : g.unlk ? 'e-red' : 'e-white'}>{g.down ? 'DN' : g.unlk ? 'UNLK' : 'UP'}</text>
+        </g>
+      ))}
+      {s.temps.map((t, i) => (
+        <g key={i}>
+          <text x={[110, 250, 518, 658][i]} y={380} textAnchor="middle" className={t > 300 ? 'e-amber' : 'e-green'}>{t.toFixed(0)}</text>
+          <text x={[110, 250, 518, 658][i]} y={410} textAnchor="middle" className="e-dim">{i + 1}</text>
+        </g>
+      ))}
+      <text x="384" y="380" textAnchor="middle" className="e-cyan sm">°C</text>
+      {s.hot && <text x="384" y="440" textAnchor="middle" className="e-amber">HOT</text>}
+      {!s.askid && <text x="384" y="480" textAnchor="middle" className="e-amber">ANTI SKID</text>}
+      {s.park && <text x="384" y="520" textAnchor="middle" className="e-green">PARK BRK</text>}
+      {s.abrk > 0 && <text x="384" y="560" textAnchor="middle" className="e-green">AUTO BRK {['', 'LO', 'MED', 'MAX'][s.abrk]}</text>}
+      {s.nw && <text x="384" y="600" textAnchor="middle" className="e-green">N/W STEERING DISC</text>}
+      <text x="384" y="130" textAnchor="middle" className="e-white sm">SPLRS</text>
+      {s.spl.map(([l, r], i) => <g key={i}><text x={300 - i * 40} y={160} textAnchor="middle" className={l > 5 ? 'e-green' : 'e-white sm'}>{l > 5 ? '▲' : '—'}</text><text x={468 + i * 40} y={160} textAnchor="middle" className={r > 5 ? 'e-green' : 'e-white sm'}>{r > 5 ? '▲' : '—'}</text></g>)}
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- F/CTL
+export function FctlPage() {
+  const s = useSim(() => ({
+    hyd: (['GREEN', 'BLUE', 'YELLOW'] as const).map((c) => io.get(`HYD_${c}_SYSTEM_1_SECTION_PRESSURE`) > 1450),
+    ail: [io.get('HYD_AIL_LEFT_DEFLECTION'), io.get('HYD_AIL_RIGHT_DEFLECTION')],
+    elev: [io.get('HYD_ELEV_LEFT_DEFLECTION'), io.get('HYD_ELEV_RIGHT_DEFLECTION')],
+    rudTrim: io.get('HYD_RUDDER_TRIM_FEEDBACK_ANGLE'),
+    comps: ['ELAC_1_DIGITAL_OP_VALIDATED', 'ELAC_2_DIGITAL_OP_VALIDATED'].map((v) => on(v)).concat([1, 2, 3].map((n) => !on(`SEC_${n}_FAULT_LIGHT_ON`) && on(`SEC_${n}_PUSHBUTTON_PRESSED`))),
+    spl: [1, 2, 3, 4, 5].map((n) => [io.get(`HYD_SPOILER_${n}_LEFT_DEFLECTION`), io.get(`HYD_SPOILER_${n}_RIGHT_DEFLECTION`)]),
+  }));
+  const hydTxt = (i: number) => s.hyd.map((ok, k) => <tspan key={k} className={ok ? 'e-green' : 'e-amber'}>{'GBY'[k]}</tspan>).filter((_, k) => k === i || i < 0);
+  return (
+    <g>
+      <Title t="F/CTL" />
+      <text x="384" y="90" textAnchor="middle" className="e-white sm">SPD BRK</text>
+      {s.spl.map(([l, r], i) => <g key={i}><text x={330 - i * 40} y={120} textAnchor="middle" className={l > 5 ? 'e-green' : 'e-white sm'}>{l > 5 ? '▲' : '—'}</text><text x={438 + i * 40} y={120} textAnchor="middle" className={r > 5 ? 'e-green' : 'e-white sm'}>{r > 5 ? '▲' : '—'}</text></g>)}
+      <text x="120" y="220" textAnchor="middle" className="e-white">L AIL</text><Num x={150} y={260} v={f0(s.ail[0], 1)} unit="°" />
+      <text x="648" y="220" textAnchor="middle" className="e-white">R AIL</text><Num x={678} y={260} v={f0(s.ail[1], 1)} unit="°" />
+      <text x="384" y="240" textAnchor="middle" className="e-white">ELAC</text>
+      {[0, 1].map((i) => <text key={i} x={350 + i * 70} y={275} textAnchor="middle" className={s.comps[i] ? 'e-green' : 'e-amber'}>{i + 1}</text>)}
+      <text x="384" y="330" textAnchor="middle" className="e-white">SEC</text>
+      {[0, 1, 2].map((i) => <text key={i} x={330 + i * 54} y={365} textAnchor="middle" className={s.comps[2 + i] ? 'e-green' : 'e-amber'}>{i + 1}</text>)}
+      <text x="150" y="470" textAnchor="middle" className="e-white">L ELEV</text><Num x={180} y={510} v={f0(s.elev[0], 1)} unit="°" />
+      <text x="618" y="470" textAnchor="middle" className="e-white">R ELEV</text><Num x={648} y={510} v={f0(s.elev[1], 1)} unit="°" />
+      <text x="384" y="580" textAnchor="middle" className="e-white">RUD</text><Num x={410} y={620} v={f0(s.rudTrim, 1)} unit="°" />
+      <text x="384" y="660" textAnchor="middle">{hydTxt(-1)}</text>
+    </g>
+  );
+}

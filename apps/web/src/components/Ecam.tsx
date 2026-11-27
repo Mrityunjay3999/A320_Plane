@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { arinc, computeMemos, parseEcamText, SdLogic, computeState, Fwc, type FwcOutput, type SdPage } from '../../../../packages/ecam/src';
 import messagesJson from '../../../../data/ecam-messages.json';
 import { client, io, useSim } from '../sim';
-import { BleedPage, CondPage, EngPage, FuelPage, HydPage, PressPage } from './SdPages';
+import { BleedPage, CondPage, EngPage, FctlPage, FuelPage, HydPage, PressPage, WheelPage } from './SdPages';
 import { click, setCrc, singleChime } from '../sound';
 
 const MESSAGES = (messagesJson as { messages: Record<string, { text: string }> }).messages;
@@ -108,6 +108,8 @@ export function Ewd() {
       const fadec = io.get(`FUELSYSTEM VALVE SWITCH:${n}`) > 0.5 || st !== 0;
       return { fadec, n1: io.get(`ENGINE_N1:${n}`), egt: io.get(`ENGINE_EGT:${n}`), n2: io.get(`ENGINE_N2:${n}`), ff: io.get(`ENGINE_FF:${n}`), starting: st === 2 || st === 3 };
     }),
+    // FBW FLAPS_CONF_INDEX: 0 CONF 0, 1 CONF 1, 2 CONF 1+F, 3 CONF 2, 4 CONF 3, 5 FULL
+    conf: { index: io.get('FLAPS_CONF_INDEX'), moving: io.get('IS_FLAPS_MOVING') > 0.5 || io.get('IS_SLATS_MOVING') > 0.5 },
     fobKg: ['FUEL TANK LEFT MAIN QUANTITY', 'FUEL TANK RIGHT MAIN QUANTITY', 'FUEL TANK LEFT AUX QUANTITY', 'FUEL TANK RIGHT AUX QUANTITY', 'FUEL TANK CENTER QUANTITY'].reduce((a, n) => a + io.get(n), 0) * 6.7 * 0.45359237,
   }));
   const left = d.memos.filter((m) => m.side === 'LEFT');
@@ -127,7 +129,8 @@ export function Ewd() {
           <text x="40" y="460" className="e-white">FOB :</text>
           <text x="250" y="460" className="e-green big" textAnchor="end">{Math.round(d.fobKg / 10) * 10}</text>
           <text x="262" y="460" className="e-cyan">KG</text>
-          <text x="560" y="460" className="e-white" textAnchor="middle">S</text><text x="690" y="460" className="e-white" textAnchor="middle">F</text>
+          <text x="530" y="460" className="e-white" textAnchor="middle">S</text><text x="720" y="460" className="e-white" textAnchor="middle">F</text>
+          {d.conf.moving || d.conf.index > 0 ? <text x="625" y="462" className={d.conf.moving ? 'e-cyan' : 'e-green'} textAnchor="middle">{['', '1', '1+F', '2', '3', 'FULL'][d.conf.index] ?? ''}</text> : null}
           <line x1="0" y1="490" x2="768" y2="490" className="sep" />
           <line x1="460" y1="500" x2="460" y2="760" className="sep" />
           {alertLines.length > 0
@@ -282,7 +285,7 @@ function StatusPage() {
 }
 
 function PendingPage({ page }: { page: SdPage }) {
-  return <g><text x="384" y="34" textAnchor="middle" className="e-white e-ul title">{page === 'FCTL' ? 'F/CTL' : page}</text><text x="384" y="300" textAnchor="middle" className="e-dim">This SD page is built in a later phase (WHEEL/F-CTL: Phase 5, CRZ: Phase 7).</text></g>;
+  return <g><text x="384" y="34" textAnchor="middle" className="e-white e-ul title">{page === 'FCTL' ? 'F/CTL' : page}</text><text x="384" y="300" textAnchor="middle" className="e-dim">This SD page (CRZ) is built in Phase 7.</text></g>;
 }
 
 export function Sd() {
@@ -295,7 +298,7 @@ export function Sd() {
       <svg viewBox="0 0 768 768" className={`du-screen ${s.powered ? '' : 'du-off'}`} role="img" aria-label={s.powered ? `SD ${page} page` : 'SD not powered'}>
         <rect width="768" height="768" fill="#000" />
         {s.powered && <>
-          {page === 'ELEC' ? <ElecPage /> : page === 'APU' ? <ApuPage /> : page === 'DOOR' ? <DoorPage /> : page === 'STS' ? <StatusPage /> : page === 'ENG' ? <EngPage /> : page === 'BLEED' ? <BleedPage /> : page === 'HYD' ? <HydPage /> : page === 'FUEL' ? <FuelPage /> : page === 'COND' ? <CondPage /> : page === 'PRESS' ? <PressPage /> : <PendingPage page={page} />}
+          {page === 'ELEC' ? <ElecPage /> : page === 'APU' ? <ApuPage /> : page === 'DOOR' ? <DoorPage /> : page === 'STS' ? <StatusPage /> : page === 'ENG' ? <EngPage /> : page === 'BLEED' ? <BleedPage /> : page === 'HYD' ? <HydPage /> : page === 'FUEL' ? <FuelPage /> : page === 'COND' ? <CondPage /> : page === 'PRESS' ? <PressPage /> : page === 'WHEEL' ? <WheelPage /> : page === 'FCTL' ? <FctlPage /> : <PendingPage page={page} />}
           <line x1="0" y1="700" x2="768" y2="700" className="sep" />
           <text x="20" y="730" className="e-white sm">TAT</text><text x="110" y="730" className="e-green sm" textAnchor="end">{s.sat >= 0 ? '+' : ''}{s.sat.toFixed(0)}</text><text x="116" y="730" className="e-cyan sm">°C</text>
           <text x="20" y="756" className="e-white sm">SAT</text><text x="110" y="756" className="e-green sm" textAnchor="end">{s.sat >= 0 ? '+' : ''}{s.sat.toFixed(0)}</text><text x="116" y="756" className="e-cyan sm">°C</text>

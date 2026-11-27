@@ -1,0 +1,69 @@
+{
+  "id": "thr.lever2",
+  "panel": "ped.levers",
+  "label": "THR LEVER 2",
+  "positions": [
+    "TOGA",
+    "FLX/MCT",
+    "CL",
+    "IDLE",
+    "REV IDLE",
+    "MAX REV"
+  ],
+  "mechanics": {
+    "kind": "lever",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "TOGA": {
+      "AUTOTHRUST_TLA:2": 45
+    },
+    "FLX/MCT": {
+      "AUTOTHRUST_TLA:2": 35
+    },
+    "CL": {
+      "AUTOTHRUST_TLA:2": 25
+    },
+    "IDLE": {
+      "AUTOTHRUST_TLA:2": 0
+    },
+    "REV IDLE": {
+      "AUTOTHRUST_TLA:2": -6
+    },
+    "MAX REV": {
+      "AUTOTHRUST_TLA:2": -20
+    }
+  },
+  "systemEffects": "Writes the thrust lever angle FBW reads (AUTOTHRUST_TLA:n). The trainer FADEC port sets N1 from it (unverified mapping until FBW thrust tables are ported); FBW Rust uses it for reversers and FWC logic.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "Reverse only from IDLE (trainer enforces: select IDLE before REV).",
+  "timing": "Engine spool-up from the FADEC stand-in.",
+  "failureModes": [],
+  "normalPosition": {
+    "coldDark": "IDLE",
+    "takeoff": "FLX/MCT or TOGA",
+    "cruise": "CL"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ped.levers/thr.lever2.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#thrust-lever-and-trim-wheel",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/thrust-pitch-trim/"
+  ],
+  "unverified": [
+    "ecam",
+    "positions",
+    "systemEffects",
+    "timing"
+  ]
+}

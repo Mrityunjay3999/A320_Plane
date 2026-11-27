@@ -1,0 +1,64 @@
+{
+  "id": "spdbrk.lever",
+  "panel": "ped.levers",
+  "label": "SPEED BRAKE",
+  "positions": [
+    "RET",
+    "ARM",
+    "1/4",
+    "1/2",
+    "3/4",
+    "FULL"
+  ],
+  "mechanics": {
+    "kind": "lever",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "RET": {
+      "SPOILERS_HANDLE_POSITION": 0
+    },
+    "ARM": {
+      "SPOILERS_HANDLE_POSITION": -0.1
+    },
+    "1/4": {
+      "SPOILERS_HANDLE_POSITION": 0.25
+    },
+    "1/2": {
+      "SPOILERS_HANDLE_POSITION": 0.5
+    },
+    "3/4": {
+      "SPOILERS_HANDLE_POSITION": 0.75
+    },
+    "FULL": {
+      "SPOILERS_HANDLE_POSITION": 1
+    }
+  },
+  "systemEffects": "FBW spoiler control is in the SEC (C++), compiled in Phase 7; position stored and shown on the F/CTL page.",
+  "lights": [],
+  "ecam": "GND SPLRS ARMED memo (PseudoFWC 0000055) when ARM.",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.levers/spdbrk.lever.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#speed-brake",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/speedbrake/"
+  ],
+  "unverified": [
+    "controlPower",
+    "simWrites",
+    "systemEffects"
+  ]
+}

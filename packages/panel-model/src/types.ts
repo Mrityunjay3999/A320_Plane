@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 export type LightColor = 'amber' | 'white' | 'blue' | 'green' | 'red' | 'cyan';
-export type ControlKind = 'pb' | 'guardedPb' | 'firePb' | 'rotary' | 'toggle' | 'knob' | 'display' | 'annunciator';
+export type ControlKind = 'pb' | 'guardedPb' | 'firePb' | 'rotary' | 'toggle' | 'knob' | 'display' | 'annunciator' | 'lever';
 export type Status = 'verified' | 'unverified';
 
 export interface Legend {

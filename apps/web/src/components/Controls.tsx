@@ -188,11 +188,11 @@ export function Display({ c }: { c: ControlDef }) {
   const v = useSim(() => {
     const d = c.display!;
     const on = legendState({ text: '', color: 'white', code: '1', power: d.power, source: '', status: 'verified', noAnnTest: true }, io.get) > 0;
-    return on ? io.get(d.simVar).toFixed(1) : '';
+    return on ? (d.format === 'psi' ? (Math.round(io.get(d.simVar) / 50) * 50).toFixed(0) : io.get(d.simVar).toFixed(1)) : '';
   });
   return (
     <div className="ctl ctl-display" data-control={c.id} {...usePressHandlers(c, () => {})}>
-      <div className="seg7" aria-label={`${c.label} ${v || 'blank'}`}>{v ? <>{v}<span className="unit">V</span></> : <>&nbsp;</>}</div>
+      <div className="seg7" aria-label={`${c.label} ${v || 'blank'}`}>{v ? <>{v}<span className="unit">{c.display?.format === 'psi' ? 'PSI' : 'V'}</span></> : <>&nbsp;</>}</div>
       <Caption c={c} />
     </div>
   );
@@ -214,5 +214,47 @@ export function Control({ c }: { c: ControlDef }) {
     case 'toggle': return <Toggle c={c} />;
     case 'display': return <Display c={c} />;
     case 'annunciator': return <Annunciator c={c} />;
+    case 'lever': return <Lever c={c} />;
   }
+}
+
+// ------------------------------------------------------------------ Lever (detented travel)
+/** Detented lever: moves one detent per action (gates cannot be skipped), drag or arrows. */
+export function Lever({ c }: { c: ControlDef }) {
+  const cur = useSim(() => currentPosition(c, io)?.label ?? '');
+  const idx = c.positions.findIndex((p) => p.label === cur);
+  const handlers = usePressHandlers(c, () => {});
+  const drag = useRef<{ y: number; idx: number } | null>(null);
+  const move = (d: number) => {
+    const n = c.positions[idx + d];
+    if (!n) { click('deny'); return; }
+    const r = operate(c, io, { type: 'select', label: n.label });
+    click(r.ok ? 'detent' : 'deny');
+  };
+  const goTo = (target: number) => { if (target === idx) return; move(target > idx ? 1 : -1); };
+  const STEP = 30;
+  return (
+    <div className="ctl ctl-lever" data-control={c.id}>
+      <div
+        className="lever-track" role="slider" tabIndex={0} aria-label={c.label} aria-valuetext={cur} aria-valuemin={0} aria-valuemax={c.positions.length - 1} aria-valuenow={idx}
+        onKeyDown={(e) => { if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); } if (e.key === 'ArrowDown') { e.preventDefault(); move(1); } }}
+        onPointerDown={(e) => { drag.current = { y: e.clientY, idx }; handlers.onPointerDown(e); }}
+        onPointerMove={(e) => {
+          if (!drag.current || !e.buttons) return;
+          const steps = Math.round((e.clientY - drag.current.y) / STEP);
+          const want = Math.max(0, Math.min(c.positions.length - 1, drag.current.idx + steps));
+          if (want !== idx) goTo(want);
+        }}
+        onPointerUp={() => { drag.current = null; handlers.onPointerUp(); }}
+        onContextMenu={handlers.onContextMenu}
+      >
+        {c.positions.map((p, i) => (
+          <button key={p.label} tabIndex={-1} className={`lever-detent ${i === idx ? 'sel' : ''}`} onClick={() => goTo(i)}>
+            <span>{p.label}</span>{i === idx && <span className="lever-knob" aria-hidden />}
+          </button>
+        ))}
+      </div>
+      <Caption c={c} />
+    </div>
+  );
 }

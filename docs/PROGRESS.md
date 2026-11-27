@@ -1,6 +1,19 @@
 # Progress
 
-Next: **Phase 5** — glareshield (FCU, EFIS), main panel (PFD/ND, ISIS, clock, gear/autobrake), pedestal (MCDU basic FMGS, RMP/ACP, thrust levers, flaps, speed brake, parking brake, ATC/TCAS).
+Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
+
+Next: **Phase 5 (continued)** — FCU and EFIS panels, PFD/ND, ISIS, clock, MCDU with FBW FMGC and a free nav database (7A), RMP/ACP, ATC/TCAS, weather radar, trims.
+
+## Phase 5: Glareshield, main panel, pedestal, PFD/ND, FMGS — IN PROGRESS
+
+Done so far (2026-11-28):
+- **Pedestal levers**: thrust levers 1/2 with detents (TOGA 45°, FLX/MCT 35°, CL 25°, IDLE, REV IDLE, MAX REV; one detent per move so reverse is reached through IDLE), flaps lever 0/1/2/3/FULL driving FBW's flap/slat computers and hydraulics, speed brake lever (RET/ARM/1/4…FULL, stored until the SEC is compiled), parking brake driving FBW's brake circuit.
+- **Main panel**: landing gear lever (FBW Rust, ground interlock), gear indicators (FBW LGCIU discretes), AUTO BRK LO/MED/MAX with FBW light logic, BRK FAN, A/SKID & N/W STRG, triple brake indicator (accumulator and brake pressures).
+- **Engines follow the thrust levers**: N1 from lever angle (unverified mapping), EGT and FF from FBW's corrected polynomials (TOGA: N1 92.9 %, FF 4141 kg/h, EGT 896 °C at sea level ISA).
+- **ECAM**: PARK BRK and GND SPLRS ARMED memos, ENG FIRE "THR LEVER(S) IDLE" lines now active, E/WD slat/flap configuration, SD WHEEL and F/CTL pages.
+- Tests: Rust 13, Vitest 186 files / 450 tests, E2E 45 checks.
+
+Not done yet in Phase 5: FCU, EFIS control panels, PFD, ND, ISIS, clock, DCDU, MCDU and the FMGS (7A) with nav database, RMP/ACP, ATC/TCAS, weather radar, pitch/rudder trim, cockpit door, printer, lighting knobs, switching panel.
 
 ## Phase 4: FWC warnings/cautions, failure injection UI, STATUS page, aurals — PARTLY DONE (2026-11-28)
 

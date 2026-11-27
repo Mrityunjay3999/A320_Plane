@@ -1,0 +1,60 @@
+{
+  "id": "flaps.lever",
+  "panel": "ped.levers",
+  "label": "FLAPS",
+  "positions": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "FULL"
+  ],
+  "mechanics": {
+    "kind": "lever",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "0": {
+      "FLAPS_HANDLE_INDEX": 0
+    },
+    "1": {
+      "FLAPS_HANDLE_INDEX": 1
+    },
+    "2": {
+      "FLAPS_HANDLE_INDEX": 2
+    },
+    "3": {
+      "FLAPS_HANDLE_INDEX": 3
+    },
+    "FULL": {
+      "FLAPS_HANDLE_INDEX": 4
+    }
+  },
+  "systemEffects": "FBW Rust flap/slat control (SFCC) moves the surfaces with the green and yellow (flaps) / green and blue (slats) hydraulic systems.",
+  "lights": [],
+  "ecam": "E/WD S/F indication; F/CTL page; T.O CONFIG.",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "Surface travel from the FBW hydraulic/flap model.",
+  "failureModes": [],
+  "normalPosition": {
+    "taxi": "1+F/2/3 for take-off",
+    "cruise": "0"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ped.levers/flaps.lever.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#flaps",
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/flaps_computer.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/flaps/"
+  ],
+  "unverified": []
+}

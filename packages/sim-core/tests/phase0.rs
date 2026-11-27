@@ -209,3 +209,25 @@ fn trainer_engine_fire_goes_out_after_agent() {
     sim.step(200.);
     assert_eq!(sim.get("ENG ON FIRE:1"), 0.);
 }
+
+#[test]
+fn thrust_lever_drives_n1_egt_ff() {
+    let mut sim = SimCore::new_cold_and_dark();
+    for (n, v) in [("OVHD_ELEC_BAT_1_PB_IS_AUTO", 1.), ("OVHD_ELEC_BAT_2_PB_IS_AUTO", 1.)] { sim.set(n, v); }
+    sim.step(1500.);
+    sim.set("OVHD_APU_MASTER_SW_PB_IS_ON", 1.); sim.step(25000.);
+    sim.set("OVHD_APU_START_PB_IS_ON", 1.); sim.step(70000.);
+    sim.set("OVHD_PNEU_APU_BLEED_PB_IS_ON", 1.); sim.step(5000.);
+    sim.set("TURB ENG IGNITION SWITCH EX1:1", 2.);
+    sim.set("FUELSYSTEM VALVE SWITCH:1", 1.); sim.step(70000.);
+    assert_eq!(sim.get("ENGINE_STATE:1"), 1.);
+    let (n1_idle, ff_idle, egt_idle) = (sim.get("ENGINE_N1:1"), sim.get("ENGINE_FF:1"), sim.get("ENGINE_EGT:1"));
+    sim.set("AUTOTHRUST_TLA:1", 45.);
+    sim.step(20000.);
+    let (n1, ff, egt) = (sim.get("ENGINE_N1:1"), sim.get("ENGINE_FF:1"), sim.get("ENGINE_EGT:1"));
+    println!("idle N1 {n1_idle:.1} FF {ff_idle:.0} EGT {egt_idle:.0} -> TOGA N1 {n1:.1} FF {ff:.0} EGT {egt:.0}");
+    assert!(n1 > 90. && ff > 3 as f64 * ff_idle && egt > egt_idle + 200.);
+    sim.set("AUTOTHRUST_TLA:1", 0.);
+    sim.step(20000.);
+    assert!((sim.get("ENGINE_N1:1") - n1_idle).abs() < 1.);
+}
