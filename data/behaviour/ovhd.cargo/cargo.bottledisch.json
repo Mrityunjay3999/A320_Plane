@@ -1,0 +1,49 @@
+{
+  "id": "cargo.bottledisch",
+  "panel": "ovhd.cargo",
+  "label": "BOTTLE DISCH",
+  "positions": [],
+  "mechanics": {
+    "kind": "annunciator",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "DISCH": "1"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "DISCH",
+      "colour": "amber",
+      "condition": "(L:A32NX_CARGOSMOKE_FWD_DISCHARGED, Bool) (L:A32NX_CARGOSMOKE_AFT_DISCHARGED, Bool) or",
+      "status": "unverified",
+      "source": "Trainer-authored from FBW docs ovhd/cargo-smoke"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.cargo/cargo.bottledisch.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/ § DISCH light"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

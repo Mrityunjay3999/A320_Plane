@@ -33,8 +33,7 @@
       "colour": "amber",
       "condition": "0",
       "status": "unverified",
-      "source": "Not modelled",
-      "note": "FBW models no power dependency for this legend"
+      "source": "Not modelled"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",
@@ -48,7 +47,7 @@
     "tests/controls/generated/ovhd.acp3/acp3.txpa.spec.ts"
   ],
   "source": [
-    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/ § Transmission Keys"
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/ § PA (Passenger Address)"
   ],
   "unverified": [
     "controlPower",

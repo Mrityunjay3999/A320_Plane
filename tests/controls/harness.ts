@@ -49,12 +49,12 @@ export function runControlSpec(id: string) {
           const r = new Rig().preset('extPwr');
           if (c.oneWay && p.value !== initialValue(c)) { /* reached from initial below */ }
           const res = c.kind === 'pb' || c.kind === 'guardedPb' || c.kind === 'firePb'
-            ? (r.get(c.simVar) === p.value ? { ok: true } : r.act(c, { type: 'press' }))
+            ? (r.get(c.simVar!) === p.value ? { ok: true } : r.act(c, { type: 'press' }))
             : r.act(c, { type: 'select', label: p.label });
           expect(res.ok, `${p.label}: ${res.reason}`).toBe(true);
           r.wait(200);
           const expected = c.springReturn !== undefined ? c.springReturn : p.value;
-          expect(r.get(c.simVar), `${c.simVar} after ${p.label}`).toBe(expected);
+          expect(r.get(c.simVar!), `${c.simVar} after ${p.label}`).toBe(expected);
           r.free();
         }
       });

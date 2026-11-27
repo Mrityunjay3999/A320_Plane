@@ -13,13 +13,26 @@ Requirements: Rust 1.96 (pinned by `packages/sim-core/rust-toolchain.toml`), `wa
 `wasm-bindgen-cli 0.2.108`, Node 22.
 
 ```bash
-tools/setup-vendor.sh          # pinned FBW submodule, sparse checkout
+tools/setup-vendor.sh          # pinned FBW submodules, sparse checkout, XML extraction
 cargo install wasm-bindgen-cli --version 0.2.108 --locked
 npm install
-npm run test:all               # Rust tests, WASM build, Vitest
+npm run build:wasm
+npm run dev                    # http://localhost:5173
+```
+
+Checks:
+
+```bash
+npm run test:all               # Rust, WASM build, data build, Vitest, docs diff
+npm run audit:coverage         # SPEC 5A.5 coverage report
+npm run e2e                    # Playwright flow against a running dev server
 ```
 
 ## Layout
 - `packages/sim-core`: Rust crate wrapping FBW `systems` + `a320_systems` (unmodified) → WASM
 - `packages/sim-worker`: Web Worker tick loop (20 Hz) + UI client
-- `vendor/aircraft`: FlyByWire aircraft repo @ `a8682e49`
+- `packages/panel-model`: control types, FBW RPN light evaluator, control mechanics
+- `apps/web`: React UI
+- `tools/panels/*.ts`: authored control definitions → `tools/build-panels.ts` → `data/`
+- `data/`: panels.json, behaviour specs, FBW variable registry, failures
+- `vendor/aircraft`: FlyByWire aircraft repo @ `a8682e49`; `vendor/fbw-docs`: FlyByWire docs @ `c479dbdf`

@@ -23,8 +23,7 @@
       "colour": "white",
       "condition": "(L:A32NX_PA_IN_USE, Bool)",
       "status": "unverified",
-      "source": "Trainer-authored",
-      "note": "FBW models no power dependency for this legend"
+      "source": "Trainer-authored"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

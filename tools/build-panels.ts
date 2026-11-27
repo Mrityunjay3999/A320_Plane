@@ -18,6 +18,8 @@ const behav: any[] = rd('data/fbw-xml-controls.json');
 const INTERIOR_PATH = 'fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml';
 
 const errors: string[] = [];
+const powerDefaulted = new Set<string>();
+const ANN_SUPPLY = '(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or';
 const PANELS: PanelSpec[] = [...OVHD_FWD];
 
 function resolveXml(s: Spec) {
@@ -39,9 +41,14 @@ function legend(s: Spec, l: LegendSpec | undefined, slot: 1 | 2): Legend | undef
   const x = resolveXml(s);
   const code = l.code ?? (slot === 1 ? x?.seq1 : x?.seq2);
   if (!code) { errors.push(`${s.id}: no light code for ${l.text}`); return undefined; }
-  const power = l.power ?? (slot === 1 ? x?.p1 : x?.p2) ?? '1';
+  const fbwPower = l.power ?? (slot === 1 ? x?.p1 : x?.p2);
+  // FBW gives no power expression -> MSFS circuit config (not available) gates emissives.
+  // Trainer fallback: annunciator supply = any main DC bus. UNVERIFIED.
+  const defaulted = fbwPower === undefined || (fbwPower === '1' && l.power === undefined);
+  const power = defaulted ? ANN_SUPPLY : fbwPower!;
   const fromXml = !l.code && !!x;
-  const note = [l.note, power === '1' ? 'FBW models no power dependency for this legend' : undefined].filter(Boolean).join('; ') || undefined;
+  const note = [l.note, defaulted ? 'Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)' : undefined].filter(Boolean).join('; ') || undefined;
+  if (defaulted) powerDefaulted.add(s.id);
   return { text: l.text, color: l.color, code, power, noAnnTest: l.noAnnTest, source: l.source ?? (fromXml ? x!.src : 'unverified'), status: l.unverified || (!fromXml && !l.source) ? 'unverified' : 'verified', note };
 }
 
@@ -68,6 +75,7 @@ for (const p of PANELS) {
         effects: s.effects ?? [], source: s.source ?? [], unverified: [],
       };
       if (def.controlPower === 'unverified') unverified.add('controlPower');
+      if (powerDefaulted.has(def.id)) unverified.add('lightPower');
       if (def.systemEffects === 'unverified') unverified.add('systemEffects');
       if (def.ecam.startsWith('Pending')) unverified.add('ecam');
       for (const l of [def.upper, def.lower, ...(def.lights ?? [])]) if (l?.status === 'unverified') unverified.add('lights');

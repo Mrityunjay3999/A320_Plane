@@ -1,0 +1,941 @@
+{
+ "source": "fbw-a32nx/src/systems/failures/src/a320.ts @ vendor/aircraft",
+ "failures": [
+  {
+   "ata": 21,
+   "key": "Acsc1Lane1",
+   "id": 21000,
+   "name": "ACSC 1 Lane 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "Acsc1Lane2",
+   "id": 21001,
+   "name": "ACSC 1 Lane 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "Acsc2Lane1",
+   "id": 21002,
+   "name": "ACSC 2 Lane 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "Acsc2Lane2",
+   "id": 21003,
+   "name": "ACSC 2 Lane 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "HotAir",
+   "id": 21004,
+   "name": "Trim Air Pressure Regulating Valve",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "TrimAirHighPressure",
+   "id": 21005,
+   "name": "Trim Air System High Pressure",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "CkptTrimAirFailure",
+   "id": 21006,
+   "name": "Cockpit Trim Air Valve",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "FwdTrimAirFailure",
+   "id": 21007,
+   "name": "Forward Zone Trim Air Valve",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "AftTrimAirFailure",
+   "id": 21008,
+   "name": "Aft Zone Trim Air Valve",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "CkptDuctOvht",
+   "id": 21009,
+   "name": "Cockpit Duct Overheat",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "FwdDuctOvht",
+   "id": 21010,
+   "name": "Forward Zone Duct Overheat",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "AftDuctOvht",
+   "id": 21011,
+   "name": "Aft Zone Duct Overheat",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "CabinFan1Failure",
+   "id": 21012,
+   "name": "Cabin Fan 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "CabinFan2Failure",
+   "id": 21013,
+   "name": "Cabin Fan 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "LabGalleyFan",
+   "id": 21014,
+   "name": "Extraction Fan of lavatory and galley",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "Cpc1",
+   "id": 21015,
+   "name": "Cabin Pressure Controller 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "Cpc2",
+   "id": 21016,
+   "name": "Cabin Pressure Controller 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "OutflowValve",
+   "id": 21017,
+   "name": "Outflow Valve",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "SafetyValve",
+   "id": 21018,
+   "name": "Safety Valve",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 21,
+   "key": "RapidDecompression",
+   "id": 21019,
+   "name": "Rapid Decompression",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 22,
+   "key": "Fac1Failure",
+   "id": 22000,
+   "name": "FAC 1",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 22,
+   "key": "Fac2Failure",
+   "id": 22001,
+   "name": "FAC 2",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 22,
+   "key": "Fmgc1Failure",
+   "id": 22002,
+   "name": "FMGC 1",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 22,
+   "key": "Fmgc2Failure",
+   "id": 22003,
+   "name": "FMGC 2",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 22,
+   "key": "Fcu1Failure",
+   "id": 22004,
+   "name": "FCU 1",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 22,
+   "key": "Fcu2Failure",
+   "id": 22005,
+   "name": "FCU 2",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "TransformerRectifier1",
+   "id": 24000,
+   "name": "TR 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "TransformerRectifier2",
+   "id": 24001,
+   "name": "TR 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "TransformerRectifierEssential",
+   "id": 24002,
+   "name": "ESS TR",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "StaticInverter",
+   "id": 24004,
+   "name": "Static Inverter",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "Generator1",
+   "id": 24020,
+   "name": "Generator 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "Generator2",
+   "id": 24021,
+   "name": "Generator 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "ApuGenerator1",
+   "id": 24030,
+   "name": "APU Generator",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "AlternatingCurrent1",
+   "id": 24100,
+   "name": "AC 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "AlternatingCurrent2",
+   "id": 24101,
+   "name": "AC 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "AlternatingCurrentEssential",
+   "id": 24102,
+   "name": "AC ESS",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "AlternatingCurrentEssentialShed",
+   "id": 24103,
+   "name": "AC ESS SHED",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "AlternatingCurrentStaticInverter",
+   "id": 24104,
+   "name": "AC STAT INV",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "AlternatingCurrentGndFltService",
+   "id": 24105,
+   "name": "AC GND FLT SRV",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrent1",
+   "id": 24106,
+   "name": "DC 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrent2",
+   "id": 24107,
+   "name": "DC 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrentEssential",
+   "id": 24108,
+   "name": "DC ESS",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrentEssentialShed",
+   "id": 24109,
+   "name": "DC ESS SHED",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrentBattery",
+   "id": 24110,
+   "name": "DC BAT",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrentHot1",
+   "id": 24111,
+   "name": "DC HOT 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrentHot2",
+   "id": 24112,
+   "name": "DC HOT 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 24,
+   "key": "DirectCurrentGndFltService",
+   "id": 24113,
+   "name": "DC GND FLT SRV",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "Elac1Failure",
+   "id": 27000,
+   "name": "ELAC 1",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "Elac2Failure",
+   "id": 27001,
+   "name": "ELAC 2",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "Sec1Failure",
+   "id": 27002,
+   "name": "SEC 1",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "Sec2Failure",
+   "id": 27003,
+   "name": "SEC 2",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "Sec3Failure",
+   "id": 27004,
+   "name": "SEC 3",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "Fcdc1Failure",
+   "id": 27005,
+   "name": "FCDC 1",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "Fcdc2Failure",
+   "id": 27006,
+   "name": "FCDC 2",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "SlatWtbFailure",
+   "id": 27100,
+   "name": "Slat WTB",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 27,
+   "key": "FlapWtbFailure",
+   "id": 27101,
+   "name": "Flap WTB",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "GreenReservoirLeak",
+   "id": 29000,
+   "name": "Green reservoir leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "BlueReservoirLeak",
+   "id": 29001,
+   "name": "Blue reservoir leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "YellowReservoirLeak",
+   "id": 29002,
+   "name": "Yellow reservoir leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "GreenReservoirAirLeak",
+   "id": 29003,
+   "name": "Green reservoir air leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "BlueReservoirAirLeak",
+   "id": 29004,
+   "name": "Blue reservoir air leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "YellowReservoirAirLeak",
+   "id": 29005,
+   "name": "Yellow reservoir air leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "GreenReservoirReturnLeak",
+   "id": 29006,
+   "name": "Green reservoir return leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "BlueReservoirReturnLeak",
+   "id": 29007,
+   "name": "Blue reservoir return leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "YellowReservoirReturnLeak",
+   "id": 29008,
+   "name": "Yellow reservoir return leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "GreenEdpOverheat",
+   "id": 29009,
+   "name": "Green engine pump overheat",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "BlueEpumpOverheat",
+   "id": 29010,
+   "name": "Blue electric pump overheat",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "YellowEdpOverheat",
+   "id": 29011,
+   "name": "Yellow engine pump overheat",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 29,
+   "key": "YellowEpumpOverheat",
+   "id": 29012,
+   "name": "Yellow electric pump overheat",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 31,
+   "key": "LeftPfdDisplay",
+   "id": 31000,
+   "name": "Captain PFD display",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 31,
+   "key": "RightPfdDisplay",
+   "id": 31001,
+   "name": "F/O PFD display",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 31,
+   "key": "EcamControlPanel",
+   "id": 31006,
+   "name": "ECAM Control Panel",
+   "injectable": false,
+   "handledBy": "FBW C++/TS (not yet compiled) — pending",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "LgciuPowerSupply1",
+   "id": 32000,
+   "name": "LGCIU 1 Power supply",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "LgciuPowerSupply2",
+   "id": 32001,
+   "name": "LGCIU 2 Power supply",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "LgciuInternalError1",
+   "id": 32002,
+   "name": "LGCIU 1 Internal error",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "LgciuInternalError2",
+   "id": 32003,
+   "name": "LGCIU 2 Internal error",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearUplockNose1",
+   "id": 32004,
+   "name": "Proximity sensor damage uplock nose gear #1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDownlockNose2",
+   "id": 32005,
+   "name": "Proximity sensor damage downlock nose gear #2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearUplockRight1",
+   "id": 32006,
+   "name": "Proximity sensor damage uplock right gear #1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDownlockRight2",
+   "id": 32007,
+   "name": "Proximity sensor damage downlock right gear #2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearUplockLeft2",
+   "id": 32008,
+   "name": "Proximity sensor damage uplock left gear #2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDownlockLeft1",
+   "id": 32009,
+   "name": "Proximity sensor damage downlock left gear #1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDoorClosedNose1",
+   "id": 32010,
+   "name": "Proximity sensor damage closed nose gear door #1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDoorOpenedNose2",
+   "id": 32011,
+   "name": "Proximity sensor damage opened nose gear door #2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDoorClosedRight2",
+   "id": 32012,
+   "name": "Proximity sensor damage closed right gear door #2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDoorOpenedRight1",
+   "id": 32013,
+   "name": "Proximity sensor damage opened right gear door #1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDoorClosedLeft2",
+   "id": 32014,
+   "name": "Proximity sensor damage closed left gear door #2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearProxSensorDamageGearDoorOpenedLeft1",
+   "id": 32015,
+   "name": "Proximity sensor damage opened left gear door #1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearActuatorJammedGearNose",
+   "id": 32020,
+   "name": "Nose gear jammed actuator",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearActuatorJammedGearLeft",
+   "id": 32021,
+   "name": "Main left gear jammed actuator",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearActuatorJammedGearRight",
+   "id": 32022,
+   "name": "Main right gear jammed actuator",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearActuatorJammedGearDoorNose",
+   "id": 32023,
+   "name": "Nose gear door jammed actuator",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearActuatorJammedGearDoorLeft",
+   "id": 32024,
+   "name": "Main left gear door jammed actuator",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GearActuatorJammedGearDoorRight",
+   "id": 32025,
+   "name": "Main right gear door jammed actuator",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "GreenBrakeHydraulicLeak",
+   "id": 32100,
+   "name": "Green brakes circuit leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "YellowBrakeHydraulicLeak",
+   "id": 32101,
+   "name": "Yellow brakes circuit leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 32,
+   "key": "YellowBrakeAccumulatorGasLeak",
+   "id": 32150,
+   "name": "Yellow brake accumulator gas leak",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 34,
+   "key": "RadioAltimeter1",
+   "id": 34000,
+   "name": "RA 1",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 34,
+   "key": "RadioAltimeter2",
+   "id": 34001,
+   "name": "RA 2",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 34,
+   "key": "RadioAntennaInterrupted1",
+   "id": 34010,
+   "name": "RA 1 Interrupted",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 34,
+   "key": "RadioAntennaInterrupted2",
+   "id": 34011,
+   "name": "RA 2 Interrupted",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 34,
+   "key": "RadioAntennaDirectCoupling1",
+   "id": 34020,
+   "name": "RA 1 Direct Coupling",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 34,
+   "key": "RadioAntennaDirectCoupling2",
+   "id": 34021,
+   "name": "RA 2 Direct Coupling",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 34,
+   "key": "Egpwc",
+   "id": 34030,
+   "name": "EGPWC",
+   "injectable": true,
+   "handledBy": "fbw-rust (sim-core)",
+   "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  }
+ ]
+}

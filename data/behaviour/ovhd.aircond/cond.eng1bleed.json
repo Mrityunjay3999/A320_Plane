@@ -16,8 +16,8 @@
   },
   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
   "lightPower": {
-    "FAULT": "1",
-    "OFF": "1"
+    "FAULT": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "OFF": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
   },
   "simWrites": {
     "ON": {
@@ -35,7 +35,7 @@
       "condition": "(L:A32NX_OVHD_PNEU_ENG_1_BLEED_PB_HAS_FAULT, Bool)",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
-      "note": "FBW models no power dependency for this legend"
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
     },
     {
       "legend": "OFF",
@@ -43,7 +43,7 @@
       "condition": "(L:A32NX_OVHD_PNEU_ENG_1_BLEED_PB_IS_AUTO, Bool) !",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
-      "note": "FBW models no power dependency for this legend"
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",
@@ -63,6 +63,7 @@
     "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/ § ENG 1 and ENG 2 BLEED"
   ],
   "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
   ]
 }

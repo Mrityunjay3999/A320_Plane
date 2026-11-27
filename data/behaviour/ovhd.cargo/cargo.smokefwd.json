@@ -23,8 +23,7 @@
       "colour": "red",
       "condition": "(L:A32NX_CARGOSMOKE_FWD_SMOKE, Bool) (L:A32NX_CARGOSMOKE_TEST, Bool) or",
       "status": "unverified",
-      "source": "Trainer-authored (smoke detection not modelled by FBW Rust)",
-      "note": "FBW models no power dependency for this legend"
+      "source": "Trainer-authored (smoke detection not modelled by FBW Rust)"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

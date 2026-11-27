@@ -34,7 +34,7 @@
       "condition": "(L:A32NX_FIRE_TEST_ENG1, Bool) (A:ENG ON FIRE:1, Bool) 1 == or",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_BUTTON (SEQ1_POWERED=1, ON_FIRE)",
-      "note": "ENG ON FIRE is an MSFS variable; the trainer sets it from fire failures.; FBW models no power dependency for this legend"
+      "note": "ENG ON FIRE is an MSFS variable; the trainer sets it from fire failures."
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

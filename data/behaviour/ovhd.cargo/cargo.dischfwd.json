@@ -33,8 +33,7 @@
       "colour": "amber",
       "condition": "(L:A32NX_CARGOSMOKE_FWD_DISCHARGED, Bool)",
       "status": "unverified",
-      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml CARGOSMOKE_FWD_DISCHARGED",
-      "note": "FBW models no power dependency for this legend"
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml CARGOSMOKE_FWD_DISCHARGED"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

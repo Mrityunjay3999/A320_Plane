@@ -67,7 +67,10 @@ function fltCtl(c: 'ELAC' | 'SEC' | 'FAC', n: number): Spec {
     xml: { template: `A32NX_Interior_EFCS.xml:${tpl}`, id: String(n) },
     upper: { text: 'FAULT', color: 'amber' }, lower: { text: 'OFF', color: 'white' },
     description: `Engages or disengages flight control computer ${c} ${n}. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.`,
-    effects: [{ name: 'FAULT is lit while the computer is unpowered, out once DC is available', steps: [{ wait: 100 }, { light: [`fltctl.${c.toLowerCase()}${n}`, 'upper', true] }, { set: ['EXT_PWR_AVAIL:1', 1] }, { set: ['OVHD_ELEC_BAT_1_PB_IS_AUTO', 1] }, { set: ['OVHD_ELEC_BAT_2_PB_IS_AUTO', 1] }, { wait: 1500 }, { set: ['OVHD_ELEC_EXT_PWR_PB_IS_ON', 1] }, { wait: 1000 }, { light: [`fltctl.${c.toLowerCase()}${n}`, 'upper', false] }], source: 'packages/sim-core/src/aux_systems.rs (stand-in) + A32NX_Interior_EFCS.xml' }],
+    effects: [
+      ...(c === 'ELAC' && n === 1 || c === 'SEC' && n === 1 || c === 'FAC' && n === 1 ? [] : [{ name: 'FAULT lit on batteries (DC 2 unpowered)', preset: 'batteries' as const, steps: [{ wait: 100 }, { light: [`fltctl.${c.toLowerCase()}${n}`, 'upper', true] as [string, 'upper', boolean] }], source: 'packages/sim-core/src/aux_systems.rs (stand-in) + A32NX_Interior_EFCS.xml' }]),
+      { name: 'FAULT out once its supply is powered (EXT PWR)', preset: 'extPwr', steps: [{ wait: 200 }, { light: [`fltctl.${c.toLowerCase()}${n}`, 'upper', false] }], source: 'packages/sim-core/src/aux_systems.rs (stand-in) + A32NX_Interior_EFCS.xml' },
+    ],
     doc: 'ovhd/flight-control-computer', impl: 'aux-unverified',
     systemEffects: 'FBW implements the ELAC/SEC/FAC computers in C++ (fbw-a32nx/src/wasm/fbw_a320), compiled in a later phase. Until then the trainer derives the computer health from the pb and its supply bus.',
     unverified: ['systemEffects', 'controlPower'],
@@ -248,8 +251,8 @@ function fireGroup(ty: 'ENG' | 'APU', id: '1' | '2' | ''): Spec[] {
       doc: 'ovhd/fire', heading: ty === 'APU' ? 'APU AGENT' : 'ENG 1 + 2 AGENT 1 + 2', impl: 'aux-sourced' as const,
       interlocks: `No effect unless FIRE_BUTTON_${key} = 1 (FBW_Airbus_FIRE_AGENT LEFT_SINGLE_CODE).`,
       effects: [
-        { name: 'Agent has no effect before the FIRE pb is released', steps: [{ press: `fire.${key.toLowerCase()}agent${a}` }, { wait: 200 }, { expect: [`FIRE_${key}_AGENT${a}_Discharge`, '==', 0] }], source: FIRE_XML },
-        { name: 'Agent discharges after the FIRE pb is released', steps: [{ press: `fire.${key.toLowerCase()}` }, { wait: 200 }, { light: [`fire.${key.toLowerCase()}agent${a}`, 'upper', true] }, { press: `fire.${key.toLowerCase()}agent${a}` }, { wait: 200 }, { expect: [`FIRE_${key}_AGENT${a}_Discharge`, '==', 1] }, { light: [`fire.${key.toLowerCase()}agent${a}`, 'lower', true] }], source: FIRE_XML },
+        { name: 'Agent has no effect before the FIRE pb is released', preset: 'batteries', steps: [{ press: `fire.${key.toLowerCase()}agent${a}` }, { wait: 200 }, { expect: [`FIRE_${key}_AGENT${a}_Discharge`, '==', 0] }], source: FIRE_XML },
+        { name: 'Agent discharges after the FIRE pb is released', preset: 'batteries', steps: [{ press: `fire.${key.toLowerCase()}` }, { wait: 200 }, { light: [`fire.${key.toLowerCase()}agent${a}`, 'upper', true] }, { press: `fire.${key.toLowerCase()}agent${a}` }, { wait: 200 }, { expect: [`FIRE_${key}_AGENT${a}_Discharge`, '==', 1] }, { light: [`fire.${key.toLowerCase()}agent${a}`, 'lower', true] }], source: FIRE_XML },
       ],
       source: [FIRE_XML], timing: 'Real squib discharge/pressure drop time not modelled by FBW (instant latch).', unverified: ['timing'],
     })),
@@ -257,7 +260,7 @@ function fireGroup(ty: 'ENG' | 'APU', id: '1' | '2' | ''): Spec[] {
       id: `fire.${key.toLowerCase()}test`, label: 'TEST', kind: 'pb', simVar: `FIRE_TEST_${key}`, momentary: true, positions: pos(['PRESS', 1], ['REL', 0]),
       description: `Tests the ${name} fire detection and extinguishing circuits: FIRE light, SQUIB and DISCH lights, master warning and the continuous chime while pressed.`,
       doc: 'ovhd/fire', heading: ty === 'APU' ? 'APU TEST' : 'ENG 1 + 2 TEST', impl: 'aux-sourced',
-      effects: [{ name: 'TEST lights the FIRE and agent lights', steps: [{ set: [`FIRE_TEST_${key}`, 1] }, { wait: 100 }, { light: [`fire.${key.toLowerCase()}`, 'upper', true] }, { light: [`fire.${key.toLowerCase()}agent1`, 'upper', true] }, { light: [`fire.${key.toLowerCase()}agent1`, 'lower', true] }], source: FIRE_XML }],
+      effects: [{ name: 'TEST lights the FIRE and agent lights', preset: 'batteries', steps: [{ set: [`FIRE_TEST_${key}`, 1] }, { wait: 100 }, { light: [`fire.${key.toLowerCase()}`, 'upper', true] }, { light: [`fire.${key.toLowerCase()}agent1`, 'upper', true] }, { light: [`fire.${key.toLowerCase()}agent1`, 'lower', true] }], source: FIRE_XML }],
       ecam: 'Fire warning ECAM/MASTER WARN/CRC during test: Phase 4 (FWC).', source: [FIRE_XML], unverified: ['ecam', 'sounds'],
     },
   ];
@@ -521,6 +524,9 @@ const cargo: Spec[] = [
     lower: { text: 'DISCH', color: 'amber' as const, code: `(L:A32NX_CARGOSMOKE_${c}_DISCHARGED, Bool)`, power: '1', source: `${INTERIOR} CARGOSMOKE_${c}_DISCHARGED`, unverified: true },
     description: `Guarded. Discharges the cargo fire extinguisher bottle into the ${c.toLowerCase()} compartment; DISCH shows it has been discharged. One-way.`, doc: 'ovhd/cargo-smoke', heading: 'DISCH', impl: 'stored-only' as const, unverified: ['systemEffects', 'lights'],
   })),
+  { id: 'cargo.bottledisch', label: 'BOTTLE DISCH', kind: 'annunciator', positions: [],
+    upper: { text: 'DISCH', color: 'amber', code: '(L:A32NX_CARGOSMOKE_FWD_DISCHARGED, Bool) (L:A32NX_CARGOSMOKE_AFT_DISCHARGED, Bool) or', power: '1', source: 'Trainer-authored from FBW docs ovhd/cargo-smoke', unverified: true },
+    description: 'Amber DISCH light: the cargo fire bottle has been discharged (its pressure has dropped).', doc: 'ovhd/cargo-smoke', heading: 'DISCH light', impl: 'stored-only', unverified: ['lights', 'systemEffects'] },
   { id: 'cargo.test', label: 'CARGO SMOKE TEST', kind: 'pb', simVar: 'CARGOSMOKE_TEST', momentary: true, positions: pos(['PRESS', 1], ['REL', 0]),
     description: 'Tests the cargo smoke detectors and the DISCH squibs; smoke warnings are generated twice during the test.', doc: 'ovhd/cargo-smoke', heading: 'TEST', impl: 'stored-only', unverified: ['systemEffects', 'ecam'] },
   { id: 'cargo.aftisol', label: 'AFT ISOL VALVE', kind: 'pb', simVar: 'CARGOVENT_AFT_ISOL_VALVE_IS_ON', positions: pos(['ON', 1], ['OFF', 0]), initial: 1,
@@ -558,7 +564,7 @@ const acp3: Spec[] = [
   ...['VHF1', 'VHF2', 'VHF3', 'HF1', 'HF2', 'INT', 'CAB', 'PA'].map((k) => ({
     id: `acp3.tx${k.toLowerCase()}`, label: k, kind: 'pb' as const, simVar: `ACP3_TX_${k}`, positions: pos(['OFF', 0], ['ON', 1]),
     lower: { text: 'CALL', color: 'amber' as const, code: '0', power: '1', source: 'Not modelled', unverified: true },
-    description: `Transmission key for ${k} on the third audio control panel.`, doc: 'ovhd/3rd-acp', heading: 'Transmission Keys', impl: 'stored-only' as const, unverified: ['simWrites', 'systemEffects', 'lights'],
+    description: k === 'PA' ? 'Passenger address key: hold and use the handmic/boom to talk to the cabin; the reception knob sets the PA volume in the headset.' : `Transmission key for ${k} on the third audio control panel.`, doc: 'ovhd/3rd-acp', heading: k === 'PA' ? 'PA (Passenger Address)' : 'Transmission Keys', impl: 'stored-only' as const, unverified: ['simWrites', 'systemEffects', 'lights'],
   })),
   ...['VHF1', 'VHF2', 'VHF3', 'HF1', 'HF2', 'INT', 'CAB', 'PA'].map((k) => ({
     id: `acp3.rx${k.toLowerCase()}`, label: `${k} VOL`, kind: 'knob' as const, simVar: `ACP3_RX_${k}`, positions: pos(['OUT', 0], ['MID', 50], ['MAX', 100]), initial: 0,
@@ -572,7 +578,7 @@ const acp3: Spec[] = [
 
 // ---------------------------------------------------------------- Panels (layout is schematic, see PROGRESS)
 export const OVHD_FWD: PanelSpec[] = [
-  { id: 'ovhd.adirs', title: 'ADIRS', area: 'ovhd-fwd', docPage: 'ovhd/adirs', grid: { col: 2, row: 1, colSpan: 3 }, controls: [adirs.slice(9, 10).concat(adirs.slice(10)), adirs.slice(0, 3), adirs.slice(6, 9), adirs.slice(3, 6)] },
+  { id: 'ovhd.adirs', title: 'ADIRS', area: 'ovhd-fwd', docPage: 'ovhd/adirs', grid: { col: 2, row: 1, colSpan: 3 }, controls: [[...adirs.slice(9), ...adirs.slice(0, 3), ...adirs.slice(6, 9), ...adirs.slice(3, 6)]] },
   { id: 'ovhd.fltctl.l', title: 'FLT CTL', area: 'ovhd-fwd', docPage: 'ovhd/flight-control-computer', grid: { col: 1, row: 2 }, controls: [[fltCtl('ELAC', 1), fltCtl('SEC', 1), fltCtl('FAC', 1)]] },
   { id: 'ovhd.evac', title: 'EVAC', area: 'ovhd-fwd', docPage: 'ovhd/evacuation', grid: { col: 1, row: 3 }, controls: [evac] },
   { id: 'ovhd.emerelec', title: 'EMER ELEC PWR', area: 'ovhd-fwd', docPage: 'ovhd/emergency-electric', grid: { col: 1, row: 4 }, controls: [emerElec.slice(0, 2), emerElec.slice(2)] },
@@ -595,7 +601,7 @@ export const OVHD_FWD: PanelSpec[] = [
   { id: 'ovhd.fltctl.r', title: 'FLT CTL', area: 'ovhd-fwd', docPage: 'ovhd/flight-control-computer', grid: { col: 5, row: 2 }, controls: [[fltCtl('ELAC', 2), fltCtl('SEC', 2), fltCtl('SEC', 3), fltCtl('FAC', 2)]] },
   { id: 'ovhd.vent', title: 'VENTILATION', area: 'ovhd-fwd', docPage: 'ovhd/vent', grid: { col: 5, row: 3 }, controls: [vent] },
   { id: 'ovhd.engman', title: 'ENG MAN START / N1 MODE', area: 'ovhd-fwd', docPage: 'ovhd/eng-man', grid: { col: 5, row: 4 }, controls: [engman] },
-  { id: 'ovhd.cargo', title: 'CARGO SMOKE / VENT', area: 'ovhd-fwd', docPage: 'ovhd/cargo-smoke', grid: { col: 5, row: 5 }, controls: [cargo.slice(0, 5), cargo.slice(5)] },
+  { id: 'ovhd.cargo', title: 'CARGO SMOKE / VENT', area: 'ovhd-fwd', docPage: 'ovhd/cargo-smoke', grid: { col: 5, row: 5 }, controls: [cargo.slice(0, 2), cargo.slice(2, 5), cargo.slice(5)] },
   { id: 'ovhd.pa', title: 'PA / COCKPIT VIDEO', area: 'ovhd-fwd', docPage: 'ovhd/pa-cockpit-video', grid: { col: 5, row: 6 }, controls: [pa] },
   { id: 'ovhd.acp3', title: '3rd AUDIO CONTROL', area: 'ovhd-fwd', docPage: 'ovhd/3rd-acp', grid: { col: 5, row: 7, rowSpan: 2 }, controls: [acp3.slice(0, 8), acp3.slice(8, 16), acp3.slice(16)] },
   { id: 'ovhd.wiper.r', title: 'WIPER (F/O)', area: 'ovhd-fwd', docPage: 'ovhd/wipers', grid: { col: 5, row: 9 }, controls: [wiper('R', 'F/O')] },

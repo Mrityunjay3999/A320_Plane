@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// UI binding to the sim worker. Controls only call operate(); lights read sim state.
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import wasmUrl from '../../../packages/sim-core/pkg/sim_core_bg.wasm?url';
+import { SimClient } from '../../../packages/sim-worker/src/client';
+import { ALIASES, applyInitialValues, guardVar, rpnVars, type ControlDef, type Io, type PanelDef } from '../../../packages/panel-model/src';
+import panelsJson from '../../../data/panels.json';
+
+export const DATA = panelsJson as unknown as { panels: PanelDef[]; controls: ControlDef[] };
+export const CONTROLS = new Map(DATA.controls.map((c) => [c.id, c]));
+
+const worker = new Worker(new URL('../../../packages/sim-worker/src/worker.ts', import.meta.url), { type: 'module' });
+export const client = new SimClient(worker, wasmUrl);
+
+const fbwNames = new Set<string>();
+export const io: Io & { isFbw(n: string): boolean } = {
+  get: (n) => (n === '@ABSOLUTE TIME' ? performance.now() / 1000 : client.get(n)),
+  set: (n, v) => client.set(n, v),
+  isFbw: (n) => fbwNames.has(n),
+};
+
+export const EXTRA_VARS = [
+  'ELEC_AC_1_BUS_IS_POWERED', 'ELEC_AC_2_BUS_IS_POWERED', 'ELEC_AC_ESS_BUS_IS_POWERED', 'ELEC_DC_1_BUS_IS_POWERED', 'ELEC_DC_2_BUS_IS_POWERED',
+  'ELEC_DC_ESS_BUS_IS_POWERED', 'ELEC_DC_BAT_BUS_IS_POWERED', 'ELEC_DC_HOT_1_BUS_IS_POWERED', 'ELEC_DC_HOT_2_BUS_IS_POWERED', 'EXT_PWR_AVAIL:1',
+  'APU_N', 'APU_EGT', 'APU_FLAP_OPEN_PERCENTAGE', 'ADIRS_REMAINING_IR_ALIGNMENT_TIME', 'HYD_GREEN_SYSTEM_1_SECTION_PRESSURE',
+  'HYD_BLUE_SYSTEM_1_SECTION_PRESSURE', 'HYD_YELLOW_SYSTEM_1_SECTION_PRESSURE', 'OVHD_INTLT_ANN',
+];
+
+function allVars(): string[] {
+  const s = new Set<string>(EXTRA_VARS);
+  for (const c of DATA.controls) {
+    if (c.simVar) s.add(c.simVar);
+    if (c.guard) s.add(guardVar(c));
+    if (c.display) { s.add(c.display.simVar); rpnVars(c.display.power, ALIASES).forEach((v) => s.add(v)); }
+    for (const l of [c.upper, c.lower, ...(c.lights ?? [])]) if (l) { rpnVars(l.code, ALIASES).forEach((v) => s.add(v)); rpnVars(l.power, ALIASES).forEach((v) => s.add(v)); }
+  }
+  s.delete('@ABSOLUTE TIME');
+  return [...s];
+}
+
+export async function coldAndDark() {
+  applyInitialValues(DATA.controls, io);
+}
+
+export const ready = client.ready.then(async () => {
+  client.variableNames.forEach((n) => fbwNames.add(n));
+  client.subscribe(allVars());
+  await coldAndDark();
+});
+
+/** Re-render when the derived value (compared by JSON) changes. */
+export function useSim<T>(fn: () => T): T {
+  const ref = useRef<{ key: string; val: T } | null>(null);
+  const get = () => {
+    const val = fn();
+    const key = JSON.stringify(val);
+    if (!ref.current || ref.current.key !== key) ref.current = { key, val };
+    return ref.current.val;
+  };
+  return useSyncExternalStore((cb) => client.onFrame(cb), get, get);
+}
+
+export function useReady() {
+  const [r, setR] = useState(false);
+  useEffect(() => { ready.then(() => setR(true)); }, []);
+  return r;
+}

@@ -34,16 +34,14 @@
       "colour": "amber",
       "condition": "0",
       "status": "unverified",
-      "source": "Not modelled",
-      "note": "FBW models no power dependency for this legend"
+      "source": "Not modelled"
     },
     {
       "legend": "OFF",
       "colour": "white",
       "condition": "(L:A32NX_CARGOVENT_AFT_ISOL_VALVE_IS_ON, Bool) !",
       "status": "unverified",
-      "source": "Trainer-authored",
-      "note": "FBW models no power dependency for this legend"
+      "source": "Trainer-authored"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

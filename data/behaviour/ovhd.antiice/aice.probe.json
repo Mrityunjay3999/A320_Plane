@@ -33,8 +33,7 @@
       "colour": "blue",
       "condition": "(L:A32NX_MAN_PITOT_HEAT, Bool)",
       "status": "verified",
-      "source": "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#anti-ice-panel",
-      "note": "FBW models no power dependency for this legend"
+      "source": "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#anti-ice-panel"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

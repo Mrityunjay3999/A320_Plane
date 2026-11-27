@@ -34,16 +34,14 @@
       "colour": "amber",
       "condition": "(L:A32NX_PNEU_WING_ANTI_ICE_HAS_FAULT, Bool)",
       "status": "verified",
-      "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs (PNEU_WING_ANTI_ICE_HAS_FAULT)",
-      "note": "FBW models no power dependency for this legend"
+      "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs (PNEU_WING_ANTI_ICE_HAS_FAULT)"
     },
     {
       "legend": "ON",
       "colour": "blue",
       "condition": "(L:A32NX_BUTTON_OVHD_ANTI_ICE_WING_POSITION, Bool)",
       "status": "verified",
-      "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs",
-      "note": "FBW models no power dependency for this legend"
+      "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

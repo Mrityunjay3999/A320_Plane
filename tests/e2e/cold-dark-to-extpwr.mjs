@@ -1,0 +1,61 @@
+// E2E: cold & dark -> batteries -> external power -> APU start, using only taps.
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const url = process.argv[2] ?? 'http://localhost:5173';
+const out = process.argv[3] ?? '.';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+await page.goto(url);
+await page.waitForSelector('[data-control="elec.bat1"]', { timeout: 20000 });
+const lit = (id, slot) => page.locator(`[data-control="${id}"] .seg-${slot}`).getAttribute('data-lit');
+const tap = async (id) => { const b = page.locator(`[data-control="${id}"] button.pb`); await b.dispatchEvent('pointerdown', { button: 0, pointerId: 1 }); await page.waitForTimeout(80); await b.dispatchEvent('pointerup', { button: 0, pointerId: 1 }); };
+const sel = async (id, label) => { const b = page.locator(`[data-control="${id}"] button:has-text("${label}")`); await b.dispatchEvent('pointerdown', { button: 0, pointerId: 1 }); await page.waitForTimeout(60); await b.dispatchEvent('pointerup', { button: 0, pointerId: 1 }); };
+const check = (name, v) => { console.log(`${v ? 'PASS' : 'FAIL'} ${name}`); if (!v) process.exitCode = 1; };
+await page.waitForTimeout(800);
+check('cold & dark: BAT 1 OFF light dark (no DC BAT)', (await lit('elec.bat1', 'lower')) === '0');
+await page.screenshot({ path: `${out}/01-cold-dark.png` });
+await tap('elec.bat1'); await tap('elec.bat2');
+await page.waitForTimeout(2500);
+check('BAT 1 OFF light out after AUTO', (await lit('elec.bat1', 'lower')) === '0');
+const v = await page.locator('[data-control="elec.bat1v"] .seg7').innerText();
+check(`BAT 1 voltage shown (${v.trim()})`, /2\d\.\d/.test(v));
+await page.click('text=Instructor');
+await page.check('text=Ground power unit connected');
+await page.waitForTimeout(600);
+check('EXT PWR AVAIL lit with GPU', (await lit('elec.extpwr', 'upper')) === '1');
+await page.click('.instructor .close');
+await tap('elec.extpwr');
+await page.waitForTimeout(1500);
+check('EXT PWR ON lit, AVAIL out', (await lit('elec.extpwr', 'lower')) === '1' && (await lit('elec.extpwr', 'upper')) === '0');
+check('ELAC 1 FAULT out with DC power', (await lit('fltctl.elac1', 'upper')) === '0');
+// ANN LT TEST
+await sel('intlt.annlt', 'TEST');
+await page.waitForTimeout(600);
+check('ANN LT TEST lights PTU FAULT', (await lit('hyd.ptu', 'upper')) === '1');
+check('ANN LT TEST lights ENG 1 FIRE', (await lit('fire.eng1', 'upper')) === '1');
+await page.screenshot({ path: `${out}/02-ann-lt-test.png` });
+await sel('intlt.annlt', 'BRT');
+// APU start
+await tap('apu.master');
+await page.click('text=Instructor');
+await page.click('text=8×');
+await page.click('.instructor .close');
+await page.waitForTimeout(4000);
+await tap('apu.start');
+await page.waitForTimeout(500);
+check('APU START ON lit', (await lit('apu.start', 'lower')) === '1');
+await page.waitForFunction(() => document.querySelector('[data-control="apu.start"] .seg-upper')?.getAttribute('data-lit') === '1', null, { timeout: 30000 }).catch(() => {});
+check('APU AVAIL lit', (await lit('apu.start', 'upper')) === '1');
+// Guard: IDG needs guard lifted
+await tap('elec.idg1');
+check('IDG 1 guard lifts on first tap (no disconnect)', (await page.locator('[data-control="elec.idg1"] .guard.open').count()) === 1);
+await page.screenshot({ path: `${out}/03-apu-avail.png` });
+// Explore card via right click
+await page.locator('[data-control="elec.bat1"] button.pb').click({ button: 'right' });
+check('Explore card opens', (await page.locator('.explore h2').innerText()) === 'BAT 1');
+await page.screenshot({ path: `${out}/04-explore.png` });
+check(`no page errors (${errors.join(' | ')})`, errors.length === 0);
+await browser.close();

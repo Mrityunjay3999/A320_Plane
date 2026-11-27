@@ -14,19 +14,13 @@
    "rows": [
     [
      "adirs.onbat",
-     "adirs.cdu"
-    ],
-    [
+     "adirs.cdu",
      "adirs.ir1",
      "adirs.ir2",
-     "adirs.ir3"
-    ],
-    [
+     "adirs.ir3",
      "adirs.adr1",
      "adirs.adr2",
-     "adirs.adr3"
-    ],
-    [
+     "adirs.adr3",
      "adirs.mode1",
      "adirs.mode2",
      "adirs.mode3"
@@ -483,12 +477,15 @@
    "rows": [
     [
      "cargo.smokefwd",
-     "cargo.smokeaft",
-     "cargo.dischfwd",
-     "cargo.dischaft",
-     "cargo.test"
+     "cargo.smokeaft"
     ],
     [
+     "cargo.dischfwd",
+     "cargo.dischaft",
+     "cargo.bottledisch"
+    ],
+    [
+     "cargo.test",
      "cargo.aftisol"
     ]
    ]
@@ -575,10 +572,10 @@
     "text": "ON BAT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ADIRS_ON_BAT_IS_ILLUMINATED, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2449 (PUSH_OVHD_ADIRS)",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Comes on when at least one ADIRU is being supplied by the aircraft battery only (it also comes on briefly at the start of an alignment).",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
@@ -596,7 +593,8 @@
     "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -675,19 +673,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ADIRS_IR_1_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:52",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_ADIRS_IR_1_PB_IS_ON, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:52",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Connects inertial reference 1 outputs to the user systems. Released (OFF) isolates the IR outputs; FAULT shows an IR fault or an alignment problem.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
@@ -707,7 +705,8 @@
     "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -730,19 +729,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ADIRS_IR_2_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:52",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_ADIRS_IR_2_PB_IS_ON, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:52",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Connects inertial reference 2 outputs to the user systems. Released (OFF) isolates the IR outputs; FAULT shows an IR fault or an alignment problem.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
@@ -762,7 +761,8 @@
     "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -785,19 +785,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ADIRS_IR_3_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:52",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_ADIRS_IR_3_PB_IS_ON, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:52",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Connects inertial reference 3 outputs to the user systems. Released (OFF) isolates the IR outputs; FAULT shows an IR fault or an alignment problem.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
@@ -817,7 +817,8 @@
     "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -840,19 +841,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ADIRS_ADR_1_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_ADIRS_ADR_1_PB_IS_ON, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Connects air data reference 1 outputs. Released (OFF) isolates the ADR outputs; FAULT shows an ADR fault.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
@@ -872,7 +873,8 @@
     "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -895,19 +897,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ADIRS_ADR_2_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_ADIRS_ADR_2_PB_IS_ON, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Connects air data reference 2 outputs. Released (OFF) isolates the ADR outputs; FAULT shows an ADR fault.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
@@ -927,7 +929,8 @@
     "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -950,19 +953,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ADIRS_ADR_3_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_ADIRS_ADR_3_PB_IS_ON, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Connects air data reference 3 outputs. Released (OFF) isolates the ADR outputs; FAULT shows an ADR fault.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
@@ -982,7 +985,8 @@
     "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -1207,19 +1211,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_ELAC_1_DIGITAL_OP_VALIDATED, Bool) ! (L:A32NX_ELAC_1_PUSHBUTTON_PRESSED, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_ELAC_1_PUSHBUTTON_PRESSED, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engages or disengages flight control computer ELAC 1. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
@@ -1236,47 +1240,11 @@
    },
    "effects": [
     {
-     "name": "FAULT is lit while the computer is unpowered, out once DC is available",
+     "name": "FAULT out once its supply is powered (EXT PWR)",
+     "preset": "extPwr",
      "steps": [
       {
-       "wait": 100
-      },
-      {
-       "light": [
-        "fltctl.elac1",
-        "upper",
-        true
-       ]
-      },
-      {
-       "set": [
-        "EXT_PWR_AVAIL:1",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_1_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_2_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "wait": 1500
-      },
-      {
-       "set": [
-        "OVHD_ELEC_EXT_PWR_PB_IS_ON",
-        1
-       ]
-      },
-      {
-       "wait": 1000
+       "wait": 200
       },
       {
        "light": [
@@ -1295,6 +1263,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
    ]
   },
@@ -1319,19 +1288,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_SEC_1_FAULT_LIGHT_ON, Bool) (L:A32NX_SEC_1_PUSHBUTTON_PRESSED, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:29",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_SEC_1_PUSHBUTTON_PRESSED, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:29",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engages or disengages flight control computer SEC 1. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
@@ -1348,47 +1317,11 @@
    },
    "effects": [
     {
-     "name": "FAULT is lit while the computer is unpowered, out once DC is available",
+     "name": "FAULT out once its supply is powered (EXT PWR)",
+     "preset": "extPwr",
      "steps": [
       {
-       "wait": 100
-      },
-      {
-       "light": [
-        "fltctl.sec1",
-        "upper",
-        true
-       ]
-      },
-      {
-       "set": [
-        "EXT_PWR_AVAIL:1",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_1_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_2_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "wait": 1500
-      },
-      {
-       "set": [
-        "OVHD_ELEC_EXT_PWR_PB_IS_ON",
-        1
-       ]
-      },
-      {
-       "wait": 1000
+       "wait": 200
       },
       {
        "light": [
@@ -1407,6 +1340,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
    ]
   },
@@ -1431,19 +1365,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_FAC_1_HEALTHY, Bool) ! (L:A32NX_FAC_1_PUSHBUTTON_PRESSED, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:51",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_FAC_1_PUSHBUTTON_PRESSED, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:51",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engages or disengages flight control computer FAC 1. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
@@ -1460,47 +1394,11 @@
    },
    "effects": [
     {
-     "name": "FAULT is lit while the computer is unpowered, out once DC is available",
+     "name": "FAULT out once its supply is powered (EXT PWR)",
+     "preset": "extPwr",
      "steps": [
       {
-       "wait": 100
-      },
-      {
-       "light": [
-        "fltctl.fac1",
-        "upper",
-        true
-       ]
-      },
-      {
-       "set": [
-        "EXT_PWR_AVAIL:1",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_1_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_2_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "wait": 1500
-      },
-      {
-       "set": [
-        "OVHD_ELEC_EXT_PWR_PB_IS_ON",
-        1
-       ]
-      },
-      {
-       "wait": 1000
+       "wait": 200
       },
       {
        "light": [
@@ -1519,6 +1417,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
    ]
   },
@@ -2690,7 +2589,7 @@
     "power": "1",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_BUTTON (SEQ1_POWERED=1, ON_FIRE)",
     "status": "verified",
-    "note": "ENG ON FIRE is an MSFS variable; the trainer sets it from fire failures.; FBW models no power dependency for this legend"
+    "note": "ENG ON FIRE is an MSFS variable; the trainer sets it from fire failures."
    },
    "description": "Guarded. The red light comes on with ENG 1 fire warning. Releasing it out silences the aural warning, arms the extinguisher squibs and isolates the engine (fuel LP valve, hydraulic fire valve, bleed and pack valves, generator). Cannot be pushed back (instructor reset).",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -2764,19 +2663,19 @@
     "text": "SQUIB",
     "color": "white",
     "code": "(L:A32NX_FIRE_TEST_ENG1, Bool) (L:A32NX_FIRE_BUTTON_ENG1, Bool) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ1_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "DISCH",
     "color": "amber",
     "code": "(L:A32NX_FIRE_TEST_ENG1, Bool) (L:A32NX_FIRE_ENG1_AGENT1_Discharge) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ2_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Discharges fire bottle 1 into the engine nacelle. Only works once the ENG 1 FIRE pb has been released out (SQUIB lit). DISCH shows the bottle has lost pressure. Cannot be undone.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -2793,6 +2692,7 @@
    "effects": [
     {
      "name": "Agent has no effect before the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng1agent1"
@@ -2812,6 +2712,7 @@
     },
     {
      "name": "Agent discharges after the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng1"
@@ -2856,6 +2757,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "timing"
    ]
   },
@@ -2880,19 +2782,19 @@
     "text": "SQUIB",
     "color": "white",
     "code": "(L:A32NX_FIRE_TEST_ENG1, Bool) (L:A32NX_FIRE_BUTTON_ENG1, Bool) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ1_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "DISCH",
     "color": "amber",
     "code": "(L:A32NX_FIRE_TEST_ENG1, Bool) (L:A32NX_FIRE_ENG1_AGENT2_Discharge) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ2_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Discharges fire bottle 2 into the engine nacelle. Only works once the ENG 1 FIRE pb has been released out (SQUIB lit). DISCH shows the bottle has lost pressure. Cannot be undone.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -2909,6 +2811,7 @@
    "effects": [
     {
      "name": "Agent has no effect before the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng1agent2"
@@ -2928,6 +2831,7 @@
     },
     {
      "name": "Agent discharges after the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng1"
@@ -2972,6 +2876,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "timing"
    ]
   },
@@ -3007,6 +2912,7 @@
    "effects": [
     {
      "name": "TEST lights the FIRE and agent lights",
+     "preset": "batteries",
      "steps": [
       {
        "set": [
@@ -3076,7 +2982,7 @@
     "power": "1",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_BUTTON (SEQ1_POWERED=1, ON_FIRE)",
     "status": "verified",
-    "note": "APU fire detection variable is trainer-owned (MSFS provides fire state).; FBW models no power dependency for this legend"
+    "note": "APU fire detection variable is trainer-owned (MSFS provides fire state)."
    },
    "description": "Guarded. The red light comes on with APU fire warning. Releasing it out silences the aural warning, arms the extinguisher squibs and isolates the APU (fuel, bleed, generator). Cannot be pushed back (instructor reset).",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -3122,19 +3028,19 @@
     "text": "SQUIB",
     "color": "white",
     "code": "(L:A32NX_FIRE_TEST_APU, Bool) (L:A32NX_FIRE_BUTTON_APU, Bool) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ1_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "DISCH",
     "color": "amber",
     "code": "(L:A32NX_FIRE_TEST_APU, Bool) (L:A32NX_FIRE_APU_AGENT1_Discharge) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ2_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Discharges fire bottle 1 into the APU nacelle. Only works once the APU FIRE pb has been released out (SQUIB lit). DISCH shows the bottle has lost pressure. Cannot be undone.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -3151,6 +3057,7 @@
    "effects": [
     {
      "name": "Agent has no effect before the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.apuagent1"
@@ -3170,6 +3077,7 @@
     },
     {
      "name": "Agent discharges after the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.apu"
@@ -3214,6 +3122,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "timing"
    ]
   },
@@ -3249,6 +3158,7 @@
    "effects": [
     {
      "name": "TEST lights the FIRE and agent lights",
+     "preset": "batteries",
      "steps": [
       {
        "set": [
@@ -3318,7 +3228,7 @@
     "power": "1",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_BUTTON (SEQ1_POWERED=1, ON_FIRE)",
     "status": "verified",
-    "note": "ENG ON FIRE is an MSFS variable; the trainer sets it from fire failures.; FBW models no power dependency for this legend"
+    "note": "ENG ON FIRE is an MSFS variable; the trainer sets it from fire failures."
    },
    "description": "Guarded. The red light comes on with ENG 2 fire warning. Releasing it out silences the aural warning, arms the extinguisher squibs and isolates the engine (fuel LP valve, hydraulic fire valve, bleed and pack valves, generator). Cannot be pushed back (instructor reset).",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -3392,19 +3302,19 @@
     "text": "SQUIB",
     "color": "white",
     "code": "(L:A32NX_FIRE_TEST_ENG2, Bool) (L:A32NX_FIRE_BUTTON_ENG2, Bool) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ1_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "DISCH",
     "color": "amber",
     "code": "(L:A32NX_FIRE_TEST_ENG2, Bool) (L:A32NX_FIRE_ENG2_AGENT1_Discharge) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ2_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Discharges fire bottle 1 into the engine nacelle. Only works once the ENG 2 FIRE pb has been released out (SQUIB lit). DISCH shows the bottle has lost pressure. Cannot be undone.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -3421,6 +3331,7 @@
    "effects": [
     {
      "name": "Agent has no effect before the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng2agent1"
@@ -3440,6 +3351,7 @@
     },
     {
      "name": "Agent discharges after the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng2"
@@ -3484,6 +3396,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "timing"
    ]
   },
@@ -3508,19 +3421,19 @@
     "text": "SQUIB",
     "color": "white",
     "code": "(L:A32NX_FIRE_TEST_ENG2, Bool) (L:A32NX_FIRE_BUTTON_ENG2, Bool) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ1_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "DISCH",
     "color": "amber",
     "code": "(L:A32NX_FIRE_TEST_ENG2, Bool) (L:A32NX_FIRE_ENG2_AGENT2_Discharge) or",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ2_CODE",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Discharges fire bottle 2 into the engine nacelle. Only works once the ENG 2 FIRE pb has been released out (SQUIB lit). DISCH shows the bottle has lost pressure. Cannot be undone.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
@@ -3537,6 +3450,7 @@
    "effects": [
     {
      "name": "Agent has no effect before the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng2agent2"
@@ -3556,6 +3470,7 @@
     },
     {
      "name": "Agent discharges after the FIRE pb is released",
+     "preset": "batteries",
      "steps": [
       {
        "press": "fire.eng2"
@@ -3600,6 +3515,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "timing"
    ]
   },
@@ -3635,6 +3551,7 @@
    "effects": [
     {
      "name": "TEST lights the FIRE and agent lights",
+     "preset": "batteries",
      "steps": [
       {
        "set": [
@@ -4216,8 +4133,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled (neo jet pumps)",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "lower": {
     "text": "OFF",
@@ -4277,8 +4193,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled (neo jet pumps)",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "lower": {
     "text": "OFF",
@@ -4771,19 +4686,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ELEC_ENG_GEN_1_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:27",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(A:GENERAL ENG MASTER ALTERNATOR:1, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:27",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engine 1 generator. ON: the generator is excited and its line contactor closes when parameters are good. OFF: de-excited, line contactor open, fault circuit reset. FAULT: protection trip or contactor open with the pb ON.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/",
@@ -4806,7 +4721,8 @@
     "fbw-common/src/wasm/systems/systems/src/electrical/engine_generator.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -4829,19 +4745,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ELEC_APU_GEN_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:10",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(A:APU GENERATOR SWITCH:1, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:10",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "APU generator. ON: connects to the network when the APU is available and neither external power nor both engine generators supply it. FAULT: protection trip (not shown at low APU speed or when other sources supply the network).",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/",
@@ -4864,7 +4780,8 @@
     "fbw-a32nx/src/wasm/systems/a320_systems/src/electrical/mod.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -4934,19 +4851,19 @@
     "text": "AVAIL",
     "color": "green",
     "code": "(L:A32NX_EXT_PWR_AVAIL:1, Bool) (L:A32NX_OVHD_ELEC_EXT_PWR_PB_IS_ON, Bool) ! and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:44",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "ON",
     "color": "blue",
     "code": "(L:A32NX_EXT_PWR_AVAIL:1, Bool) (L:A32NX_OVHD_ELEC_EXT_PWR_PB_IS_ON, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:44",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "AVAIL (green): ground power plugged in with normal parameters. Pressing closes the external power contactor (ON, blue) and ground power feeds the network; engine generators keep priority. Pressing again opens it.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/",
@@ -5037,7 +4954,8 @@
     "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -5114,19 +5032,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_ELEC_ENG_GEN_2_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:27",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(A:GENERAL ENG MASTER ALTERNATOR:2, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:27",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engine 2 generator; same logic as GEN 1.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/",
@@ -5149,7 +5067,8 @@
     "fbw-common/src/wasm/systems/systems/src/electrical/engine_generator.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -5649,19 +5568,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_PNEU_ENG_1_BLEED_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_PNEU_ENG_1_BLEED_PB_IS_AUTO, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engine 1 bleed valve. ON: the valve opens when upstream pressure is sufficient and no leak or APU bleed is selected. FAULT: overpressure, overheat, wing/pylon leak or valve not closed when commanded.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/",
@@ -5682,7 +5601,8 @@
     "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -5705,19 +5625,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_PNEU_APU_BLEED_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:296",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "ON",
     "color": "blue",
     "code": "(L:A32NX_OVHD_PNEU_APU_BLEED_PB_IS_ON, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:296",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "ON (blue): opens the APU bleed valve when the APU is available (engine bleed valves close automatically). FAULT: APU bleed leak.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/",
@@ -5740,7 +5660,8 @@
     "fbw-common/src/wasm/systems/systems/src/apu/mod.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -5806,19 +5727,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_OVHD_PNEU_ENG_2_BLEED_PB_HAS_FAULT, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_OVHD_PNEU_ENG_2_BLEED_PB_IS_AUTO, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engine 2 bleed valve; same logic as ENG 1 BLEED.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/",
@@ -5839,7 +5760,8 @@
     "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -6028,8 +5950,7 @@
     "code": "(L:A32NX_PNEU_WING_ANTI_ICE_HAS_FAULT, Bool)",
     "power": "1",
     "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs (PNEU_WING_ANTI_ICE_HAS_FAULT)",
-    "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "verified"
    },
    "lower": {
     "text": "ON",
@@ -6037,8 +5958,7 @@
     "code": "(L:A32NX_BUTTON_OVHD_ANTI_ICE_WING_POSITION, Bool)",
     "power": "1",
     "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs",
-    "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "verified"
    },
    "description": "Wing anti-ice valves. ON opens both valves in flight; on the ground they open for a 30 s test only. FAULT: valve position disagrees with selection, or low pressure.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/",
@@ -6084,17 +6004,16 @@
     "code": "0",
     "power": "1",
     "source": "FBW API: \"ENG fault light N/A\"",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "lower": {
     "text": "ON",
     "color": "blue",
     "code": "(L:A32NX_BUTTON_OVHD_ANTI_ICE_ENG_1_POSITION, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:237",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engine 1 nacelle anti-ice valve. ON opens the valve (engine running); FAULT when the valve position disagrees with selection.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/",
@@ -6115,6 +6034,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "lights",
     "source",
     "systemEffects"
@@ -6142,17 +6062,16 @@
     "code": "0",
     "power": "1",
     "source": "FBW API: \"ENG fault light N/A\"",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "lower": {
     "text": "ON",
     "color": "blue",
     "code": "(L:A32NX_BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:237",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engine 2 nacelle anti-ice valve. ON opens the valve (engine running); FAULT when the valve position disagrees with selection.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/",
@@ -6173,6 +6092,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "lights",
     "source",
     "systemEffects"
@@ -6200,8 +6120,7 @@
     "code": "(L:A32NX_MAN_PITOT_HEAT, Bool)",
     "power": "1",
     "source": "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#anti-ice-panel",
-    "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "verified"
    },
    "description": "AUTO: probes and windows are heated automatically in flight, and on the ground once an engine runs (pitot at low power). ON: heating on permanently.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/",
@@ -6880,19 +6799,19 @@
     "text": "AVAIL",
     "color": "green",
     "code": "(L:A32NX_OVHD_APU_START_PB_IS_AVAILABLE, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:305",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "ON",
     "color": "blue",
     "code": "(L:A32NX_OVHD_APU_START_PB_IS_ON, Bool)",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:305",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Starts the APU once the air intake flap is open (MASTER SW ON). ON (blue) during the start; the light goes out and AVAIL (green) comes on when APU speed is above about 95 % (or 2 s after 99.5 %).",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/apu/",
@@ -6952,7 +6871,8 @@
     "fbw-common/src/wasm/systems/systems/src/apu/aps3200.rs"
    ],
    "unverified": [
-    "ecam"
+    "ecam",
+    "lightPower"
    ]
   },
   {
@@ -7328,19 +7248,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_ELAC_2_DIGITAL_OP_VALIDATED, Bool) ! (L:A32NX_ELAC_2_PUSHBUTTON_PRESSED, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_ELAC_2_PUSHBUTTON_PRESSED, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engages or disengages flight control computer ELAC 2. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
@@ -7357,7 +7277,8 @@
    },
    "effects": [
     {
-     "name": "FAULT is lit while the computer is unpowered, out once DC is available",
+     "name": "FAULT lit on batteries (DC 2 unpowered)",
+     "preset": "batteries",
      "steps": [
       {
        "wait": 100
@@ -7368,36 +7289,16 @@
         "upper",
         true
        ]
-      },
+      }
+     ],
+     "source": "packages/sim-core/src/aux_systems.rs (stand-in) + A32NX_Interior_EFCS.xml"
+    },
+    {
+     "name": "FAULT out once its supply is powered (EXT PWR)",
+     "preset": "extPwr",
+     "steps": [
       {
-       "set": [
-        "EXT_PWR_AVAIL:1",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_1_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_2_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "wait": 1500
-      },
-      {
-       "set": [
-        "OVHD_ELEC_EXT_PWR_PB_IS_ON",
-        1
-       ]
-      },
-      {
-       "wait": 1000
+       "wait": 200
       },
       {
        "light": [
@@ -7416,6 +7317,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
    ]
   },
@@ -7440,19 +7342,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_SEC_2_FAULT_LIGHT_ON, Bool) (L:A32NX_SEC_2_PUSHBUTTON_PRESSED, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:29",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_SEC_2_PUSHBUTTON_PRESSED, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:29",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engages or disengages flight control computer SEC 2. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
@@ -7469,7 +7371,8 @@
    },
    "effects": [
     {
-     "name": "FAULT is lit while the computer is unpowered, out once DC is available",
+     "name": "FAULT lit on batteries (DC 2 unpowered)",
+     "preset": "batteries",
      "steps": [
       {
        "wait": 100
@@ -7480,36 +7383,16 @@
         "upper",
         true
        ]
-      },
+      }
+     ],
+     "source": "packages/sim-core/src/aux_systems.rs (stand-in) + A32NX_Interior_EFCS.xml"
+    },
+    {
+     "name": "FAULT out once its supply is powered (EXT PWR)",
+     "preset": "extPwr",
+     "steps": [
       {
-       "set": [
-        "EXT_PWR_AVAIL:1",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_1_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_2_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "wait": 1500
-      },
-      {
-       "set": [
-        "OVHD_ELEC_EXT_PWR_PB_IS_ON",
-        1
-       ]
-      },
-      {
-       "wait": 1000
+       "wait": 200
       },
       {
        "light": [
@@ -7528,6 +7411,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
    ]
   },
@@ -7552,19 +7436,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_SEC_3_FAULT_LIGHT_ON, Bool) (L:A32NX_SEC_3_PUSHBUTTON_PRESSED, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:29",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_SEC_3_PUSHBUTTON_PRESSED, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:29",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engages or disengages flight control computer SEC 3. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
@@ -7581,7 +7465,8 @@
    },
    "effects": [
     {
-     "name": "FAULT is lit while the computer is unpowered, out once DC is available",
+     "name": "FAULT lit on batteries (DC 2 unpowered)",
+     "preset": "batteries",
      "steps": [
       {
        "wait": 100
@@ -7592,36 +7477,16 @@
         "upper",
         true
        ]
-      },
+      }
+     ],
+     "source": "packages/sim-core/src/aux_systems.rs (stand-in) + A32NX_Interior_EFCS.xml"
+    },
+    {
+     "name": "FAULT out once its supply is powered (EXT PWR)",
+     "preset": "extPwr",
+     "steps": [
       {
-       "set": [
-        "EXT_PWR_AVAIL:1",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_1_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_2_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "wait": 1500
-      },
-      {
-       "set": [
-        "OVHD_ELEC_EXT_PWR_PB_IS_ON",
-        1
-       ]
-      },
-      {
-       "wait": 1000
+       "wait": 200
       },
       {
        "light": [
@@ -7640,6 +7505,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
    ]
   },
@@ -7664,19 +7530,19 @@
     "text": "FAULT",
     "color": "amber",
     "code": "(L:A32NX_FAC_2_HEALTHY, Bool) ! (L:A32NX_FAC_2_PUSHBUTTON_PRESSED, Bool) and",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:51",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "lower": {
     "text": "OFF",
     "color": "white",
     "code": "(L:A32NX_FAC_2_PUSHBUTTON_PRESSED, Bool) !",
-    "power": "1",
+    "power": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
     "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:51",
     "status": "verified",
-    "note": "FBW models no power dependency for this legend"
+    "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
    },
    "description": "Engages or disengages flight control computer FAC 2. OFF disengages it (and resets it when pushed again); FAULT shows a detected failure or a disagreement after self-test.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
@@ -7693,7 +7559,8 @@
    },
    "effects": [
     {
-     "name": "FAULT is lit while the computer is unpowered, out once DC is available",
+     "name": "FAULT lit on batteries (DC 2 unpowered)",
+     "preset": "batteries",
      "steps": [
       {
        "wait": 100
@@ -7704,36 +7571,16 @@
         "upper",
         true
        ]
-      },
+      }
+     ],
+     "source": "packages/sim-core/src/aux_systems.rs (stand-in) + A32NX_Interior_EFCS.xml"
+    },
+    {
+     "name": "FAULT out once its supply is powered (EXT PWR)",
+     "preset": "extPwr",
+     "steps": [
       {
-       "set": [
-        "EXT_PWR_AVAIL:1",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_1_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "set": [
-        "OVHD_ELEC_BAT_2_PB_IS_AUTO",
-        1
-       ]
-      },
-      {
-       "wait": 1500
-      },
-      {
-       "set": [
-        "OVHD_ELEC_EXT_PWR_PB_IS_ON",
-        1
-       ]
-      },
-      {
-       "wait": 1000
+       "wait": 200
       },
       {
        "light": [
@@ -7752,6 +7599,7 @@
    "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
    ]
   },
@@ -8025,8 +7873,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "lower": {
     "text": "ON",
@@ -8034,8 +7881,7 @@
     "code": "(L:A32NX_ENG_N1_MODE_1, Bool)",
     "power": "1",
     "source": "Trainer-authored",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Selects N1 mode as the thrust control parameter for engine 1 (IAE engines). FBW's A32NX (CFM LEAP) has no N1 MODE logic.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/eng-man/",
@@ -8082,8 +7928,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "lower": {
     "text": "ON",
@@ -8091,8 +7936,7 @@
     "code": "(L:A32NX_ENG_N1_MODE_2, Bool)",
     "power": "1",
     "source": "Trainer-authored",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Selects N1 mode as the thrust control parameter for engine 2 (IAE engines). FBW's A32NX (CFM LEAP) has no N1 MODE logic.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/eng-man/",
@@ -8129,8 +7973,7 @@
     "code": "(L:A32NX_CARGOSMOKE_FWD_SMOKE, Bool) (L:A32NX_CARGOSMOKE_TEST, Bool) or",
     "power": "1",
     "source": "Trainer-authored (smoke detection not modelled by FBW Rust)",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Red SMOKE light: smoke detected in the fwd cargo compartment.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/",
@@ -8166,8 +8009,7 @@
     "code": "(L:A32NX_CARGOSMOKE_AFT_SMOKE, Bool) (L:A32NX_CARGOSMOKE_TEST, Bool) or",
     "power": "1",
     "source": "Trainer-authored (smoke detection not modelled by FBW Rust)",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Red SMOKE light: smoke detected in the aft cargo compartment.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/",
@@ -8215,8 +8057,7 @@
     "code": "(L:A32NX_CARGOSMOKE_FWD_DISCHARGED, Bool)",
     "power": "1",
     "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml CARGOSMOKE_FWD_DISCHARGED",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Guarded. Discharges the cargo fire extinguisher bottle into the fwd compartment; DISCH shows it has been discharged. One-way.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/",
@@ -8264,12 +8105,47 @@
     "code": "(L:A32NX_CARGOSMOKE_AFT_DISCHARGED, Bool)",
     "power": "1",
     "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml CARGOSMOKE_AFT_DISCHARGED",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Guarded. Discharges the cargo fire extinguisher bottle into the aft compartment; DISCH shows it has been discharged. One-way.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/",
    "docHeading": "DISCH",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "cargo.bottledisch",
+   "panel": "ovhd.cargo",
+   "label": "BOTTLE DISCH",
+   "kind": "annunciator",
+   "positions": [],
+   "upper": {
+    "text": "DISCH",
+    "color": "amber",
+    "code": "(L:A32NX_CARGOSMOKE_FWD_DISCHARGED, Bool) (L:A32NX_CARGOSMOKE_AFT_DISCHARGED, Bool) or",
+    "power": "1",
+    "source": "Trainer-authored from FBW docs ovhd/cargo-smoke",
+    "status": "unverified"
+   },
+   "description": "Amber DISCH light: the cargo fire bottle has been discharged (its pressure has dropped).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/",
+   "docHeading": "DISCH light",
    "impl": "stored-only",
    "controlPower": "unverified",
    "systemEffects": "unverified",
@@ -8350,8 +8226,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "lower": {
     "text": "OFF",
@@ -8359,8 +8234,7 @@
     "code": "(L:A32NX_CARGOVENT_AFT_ISOL_VALVE_IS_ON, Bool) !",
     "power": "1",
     "source": "Trainer-authored",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Aft cargo ventilation isolation valves and extract fan. OFF closes the valves and stops the fan; FAULT when a valve disagrees.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-vent/",
@@ -8397,8 +8271,7 @@
     "code": "(L:A32NX_PA_IN_USE, Bool)",
     "power": "1",
     "source": "Trainer-authored",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Shows that the passenger address system is in use.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/pa-cockpit-video/",
@@ -8490,8 +8363,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Transmission key for VHF1 on the third audio control panel.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
@@ -8538,8 +8410,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Transmission key for VHF2 on the third audio control panel.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
@@ -8586,8 +8457,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Transmission key for VHF3 on the third audio control panel.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
@@ -8634,8 +8504,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Transmission key for HF1 on the third audio control panel.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
@@ -8682,8 +8551,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Transmission key for HF2 on the third audio control panel.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
@@ -8730,8 +8598,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Transmission key for INT on the third audio control panel.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
@@ -8778,8 +8645,7 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
    "description": "Transmission key for CAB on the third audio control panel.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
@@ -8826,12 +8692,11 @@
     "code": "0",
     "power": "1",
     "source": "Not modelled",
-    "status": "unverified",
-    "note": "FBW models no power dependency for this legend"
+    "status": "unverified"
    },
-   "description": "Transmission key for PA on the third audio control panel.",
+   "description": "Passenger address key: hold and use the handmic/boom to talk to the cabin; the reception knob sets the PA volume in the headset.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
-   "docHeading": "Transmission Keys",
+   "docHeading": "PA (Passenger Address)",
    "impl": "stored-only",
    "controlPower": "unverified",
    "systemEffects": "unverified",

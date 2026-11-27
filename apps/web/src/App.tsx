@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import { useState } from 'react';
+import { ExploreProvider, useExplore } from './components/Explore';
+import { Instructor } from './components/Instructor';
+import { OverheadView } from './components/OverheadView';
+import { useReady } from './sim';
+import { setSound } from './sound';
+
+const VIEWS = [
+  { id: 'ovhd', label: 'Overhead' },
+  { id: 'glare', label: 'Glareshield + Main', phase: 5 },
+  { id: 'ped', label: 'Pedestal', phase: 5 },
+  { id: 'ecam', label: 'ECAM', phase: 2 },
+] as const;
+
+function Shell() {
+  const ready = useReady();
+  const [view, setView] = useState<(typeof VIEWS)[number]['id']>('ovhd');
+  const [instr, setInstr] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [sound, setS] = useState(true);
+  const explore = useExplore();
+  return (
+    <div className="app">
+      <header className="top">
+        <div className="brand">A320 Procedure Trainer <span>(unofficial)</span></div>
+        <nav aria-label="Views">{VIEWS.map((v) => <button key={v.id} className={view === v.id ? 'on' : ''} onClick={() => setView(v.id)}>{v.label}</button>)}</nav>
+        <div className="tools">
+          <button className={explore.mode ? 'on' : ''} onClick={() => explore.setMode(!explore.mode)} aria-pressed={explore.mode} title="Explore mode: tap any control to learn about it">Explore</button>
+          <label className="zoom">Zoom <input type="range" min={0.75} max={1.5} step={0.05} value={zoom} onChange={(e) => setZoom(+e.target.value)} aria-label="Zoom" /></label>
+          <button onClick={() => { setSound(!sound); setS(!sound); }} aria-pressed={sound}>{sound ? 'Sound on' : 'Sound off'}</button>
+          <button className={instr ? 'on' : ''} onClick={() => setInstr(!instr)}>Instructor</button>
+        </div>
+      </header>
+      <main style={{ zoom }}>
+        {!ready && <div className="loading">Loading FlyByWire systems…</div>}
+        {ready && view === 'ovhd' && <OverheadView />}
+        {ready && view !== 'ovhd' && <div className="placeholder">This view is built in Phase {VIEWS.find((v) => v.id === view && 'phase' in v)?.['phase' as never]}. See docs/PROGRESS.md.</div>}
+      </main>
+      {instr && <Instructor onClose={() => setInstr(false)} />}
+      <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>
+    </div>
+  );
+}
+
+export function App() {
+  return <ExploreProvider><Shell /></ExploreProvider>;
+}

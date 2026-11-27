@@ -1,0 +1,655 @@
+{
+ "source": "vendor/fbw-docs @ c479dbdf0e93f7d4ff635f5190b8a990e6e4af59",
+ "pages": [
+  {
+   "page": "ovhd/3rd-acp",
+   "title": "3rd Audio Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/",
+   "headings": [
+    "Transmission Keys",
+    "Reception Knobs",
+    "RESET",
+    "VOICE",
+    "INT/RAD",
+    "PA (Passenger Address)"
+   ]
+  },
+  {
+   "page": "ovhd/ac",
+   "title": "Air Condition Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/",
+   "headings": [
+    "COCKPIT, FWD CABIN, AFT CABIN",
+    "HOT AIR",
+    "PACK 1 + 2",
+    "PACK FLOW selector",
+    "RAM AIR (guarded)",
+    "ENG 1 and ENG 2 BLEED",
+    "APU BLEED",
+    "X-BLEED selector"
+   ]
+  },
+  {
+   "page": "ovhd/adirs",
+   "title": "ADIRS Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/",
+   "headings": []
+  },
+  {
+   "page": "ovhd/anti-ice",
+   "title": "Anti Ice Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/",
+   "headings": [
+    "WING anti-ice",
+    "ENG 1 + 2",
+    "PROBE/WINDOW HEAT"
+   ]
+  },
+  {
+   "page": "ovhd/apu",
+   "title": "Auxiliary Power Unit",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/apu/",
+   "headings": [
+    "MASTER SW",
+    "START"
+   ]
+  },
+  {
+   "page": "ovhd/cab-press",
+   "title": "Cabin Pressurization",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cab-press/",
+   "headings": [
+    "LDG ELEV sel",
+    "MODE SEL",
+    "MAN V/S CTL",
+    "DITCHING guarded"
+   ]
+  },
+  {
+   "page": "ovhd/calls",
+   "title": "Calls Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/calls/",
+   "headings": [
+    "MECH",
+    "FWD/AFT",
+    "All",
+    "EMER"
+   ]
+  },
+  {
+   "page": "ovhd/cargo-smoke",
+   "title": "Cargo Smoke Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/",
+   "headings": [
+    "SMOKE light",
+    "DISCH",
+    "DISCH light",
+    "TEST"
+   ]
+  },
+  {
+   "page": "ovhd/cargo-vent",
+   "title": "Cargo Vent Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-vent/",
+   "headings": [
+    "AFT ISOL VALVE"
+   ]
+  },
+  {
+   "page": "ovhd/elec",
+   "title": "Electrical System Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/",
+   "headings": [
+    "BAT 1 + 2",
+    "EXT PWR",
+    "GEN 1 + 2",
+    "APU GEN",
+    "BUS TIE",
+    "AC ESS FEED",
+    "IDG 1 + 2 (guarded)",
+    "GALY & CAB",
+    "COMMERCIAL"
+   ]
+  },
+  {
+   "page": "ovhd/emergency-electric",
+   "title": "Emergency Electric Power Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/emergency-electric/",
+   "headings": [
+    "MAN ON (guarded)",
+    "FAULT LIGHT:",
+    "EMER GEN TEST (guarded)",
+    "GEN 1 LINE"
+   ]
+  },
+  {
+   "page": "ovhd/eng-man",
+   "title": "Engine Manual Start and N1 Mode Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/eng-man/",
+   "headings": [
+    "ENG MAN START",
+    "ENG N1 MODE"
+   ]
+  },
+  {
+   "page": "ovhd/evacuation",
+   "title": "Evacuation Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/evacuation/",
+   "headings": []
+  },
+  {
+   "page": "ovhd/ext-lt",
+   "title": "Exterior Lighting",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ext-lt/",
+   "headings": [
+    "External lighting configuration:",
+    "STROBE",
+    "BEACON",
+    "WING",
+    "NAV & LOGO",
+    "RWY TURN OFF",
+    "LAND L + R",
+    "NOSE"
+   ]
+  },
+  {
+   "page": "ovhd/fire",
+   "title": "Fire Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/",
+   "headings": [
+    "ENG 1 + 2 FIRE",
+    "ENG 1 + 2 AGENT 1 + 2",
+    "ENG 1 + 2 TEST",
+    "APU FIRE",
+    "APU AGENT",
+    "APU TEST"
+   ]
+  },
+  {
+   "page": "ovhd/flight-control-computer",
+   "title": "Flight Control Panels",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/",
+   "headings": []
+  },
+  {
+   "page": "ovhd/fuel",
+   "title": "Fuel Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fuel/",
+   "headings": [
+    "L + R TK PUMPS 1 + 2",
+    "MODE SEL",
+    "CTR TK PUMP 1 + 2",
+    "X FEED"
+   ]
+  },
+  {
+   "page": "ovhd/gpws",
+   "title": "Ground Proximity Warning Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/gpws/",
+   "headings": [
+    "Terrain:",
+    "SYS:",
+    "G/S MODE:",
+    "FLAP MODE:",
+    "LDG FLAP 3:"
+   ]
+  },
+  {
+   "page": "ovhd/hyd",
+   "title": "Hydraulics Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/hyd/",
+   "headings": [
+    "ENG 1 + 2 PUMP",
+    "BLUE ELEC PUMP",
+    "YELLOW ELEC PUMP",
+    "PTU",
+    "RAT MAN ON"
+   ]
+  },
+  {
+   "page": "ovhd/int-lt",
+   "title": "Internal Lights Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/int-lt/",
+   "headings": [
+    "OVHD INTEG LT",
+    "ICE IND & STBY COMPASS",
+    "DOME",
+    "ANN LT"
+   ]
+  },
+  {
+   "page": "ovhd/oxygen",
+   "title": "Oxygen Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/oxygen/",
+   "headings": [
+    "MASK MAN ON:",
+    "PASSENGER SYS ON:",
+    "CREW SUPPLY:"
+   ]
+  },
+  {
+   "page": "ovhd/pa-cockpit-video",
+   "title": "PA and Cockpit Video",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/pa-cockpit-video/",
+   "headings": [
+    "PA in use Light",
+    "Cockpit Door Video"
+   ]
+  },
+  {
+   "page": "ovhd/signs",
+   "title": "Signs Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/signs/",
+   "headings": [
+    "EMER EXIT LT",
+    "SEAT BELTS",
+    "NO SMOKING"
+   ]
+  },
+  {
+   "page": "ovhd/vent",
+   "title": "Ventilation Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/vent/",
+   "headings": [
+    "BLOWER and EXTRACT",
+    "CAB FAN pushbutton"
+   ]
+  },
+  {
+   "page": "ovhd/voice-recorder",
+   "title": "Voice Recorder Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/voice-recorder/",
+   "headings": []
+  },
+  {
+   "page": "ovhd/wipers",
+   "title": "Wiper Panels",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/wipers/",
+   "headings": [
+    "WIPER SELECTOR:",
+    "RAIN RPLNT"
+   ]
+  },
+  {
+   "page": "ovhd-aft/circuit",
+   "title": "Circuit Breaker Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/circuit/",
+   "headings": []
+  },
+  {
+   "page": "ovhd-aft/cockpit-door",
+   "title": "Cockpit Door Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/cockpit-door/",
+   "headings": [
+    "Strikes' status lights",
+    "Pressure sensor",
+    "Pressure sensor status lights"
+   ]
+  },
+  {
+   "page": "ovhd-aft/elt",
+   "title": "Emergency Locator Transmitters Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/elt/",
+   "headings": []
+  },
+  {
+   "page": "ovhd-aft/fms-load",
+   "title": "FMS Load Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/fms-load/",
+   "headings": []
+  },
+  {
+   "page": "ovhd-aft/maintenance",
+   "title": "Maintenance Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/maintenance/",
+   "headings": [
+    "CVR Headset",
+    "OXYGEN TMR RESET",
+    "SVCE INT OVRD",
+    "AVIONICS COMP LT",
+    "BLUE PUMP OVRD (guarded)",
+    "HYD LEAK MEASUREMENT VALVES (guarded)",
+    "APU",
+    "ENG FADEC GND PWR"
+   ]
+  },
+  {
+   "page": "ovhd-aft/pedestal-light",
+   "title": "Pedestal Light and Audio 3 Switch",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/pedestal-light/",
+   "headings": [
+    "Pedestal Light",
+    "Audio Switching"
+   ]
+  },
+  {
+   "page": "ovhd-aft/reading-light",
+   "title": "Reading Lights Jump Seats",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd-aft/reading-light/",
+   "headings": []
+  },
+  {
+   "page": "glareshield/efis_control",
+   "title": "EFIS Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/",
+   "headings": [
+    "Barometer Reference Display Window",
+    "Barometer Reference Selector",
+    "FD Pushbutton",
+    "LS Pushbutton",
+    "Mode Select Switch",
+    "Range Select Switch",
+    "ADF-VOR Select Switches",
+    "Optional Data Display Pushbutton (CSTR, VOR D, WPT, NDB, ARPT)"
+   ]
+  },
+  {
+   "page": "glareshield/fcu",
+   "title": "Flight Control Unit",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+   "headings": [
+    "SPD/MACH knob",
+    "SPD/MACH button",
+    "HDG/TRK knob",
+    "LOC",
+    "HDG V/S - TRK FPA pushbutton",
+    "AP1 AP2 pushbuttons",
+    "A/THR pushbutton",
+    "Altitude selector knob (inner and outer)",
+    "EXPED",
+    "METRIC ALT",
+    "V/S or FPA knob",
+    "APPR"
+   ]
+  },
+  {
+   "page": "glareshield/light-knobs",
+   "title": "Instrument Panel Lighting Knobs",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/light-knobs/",
+   "headings": []
+  },
+  {
+   "page": "glareshield/warning",
+   "title": "Warning Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/warning/",
+   "headings": [
+    "1. SIDE STICK PRIORITY",
+    "2. CHRONO",
+    "3. MASTER WARN",
+    "4. MASTER CAUTION",
+    "5.  AUTOLAND WARNING LIGHT",
+    "6. ATC MSG"
+   ]
+  },
+  {
+   "page": "front/accu",
+   "title": "Accumulator Pressure Indication",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/accu/",
+   "headings": []
+  },
+  {
+   "page": "front/autobrake-gear",
+   "title": "Autobrake and Gear Indications",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/autobrake-gear/",
+   "headings": [
+    "Landing Gear Indicator Panel",
+    "L/G LEVER",
+    "RED ARROW",
+    "A/SKID & N/W STRG",
+    "AUTO/BRK",
+    "BRK FAN"
+   ]
+  },
+  {
+   "page": "front/clock",
+   "title": "Clock",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/clock/",
+   "headings": [
+    "UTC (GMT) counter",
+    "Elapsed Time (ET) counter",
+    "Chrono (CHR) counter",
+    "Reset (RST)",
+    "ET selector",
+    "DATE/SET button"
+   ]
+  },
+  {
+   "page": "front/dcdu",
+   "title": "Datalink Ctl and Display Unit",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/dcdu/",
+   "headings": []
+  },
+  {
+   "page": "front/ilcp",
+   "title": "Instrument Lighting Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/ilcp/",
+   "headings": [
+    "OFF/BRT knobs",
+    "PFD/ND XFR Pushbutton",
+    "Loudspeaker Volume Knob",
+    "Console/Floor Lt.",
+    "GPWS – G/S pushbutton"
+   ]
+  },
+  {
+   "page": "front/isis",
+   "title": "Integrated Standby Instrument System",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/isis/",
+   "headings": [
+    "”+” / “-”",
+    "LS",
+    "BUGS",
+    "BUGS value selection knob",
+    "“+” / ”-” box activation buttons"
+   ]
+  },
+  {
+   "page": "front/lower-ecam",
+   "title": "System Display (Lower ECAM)",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/lower-ecam/",
+   "headings": []
+  },
+  {
+   "page": "front/nd",
+   "title": "Navigation Display (ND)",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/nd/",
+   "headings": [
+    "TERR ON ND pushbutton"
+   ]
+  },
+  {
+   "page": "front/pfd",
+   "title": "Primary Flight Display (PFD)",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/pfd/",
+   "headings": []
+  },
+  {
+   "page": "front/upper-ecam",
+   "title": "Engine and Warning Display (Upper ECAM)",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/front/upper-ecam/",
+   "headings": []
+  },
+  {
+   "page": "pedestal/atc-tcas",
+   "title": "ATC TCAS Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/atc-tcas/",
+   "headings": [
+    "Mode Selector",
+    "XPDR Selector",
+    "ALT RPTG Switch",
+    "IDNT Switch",
+    "Code Display",
+    "Keypad",
+    "CLR Key",
+    "ATC FAIL Light",
+    "TCAS Mode",
+    "TCAS TRAFFIC"
+   ]
+  },
+  {
+   "page": "pedestal/cockpit-door",
+   "title": "Cockpit Door Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/cockpit-door/",
+   "headings": [
+    "COCKPIT DOOR toggle switch",
+    "COCKPIT DOOR Fault Open indicator"
+   ]
+  },
+  {
+   "page": "pedestal/console",
+   "title": "Flightstick and Tiller",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/console/",
+   "headings": []
+  },
+  {
+   "page": "pedestal/ecam-control",
+   "title": "ECAM Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/ecam-control/",
+   "headings": [
+    "OFF / BRT knobs",
+    "System page buttons",
+    "CLR and RCL",
+    "STS (status)",
+    "ALL",
+    "EMER CANC",
+    "T.O. CONFIG"
+   ]
+  },
+  {
+   "page": "pedestal/engine",
+   "title": "Engine Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "headings": [
+    "ENG MODE selector",
+    "ENG MASTER 1 + 2",
+    "FIRE and FAULT Light:"
+   ]
+  },
+  {
+   "page": "pedestal/flaps",
+   "title": "Flaps",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/flaps/",
+   "headings": [
+    "FLAPS lever"
+   ]
+  },
+  {
+   "page": "pedestal/gravity-gear-ext",
+   "title": "Emergency Gravity Gear Extension",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/gravity-gear-ext/",
+   "headings": []
+  },
+  {
+   "page": "pedestal/lighting-aids-dfdr",
+   "title": "Lighting Pedestal, AIDS, DFDR First Officer Side",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/lighting-aids-dfdr/",
+   "headings": [
+    "FLOOD LT PED knob",
+    "AIDS PRINT pushbutton",
+    "DFDR EVENT"
+   ]
+  },
+  {
+   "page": "pedestal/lighting-capt",
+   "title": "Lighting Pedestal Captain Side",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/lighting-capt/",
+   "headings": [
+    "FLOOD LT MAIN PNL knob",
+    "INTEG LT MAIN PNL and PED knob"
+   ]
+  },
+  {
+   "page": "pedestal/mcdu",
+   "title": "Multipurpose Control and Display Unit",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/mcdu/",
+   "headings": []
+  },
+  {
+   "page": "pedestal/parking-brake",
+   "title": "Parking Brake Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/parking-brake/",
+   "headings": []
+  },
+  {
+   "page": "pedestal/printer",
+   "title": "Printer Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/printer/",
+   "headings": []
+  },
+  {
+   "page": "pedestal/radar",
+   "title": "WX Radar Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/radar/",
+   "headings": [
+    "Radar",
+    "GAIN",
+    "MODE - Display mode selector",
+    "TILT",
+    "MULTISCAN",
+    "GCS (Ground Clutter Suppression)",
+    "PWS"
+   ]
+  },
+  {
+   "page": "pedestal/rmp",
+   "title": "Radio Management and Audio Control Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rmp/",
+   "headings": [
+    "Frequency displays",
+    "Transfer key",
+    "Radio com selection keys",
+    "Frequency selector knobs",
+    "AM",
+    "SEL indicator",
+    "NAV (with transparent switch guard)",
+    "Radio navigation selection keys",
+    "ON/OFF",
+    "Transmission Keys",
+    "Reception Knobs",
+    "RESET",
+    "VOICE",
+    "INT/RAD",
+    "PA (Passenger Address)"
+   ]
+  },
+  {
+   "page": "pedestal/rudder-trim",
+   "title": "Rudder Trim",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/rudder-trim/",
+   "headings": [
+    "RUD TRIM Rotary Switch",
+    "RESET Pushbutton",
+    "Position Indicator"
+   ]
+  },
+  {
+   "page": "pedestal/speedbrake",
+   "title": "Speed Brake",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/speedbrake/",
+   "headings": [
+    "SPEED BRAKE"
+   ]
+  },
+  {
+   "page": "pedestal/switching",
+   "title": "Switching Panel",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/switching/",
+   "headings": [
+    "ATT HDG Selector",
+    "AIR DATA Selector",
+    "EIS DMC Selector",
+    "ECAM/ND XFR Selector"
+   ]
+  },
+  {
+   "page": "pedestal/thrust-pitch-trim",
+   "title": "Thrust Lever and Pitch Trim",
+   "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/thrust-pitch-trim/",
+   "headings": [
+    "Manual Thrust Control",
+    "Automatic Thrust Control",
+    "PITCH TRIM wheel"
+   ]
+  }
+ ]
+}

@@ -16,8 +16,8 @@
   },
   "controlPower": "unverified",
   "lightPower": {
-    "SQUIB": "1",
-    "DISCH": "1"
+    "SQUIB": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "DISCH": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
   },
   "simWrites": {
     "PRESS": {
@@ -35,7 +35,7 @@
       "condition": "(L:A32NX_FIRE_TEST_APU, Bool) (L:A32NX_FIRE_BUTTON_APU, Bool) or",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ1_CODE",
-      "note": "FBW models no power dependency for this legend"
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
     },
     {
       "legend": "DISCH",
@@ -43,7 +43,7 @@
       "condition": "(L:A32NX_FIRE_TEST_APU, Bool) (L:A32NX_FIRE_APU_AGENT1_Discharge) or",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ2_CODE",
-      "note": "FBW models no power dependency for this legend"
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",
@@ -63,6 +63,7 @@
   "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "timing"
   ]
 }

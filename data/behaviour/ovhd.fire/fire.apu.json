@@ -34,7 +34,7 @@
       "condition": "(L:A32NX_FIRE_TEST_APU, Bool) (L:A32NX_APU_ON_FIRE, Bool) or",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_BUTTON (SEQ1_POWERED=1, ON_FIRE)",
-      "note": "APU fire detection variable is trainer-owned (MSFS provides fire state).; FBW models no power dependency for this legend"
+      "note": "APU fire detection variable is trainer-owned (MSFS provides fire state)."
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",

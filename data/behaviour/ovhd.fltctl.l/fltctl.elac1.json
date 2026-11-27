@@ -16,8 +16,8 @@
   },
   "controlPower": "unverified",
   "lightPower": {
-    "FAULT": "1",
-    "OFF": "1"
+    "FAULT": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or",
+    "OFF": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or"
   },
   "simWrites": {
     "ON": {
@@ -35,7 +35,7 @@
       "condition": "(L:A32NX_ELAC_1_DIGITAL_OP_VALIDATED, Bool) ! (L:A32NX_ELAC_1_PUSHBUTTON_PRESSED, Bool) and",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
-      "note": "FBW models no power dependency for this legend"
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
     },
     {
       "legend": "OFF",
@@ -43,7 +43,7 @@
       "condition": "(L:A32NX_ELAC_1_PUSHBUTTON_PRESSED, Bool) !",
       "status": "verified",
       "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
-      "note": "FBW models no power dependency for this legend"
+      "note": "Light power: FBW XML has none (MSFS circuit gating); trainer assumes any of DC BAT/DC ESS/DC 1/DC 2 (unverified)"
     }
   ],
   "ecam": "Pending FWC port (Phase 2/4).",
@@ -65,6 +65,7 @@
   "unverified": [
     "controlPower",
     "ecam",
+    "lightPower",
     "systemEffects"
   ]
 }
