@@ -1,0 +1,54 @@
+{
+  "id": "adirs.mode1",
+  "panel": "ovhd.adirs",
+  "label": "IR 1 MODE",
+  "positions": [
+    "OFF",
+    "NAV",
+    "ATT"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "OFF": {
+      "OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB": 0
+    },
+    "NAV": {
+      "OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB": 1
+    },
+    "ATT": {
+      "OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB": 2
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "Alignment time from FBW ADIRS model (latitude dependent).",
+  "failureModes": [],
+  "normalPosition": {
+    "coldDark": "OFF",
+    "preflight": "NAV"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.adirs/adirs.mode1.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#adirs-panel",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

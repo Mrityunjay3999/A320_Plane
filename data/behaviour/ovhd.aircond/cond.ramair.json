@@ -1,0 +1,68 @@
+{
+  "id": "cond.ramair",
+  "panel": "ovhd.aircond",
+  "label": "RAM AIR",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "guardedPb",
+    "momentary": false,
+    "latch": false,
+    "guard": "AIRCOND_RAMAIR_TOGGLE_LOCK",
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool)",
+    "ON": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "OFF": {
+      "AIRCOND_RAMAIR_TOGGLE": 0
+    },
+    "ON": {
+      "AIRCOND_RAMAIR_TOGGLE": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_AIRCOND_RAMAIR_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2744 (PUSH_OVHD_AIRCOND_RAMAIR)"
+    },
+    {
+      "legend": "ON",
+      "colour": "white",
+      "condition": "(L:A32NX_AIRCOND_RAMAIR_TOGGLE, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2744 (PUSH_OVHD_AIRCOND_RAMAIR)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "OFF (guard closed)"
+  },
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.aircond/cond.ramair.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/ § RAM AIR (guarded)"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

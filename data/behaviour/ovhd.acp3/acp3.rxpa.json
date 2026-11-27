@@ -1,0 +1,53 @@
+{
+  "id": "acp3.rxpa",
+  "panel": "ovhd.acp3",
+  "label": "PA VOL",
+  "positions": [
+    "OUT",
+    "MID",
+    "MAX"
+  ],
+  "mechanics": {
+    "kind": "knob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "OUT": {
+      "ACP3_RX_PA": 0
+    },
+    "MID": {
+      "ACP3_RX_PA": 50
+    },
+    "MAX": {
+      "ACP3_RX_PA": 100
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.acp3/acp3.rxpa.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/ § Reception Knobs"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "simWrites",
+    "source",
+    "systemEffects"
+  ]
+}

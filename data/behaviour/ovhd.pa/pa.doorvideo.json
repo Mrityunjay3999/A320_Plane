@@ -1,0 +1,58 @@
+{
+  "id": "pa.doorvideo",
+  "panel": "ovhd.pa",
+  "label": "COCKPIT DOOR VIDEO",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "OFF": "(L:A32NX_ELEC_AC_1_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "ON": {
+      "OVHD_COCKPITDOORVIDEO_TOGGLE": 1
+    },
+    "OFF": {
+      "OVHD_COCKPITDOORVIDEO_TOGGLE": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_COCKPITDOORVIDEO_TOGGLE, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2399 (PUSH_OVHD_COCKPITDOORVIDEO)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.pa/pa.doorvideo.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/pa-cockpit-video/ § Cockpit Door Video"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

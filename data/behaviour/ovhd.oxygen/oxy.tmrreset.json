@@ -1,0 +1,66 @@
+{
+  "id": "oxy.tmrreset",
+  "panel": "ovhd.oxygen",
+  "label": "TMR RESET",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool)",
+    "ON": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "PRESS": {
+      "OXYGEN_TMR_RESET": 1
+    },
+    "REL": {
+      "OXYGEN_TMR_RESET": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OXYGEN_TMR_RESET_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2809 (PUSH_OXYGEN_TWRRESET)"
+    },
+    {
+      "legend": "ON",
+      "colour": "white",
+      "condition": "(L:A32NX_OXYGEN_TMR_RESET, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2809 (PUSH_OXYGEN_TWRRESET)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.oxygen/oxy.tmrreset.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/oxygen/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

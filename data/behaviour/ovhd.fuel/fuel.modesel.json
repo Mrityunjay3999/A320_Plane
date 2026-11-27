@@ -1,0 +1,68 @@
+{
+  "id": "fuel.modesel",
+  "panel": "ovhd.fuel",
+  "label": "MODE SEL",
+  "positions": [
+    "AUTO",
+    "MAN"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_1_BUS_IS_POWERED, Bool)",
+    "MAN": "(L:A32NX_ELEC_AC_1_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "AUTO": {
+      "OVHD_FUEL_MODESEL_MANUAL": 0
+    },
+    "MAN": {
+      "OVHD_FUEL_MODESEL_MANUAL": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(A:FUELSYSTEM TANK WEIGHT:1, pound) 550 &gt; (A:FUELSYSTEM TANK WEIGHT:2, pound) 11000 &lt; (A:FUELSYSTEM TANK WEIGHT:3, pound) 11000 &lt; or and",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2302 (PUSH_OVHD_FUEL_MODESEL)"
+    },
+    {
+      "legend": "MAN",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_FUEL_MODESEL_MANUAL)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2302 (PUSH_OVHD_FUEL_MODESEL)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "AUTO"
+  },
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.fuel/fuel.modesel.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fuel/ § MODE SEL"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "rcdr.cvrtest",
+  "panel": "ovhd.rcdr",
+  "label": "CVR TEST",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "PRESS": {
+      "RCDR_TEST": 1
+    },
+    "REL": {
+      "RCDR_TEST": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.rcdr/rcdr.cvrtest.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/voice-recorder/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "sounds",
+    "source",
+    "systemEffects"
+  ]
+}

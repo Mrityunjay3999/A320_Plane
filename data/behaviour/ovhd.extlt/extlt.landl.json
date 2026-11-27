@@ -1,0 +1,53 @@
+{
+  "id": "extlt.landl",
+  "panel": "ovhd.extlt",
+  "label": "LAND L",
+  "positions": [
+    "ON",
+    "OFF",
+    "RETRACT"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "LIGHTING_LANDING_2": 0
+    },
+    "OFF": {
+      "LIGHTING_LANDING_2": 1
+    },
+    "RETRACT": {
+      "LIGHTING_LANDING_2": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.extlt/extlt.landl.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#external-lights-panel (2=RETRACT, 1=OFF, 0=ON)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ext-lt/ § LAND L + R"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "systemEffects"
+  ]
+}

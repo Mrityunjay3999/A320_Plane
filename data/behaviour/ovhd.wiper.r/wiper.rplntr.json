@@ -1,0 +1,49 @@
+{
+  "id": "wiper.rplntr",
+  "panel": "ovhd.wiper.r",
+  "label": "RAIN RPLNT F/O",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "PRESS": {
+      "RAIN_REPELLENT_RIGHT_ON": 1
+    },
+    "REL": {
+      "RAIN_REPELLENT_RIGHT_ON": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.wiper.r/wiper.rplntr.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/wipers/ § RAIN RPLNT"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "source",
+    "systemEffects"
+  ]
+}

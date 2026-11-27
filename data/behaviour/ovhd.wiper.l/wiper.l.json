@@ -1,0 +1,53 @@
+{
+  "id": "wiper.l",
+  "panel": "ovhd.wiper.l",
+  "label": "WIPER CAPT",
+  "positions": [
+    "OFF",
+    "SLOW",
+    "FAST"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "OFF": {
+      "WIPER_L_SELECTOR": 0
+    },
+    "SLOW": {
+      "WIPER_L_SELECTOR": 1
+    },
+    "FAST": {
+      "WIPER_L_SELECTOR": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.wiper.l/wiper.l.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#wiper-panel (MSFS circuit 77/80, power setting 0/75/100)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/wipers/ § WIPER SELECTOR:"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "simWrites",
+    "systemEffects"
+  ]
+}

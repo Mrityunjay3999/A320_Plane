@@ -1,0 +1,67 @@
+{
+  "id": "gpws.sys",
+  "panel": "ovhd.gpws",
+  "label": "SYS",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_1_BUS_IS_POWERED, Bool)",
+    "OFF": "(L:A32NX_ELEC_AC_1_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "ON": {
+      "GPWS_SYS_OFF": 0
+    },
+    "OFF": {
+      "GPWS_SYS_OFF": 1
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_GPWS_SYS_FAULT, Bool) (L:A32NX_GPWS_SYS_OFF, Bool) ! and",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:3566 (PUSH_OVHD_GPWS_SYS)"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_GPWS_SYS_OFF, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml PUSH_OVHD_GPWS_SYS TOGGLE_SIMVAR"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.gpws/gpws.sys.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/enhanced_gpwc",
+    "fbw-common/src/wasm/systems/systems/src/surveillance/egpws",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/gpws/ § SYS:"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

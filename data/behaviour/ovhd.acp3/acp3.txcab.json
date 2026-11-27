@@ -1,0 +1,61 @@
+{
+  "id": "acp3.txcab",
+  "panel": "ovhd.acp3",
+  "label": "CAB",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "CALL": "1"
+  },
+  "simWrites": {
+    "OFF": {
+      "ACP3_TX_CAB": 0
+    },
+    "ON": {
+      "ACP3_TX_CAB": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "CALL",
+      "colour": "amber",
+      "condition": "0",
+      "status": "unverified",
+      "source": "Not modelled",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.acp3/acp3.txcab.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/3rd-acp/ § Transmission Keys"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "simWrites",
+    "source",
+    "systemEffects"
+  ]
+}

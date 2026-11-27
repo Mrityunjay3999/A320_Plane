@@ -1,0 +1,48 @@
+{
+  "id": "extlt.rwyturnoff",
+  "panel": "ovhd.extlt",
+  "label": "RWY TURN OFF",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "CIRCUIT SWITCH ON:21": 1
+    },
+    "OFF": {
+      "CIRCUIT SWITCH ON:21": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.extlt/extlt.rwyturnoff.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ext-lt/ § RWY TURN OFF"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

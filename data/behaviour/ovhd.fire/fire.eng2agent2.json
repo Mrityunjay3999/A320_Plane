@@ -1,0 +1,68 @@
+{
+  "id": "fire.eng2agent2",
+  "panel": "ovhd.fire",
+  "label": "AGENT 2",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "SQUIB": "1",
+    "DISCH": "1"
+  },
+  "simWrites": {
+    "PRESS": {
+      "FIRE_ENG2_AGENT2_PB_PRESSED": 1
+    },
+    "REL": {
+      "FIRE_ENG2_AGENT2_PB_PRESSED": 0
+    }
+  },
+  "systemEffects": "Trainer aux logic ported from FBW XML (see source).",
+  "lights": [
+    {
+      "legend": "SQUIB",
+      "colour": "white",
+      "condition": "(L:A32NX_FIRE_TEST_ENG2, Bool) (L:A32NX_FIRE_BUTTON_ENG2, Bool) or",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ1_CODE",
+      "note": "FBW models no power dependency for this legend"
+    },
+    {
+      "legend": "DISCH",
+      "colour": "amber",
+      "condition": "(L:A32NX_FIRE_TEST_ENG2, Bool) (L:A32NX_FIRE_ENG2_AGENT2_Discharge) or",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT SEQ2_CODE",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "No effect unless FIRE_BUTTON_ENG2 = 1 (FBW_Airbus_FIRE_AGENT LEFT_SINGLE_CODE).",
+  "timing": "Real squib discharge/pressure drop time not modelled by FBW (instant latch).",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "aux-sourced",
+  "tests": [
+    "tests/controls/generated/ovhd.fire/fire.eng2agent2.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/ § ENG 1 + 2 AGENT 1 + 2"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "timing"
+  ]
+}

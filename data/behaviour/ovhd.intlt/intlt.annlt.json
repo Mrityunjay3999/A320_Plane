@@ -1,0 +1,54 @@
+{
+  "id": "intlt.annlt",
+  "panel": "ovhd.intlt",
+  "label": "ANN LT",
+  "positions": [
+    "TEST",
+    "BRT",
+    "DIM"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "TEST": {
+      "OVHD_INTLT_ANN": 0
+    },
+    "BRT": {
+      "OVHD_INTLT_ANN": 1
+    },
+    "DIM": {
+      "OVHD_INTLT_ANN": 2
+    }
+  },
+  "systemEffects": "Trainer aux logic ported from FBW XML (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "BRT"
+  },
+  "impl": "aux-sourced",
+  "tests": [
+    "tests/controls/generated/ovhd.intlt/intlt.annlt.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/behavior/src/A32NX_Interior_Generics.xml",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#interior-lights-panel (2=DIM, 1=BRT, 0=TEST)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/int-lt/ § ANN LT"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam"
+  ]
+}

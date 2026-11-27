@@ -1,0 +1,66 @@
+{
+  "id": "cond.pack2",
+  "panel": "ovhd.aircond",
+  "label": "PACK 2",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or",
+    "OFF": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "ON": {
+      "OVHD_COND_PACK_2_PB_IS_ON": 1
+    },
+    "OFF": {
+      "OVHD_COND_PACK_2_PB_IS_ON": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_COND_PACK_2_PB_HAS_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2713 (PUSH_OVHD_AIRCOND_PACK2)"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_COND_PACK_2_PB_IS_ON, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2713 (PUSH_OVHD_AIRCOND_PACK2)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.aircond/cond.pack2.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/air_conditioning.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/ § PACK 1 + 2"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

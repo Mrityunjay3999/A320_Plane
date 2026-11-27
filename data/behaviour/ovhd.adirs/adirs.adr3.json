@@ -1,0 +1,68 @@
+{
+  "id": "adirs.adr3",
+  "panel": "ovhd.adirs",
+  "label": "ADR 3",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "1",
+    "OFF": "1"
+  },
+  "simWrites": {
+    "ON": {
+      "OVHD_ADIRS_ADR_3_PB_IS_ON": 1
+    },
+    "OFF": {
+      "OVHD_ADIRS_ADR_3_PB_IS_ON": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_ADIRS_ADR_3_PB_HAS_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
+      "note": "FBW models no power dependency for this legend"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_ADIRS_ADR_3_PB_IS_ON, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_ADIRS.xml:75",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.adirs/adirs.adr3.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/navigation/adirs.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

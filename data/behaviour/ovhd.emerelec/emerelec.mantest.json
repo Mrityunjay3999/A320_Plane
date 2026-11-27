@@ -1,0 +1,48 @@
+{
+  "id": "emerelec.mantest",
+  "panel": "ovhd.emerelec",
+  "label": "EMER GEN TEST",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "guardedPb",
+    "momentary": true,
+    "latch": false,
+    "guard": "local",
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "PRESS": {
+      "EMERELECPWR_GEN_TEST": 1
+    },
+    "REL": {
+      "EMERELECPWR_GEN_TEST": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.emerelec/emerelec.mantest.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/emergency-electric/ § EMER GEN TEST (guarded)"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

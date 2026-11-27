@@ -1,0 +1,69 @@
+{
+  "id": "evac.command",
+  "panel": "ovhd.evac",
+  "label": "EVAC COMMAND",
+  "positions": [
+    "NORM",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "guardedPb",
+    "momentary": false,
+    "latch": false,
+    "guard": "local",
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "EVAC": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or",
+    "ON": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "NORM": {
+      "EVAC_COMMAND_TOGGLE": 1
+    },
+    "ON": {
+      "EVAC_COMMAND_TOGGLE": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "EVAC",
+      "colour": "red",
+      "condition": "(L:A32NX_EVAC_COMMAND_TOGGLE, Bool) ! (E:ABSOLUTE TIME, seconds) 1 % 0.4 &gt; and",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2503 (PUSH_OVHD_EVAC_COMMAND)"
+    },
+    {
+      "legend": "ON",
+      "colour": "white",
+      "condition": "(L:A32NX_EVAC_COMMAND_TOGGLE, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2503 (PUSH_OVHD_EVAC_COMMAND)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "NORM (guard closed)"
+  },
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.evac/evac.command.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/evacuation/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "sounds",
+    "source",
+    "systemEffects"
+  ]
+}

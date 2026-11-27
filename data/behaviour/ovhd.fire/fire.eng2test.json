@@ -1,0 +1,48 @@
+{
+  "id": "fire.eng2test",
+  "panel": "ovhd.fire",
+  "label": "TEST",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "PRESS": {
+      "FIRE_TEST_ENG2": 1
+    },
+    "REL": {
+      "FIRE_TEST_ENG2": 0
+    }
+  },
+  "systemEffects": "Trainer aux logic ported from FBW XML (see source).",
+  "lights": [],
+  "ecam": "Fire warning ECAM/MASTER WARN/CRC during test: Phase 4 (FWC).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "aux-sourced",
+  "tests": [
+    "tests/controls/generated/ovhd.fire/fire.eng2test.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/ § ENG 1 + 2 TEST"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "sounds"
+  ]
+}

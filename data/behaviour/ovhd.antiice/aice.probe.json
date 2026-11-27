@@ -1,0 +1,61 @@
+{
+  "id": "aice.probe",
+  "panel": "ovhd.antiice",
+  "label": "PROBE/WINDOW HEAT",
+  "positions": [
+    "AUTO",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "ON": "1"
+  },
+  "simWrites": {
+    "AUTO": {
+      "MAN_PITOT_HEAT": 0
+    },
+    "ON": {
+      "MAN_PITOT_HEAT": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "ON",
+      "colour": "blue",
+      "condition": "(L:A32NX_MAN_PITOT_HEAT, Bool)",
+      "status": "verified",
+      "source": "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#anti-ice-panel",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "AUTO"
+  },
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.antiice/aice.probe.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/ § PROBE/WINDOW HEAT"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

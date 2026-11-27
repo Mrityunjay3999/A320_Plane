@@ -3,7 +3,10 @@
 // Wraps FlyByWire's A32NX Rust systems (GPL-3.0, (c) FlyByWire Simulations)
 // without modification and exposes a small set/get/step/failure API.
 
+mod aux_systems;
 mod failures;
+
+use aux_systems::AuxSystems;
 
 use std::time::Duration;
 
@@ -12,7 +15,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use systems::{
     failures::FailureType,
     simulation::{
-        test::{ReadByName, SimulationTestBed, TestBed, WriteByName},
+        test::{SimulationTestBed, TestBed},
         Aircraft, InitContext, Reader, Simulation, StartState, VariableIdentifier,
         VariableRegistry, Writer,
     },
@@ -86,7 +89,23 @@ pub enum InputEvent {
     Env(bool, f64, f64, f64, f64),
 }
 
+pub const DEFAULT_FUEL_GAL: &[(&str, f64)] = &[
+    ("FUEL TANK LEFT MAIN QUANTITY", 1200.),
+    ("FUEL TANK RIGHT MAIN QUANTITY", 1200.),
+    ("FUEL TANK LEFT AUX QUANTITY", 228.),
+    ("FUEL TANK RIGHT AUX QUANTITY", 228.),
+    ("FUEL TANK CENTER QUANTITY", 0.),
+];
+
+/// Decode an FBW ARINC 429 encoded variable (fbw-common/.../shared/arinc429.rs).
+/// Returns (value, sign status matrix: 0 failure warning, 1 NCD, 2 functional test, 3 normal).
+pub fn decode_arinc429(raw: f64) -> (f64, u32) {
+    let v = raw as u64;
+    (f32::from_bits((v & 0xffff_ffff) as u32) as f64, (v >> 32) as u32)
+}
+
 pub struct SimCore {
+    aux: AuxSystems,
     log: Vec<(f64, InputEvent)>,
     recording: bool,
     bed: SimulationTestBed<A320>,
@@ -108,6 +127,7 @@ impl SimCore {
             }
         }
         let mut core = Self {
+            aux: AuxSystems::new(),
             log: Vec::new(),
             recording: false,
             bed,
@@ -121,6 +141,12 @@ impl SimCore {
         // Cold & dark: BAT pbs OFF so the battery charge limiter starts in its
         // `Off` state (fbw-common/.../electrical/battery_charge_limiter.rs). The
         // contactor then closes 1 s after the pb is selected AUTO, as on the aircraft.
+        // Default fuel load (MSFS normally provides tank quantities, in US gallons).
+        // Trainer default, adjustable from the instructor station: 2 x 1200 gal inner,
+        // 2 x 228 gal outer, centre empty (about 8.4 t). UNVERIFIED scenario value.
+        for (tank, gal) in DEFAULT_FUEL_GAL {
+            core.set_raw(tank, *gal);
+        }
         core.set("OVHD_ELEC_BAT_1_PB_IS_AUTO", 0.);
         core.set("OVHD_ELEC_BAT_2_PB_IS_AUTO", 0.);
         core.step(100.);
@@ -216,6 +242,21 @@ impl SimCore {
             .collect()
     }
 
+    fn update_aux(&mut self) {
+        let mut aux = std::mem::take(&mut self.aux);
+        let mut pending: Vec<(String, f64)> = Vec::new();
+        {
+            let me = &mut *self;
+            let mut read = |n: &str| -> f64 { me.get(n) };
+            let mut write = |n: &str, v: f64| pending.push((n.to_string(), v));
+            aux.update(&mut read, &mut write);
+        }
+        self.aux = aux;
+        for (n, v) in pending {
+            self.set_raw(&n, v);
+        }
+    }
+
     /// Replicates `builder.copy(...)` aspects from FBW's MSFS glue
     /// (fbw-a32nx/src/wasm/systems/a320_systems_wasm/src/lib.rs) that are
     /// pure variable-to-variable copies.
@@ -258,6 +299,7 @@ impl SimCore {
         while remaining > 0. {
             let dt = remaining.min(50.);
             self.apply_glue();
+            self.update_aux();
             self.bed.run_with_delta(Duration::from_secs_f64(dt / 1000.));
             self.sim_time_s += dt / 1000.;
             remaining -= dt;
@@ -275,8 +317,13 @@ impl SimCore {
     pub fn get(&mut self, name: &str) -> f64 {
         match self.ids.get(name).copied() {
             Some(id) => self.bed.read_f64(&id),
-            None => ReadByName::<_, f64>::read_by_name(&mut self.bed, name),
+            None => self.aux.get(name).unwrap_or(0.),
         }
+    }
+
+    /// True when the variable is owned by FBW's Rust systems (not the aux store).
+    pub fn is_fbw(&self, name: &str) -> bool {
+        self.ids.contains_key(name)
     }
 
     /// Returns false when the variable is not known to the FBW systems.
@@ -292,7 +339,7 @@ impl SimCore {
                 true
             }
             None => {
-                WriteByName::<_, f64>::write_by_name(&mut self.bed, name, value);
+                self.aux.vars.insert(name.to_string(), value);
                 false
             }
         }

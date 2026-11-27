@@ -1,0 +1,52 @@
+{
+  "id": "cond.xbleed",
+  "panel": "ovhd.aircond",
+  "label": "X BLEED",
+  "positions": [
+    "SHUT",
+    "AUTO",
+    "OPEN"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "SHUT": {
+      "KNOB_OVHD_AIRCOND_XBLEED_Position": 0
+    },
+    "AUTO": {
+      "KNOB_OVHD_AIRCOND_XBLEED_Position": 1
+    },
+    "OPEN": {
+      "KNOB_OVHD_AIRCOND_XBLEED_Position": 2
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "AUTO"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.aircond/cond.xbleed.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/pneumatic/mod.rs (CrossBleedValveSelectorMode Shut=0 Auto=1 Open=2)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/ § X-BLEED selector"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

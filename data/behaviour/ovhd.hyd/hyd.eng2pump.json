@@ -1,0 +1,66 @@
+{
+  "id": "hyd.eng2pump",
+  "panel": "ovhd.hyd",
+  "label": "ENG 2 PUMP",
+  "positions": [
+    "AUTO",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_2_BUS_IS_POWERED, Bool)",
+    "OFF": "(L:A32NX_ELEC_AC_2_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "AUTO": {
+      "OVHD_HYD_ENG_2_PUMP_PB_IS_AUTO": 1
+    },
+    "OFF": {
+      "OVHD_HYD_ENG_2_PUMP_PB_IS_AUTO": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_HYD_ENG_2_PUMP_PB_HAS_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2621 (PUSH_OVHD_HYD_ENG2PUMP)"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_HYD_ENG_2_PUMP_PB_IS_AUTO, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2621 (PUSH_OVHD_HYD_ENG2PUMP)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "AUTO"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.hyd/hyd.eng2pump.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/hydraulic/mod.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/hyd/ § ENG 1 + 2 PUMP"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

@@ -23,6 +23,16 @@ impl Sim {
     pub fn set(&mut self, name: &str, value: f64) -> bool {
         self.core.set(name, value)
     }
+    #[wasm_bindgen(js_name = isFbw)]
+    pub fn is_fbw(&self, name: &str) -> bool {
+        self.core.is_fbw(name)
+    }
+    /// Value of an ARINC 429 encoded variable (NaN unless SSM is normal operation).
+    #[wasm_bindgen(js_name = getArinc)]
+    pub fn get_arinc(&mut self, name: &str) -> f64 {
+        let (v, ssm) = crate::decode_arinc429(self.core.get(name));
+        if ssm == 3 { v } else { f64::NAN }
+    }
     pub fn has(&self, name: &str) -> bool {
         self.core.has(name)
     }

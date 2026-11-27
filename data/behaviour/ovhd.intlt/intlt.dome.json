@@ -1,0 +1,53 @@
+{
+  "id": "intlt.dome",
+  "panel": "ovhd.intlt",
+  "label": "DOME",
+  "positions": [
+    "BRT",
+    "DIM",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "BRT": {
+      "INTLT_DOME_POSITION": 2
+    },
+    "DIM": {
+      "INTLT_DOME_POSITION": 1
+    },
+    "OFF": {
+      "INTLT_DOME_POSITION": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.intlt/intlt.dome.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#interior-lights-panel (LIGHT POTENTIOMETER:7 via TOGGLE_CABIN_LIGHTS)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/int-lt/ § DOME"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "simWrites",
+    "systemEffects"
+  ]
+}

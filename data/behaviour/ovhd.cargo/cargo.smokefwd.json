@@ -1,0 +1,50 @@
+{
+  "id": "cargo.smokefwd",
+  "panel": "ovhd.cargo",
+  "label": "FWD SMOKE",
+  "positions": [],
+  "mechanics": {
+    "kind": "annunciator",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "SMOKE": "1"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "SMOKE",
+      "colour": "red",
+      "condition": "(L:A32NX_CARGOSMOKE_FWD_SMOKE, Bool) (L:A32NX_CARGOSMOKE_TEST, Bool) or",
+      "status": "unverified",
+      "source": "Trainer-authored (smoke detection not modelled by FBW Rust)",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.cargo/cargo.smokefwd.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/ § SMOKE light"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

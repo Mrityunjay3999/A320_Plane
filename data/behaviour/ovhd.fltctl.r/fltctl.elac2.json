@@ -1,0 +1,70 @@
+{
+  "id": "fltctl.elac2",
+  "panel": "ovhd.fltctl.r",
+  "label": "ELAC 2",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "1",
+    "OFF": "1"
+  },
+  "simWrites": {
+    "ON": {
+      "ELAC_2_PUSHBUTTON_PRESSED": 1
+    },
+    "OFF": {
+      "ELAC_2_PUSHBUTTON_PRESSED": 0
+    }
+  },
+  "systemEffects": "FBW implements the ELAC/SEC/FAC computers in C++ (fbw-a32nx/src/wasm/fbw_a320), compiled in a later phase. Until then the trainer derives the computer health from the pb and its supply bus.",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_ELAC_2_DIGITAL_OP_VALIDATED, Bool) ! (L:A32NX_ELAC_2_PUSHBUTTON_PRESSED, Bool) and",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
+      "note": "FBW models no power dependency for this legend"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_ELAC_2_PUSHBUTTON_PRESSED, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml:7",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "aux-unverified",
+  "tests": [
+    "tests/controls/generated/ovhd.fltctl.r/fltctl.elac2.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/behavior/src/A32NX_Interior_EFCS.xml",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/flight-control-computer/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "systemEffects"
+  ]
+}

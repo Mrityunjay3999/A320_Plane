@@ -1,0 +1,49 @@
+{
+  "id": "oxy.maskmanon",
+  "panel": "ovhd.oxygen",
+  "label": "MASK MAN ON",
+  "positions": [
+    "AUTO",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "guardedPb",
+    "momentary": false,
+    "latch": false,
+    "guard": "local",
+    "oneWay": true,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "AUTO": {
+      "OXYGEN_MASKS_DEPLOYED": 0
+    },
+    "ON": {
+      "OXYGEN_MASKS_DEPLOYED": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.oxygen/oxy.maskmanon.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/oxygen/ § MASK MAN ON:"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "source",
+    "systemEffects"
+  ]
+}

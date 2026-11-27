@@ -1,0 +1,70 @@
+{
+  "id": "cargo.aftisol",
+  "panel": "ovhd.cargo",
+  "label": "AFT ISOL VALVE",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "1",
+    "OFF": "1"
+  },
+  "simWrites": {
+    "ON": {
+      "CARGOVENT_AFT_ISOL_VALVE_IS_ON": 1
+    },
+    "OFF": {
+      "CARGOVENT_AFT_ISOL_VALVE_IS_ON": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "0",
+      "status": "unverified",
+      "source": "Not modelled",
+      "note": "FBW models no power dependency for this legend"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_CARGOVENT_AFT_ISOL_VALVE_IS_ON, Bool) !",
+      "status": "unverified",
+      "source": "Trainer-authored",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.cargo/cargo.aftisol.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-vent/ § AFT ISOL VALVE"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "simWrites",
+    "source",
+    "systemEffects"
+  ]
+}

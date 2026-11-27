@@ -1,0 +1,69 @@
+{
+  "id": "press.modesel",
+  "panel": "ovhd.cabpress",
+  "label": "MODE SEL",
+  "positions": [
+    "AUTO",
+    "MAN"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or",
+    "MAN": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "AUTO": {
+      "OVHD_PRESS_MODE_SEL_PB_IS_AUTO": 1
+    },
+    "MAN": {
+      "OVHD_PRESS_MODE_SEL_PB_IS_AUTO": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_PRESS_MODE_SEL_PB_HAS_FAULT)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:3980 (PUSH_OVHD_CABINPRESS_MODESEL)"
+    },
+    {
+      "legend": "MAN",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_PRESS_MODE_SEL_PB_IS_AUTO) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:3980 (PUSH_OVHD_CABINPRESS_MODESEL)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [
+    21015,
+    21016
+  ],
+  "normalPosition": {
+    "all": "AUTO"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.cabpress/press.modesel.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/air_conditioning/cabin_pressure_controller.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cab-press/ § MODE SEL"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

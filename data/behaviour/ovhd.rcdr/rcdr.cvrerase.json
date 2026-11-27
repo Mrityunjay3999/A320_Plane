@@ -1,0 +1,51 @@
+{
+  "id": "rcdr.cvrerase",
+  "panel": "ovhd.rcdr",
+  "label": "CVR ERASE",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "PRESS": {
+      "RCDR_CVR_ERASE": 1
+    },
+    "REL": {
+      "RCDR_CVR_ERASE": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.rcdr/rcdr.cvrerase.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/voice-recorder/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "interlocks",
+    "simWrites",
+    "source",
+    "systemEffects",
+    "timing"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "vent.extract",
+  "panel": "ovhd.vent",
+  "label": "EXTRACT",
+  "positions": [
+    "AUTO",
+    "OVRD"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or",
+    "OVRD": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "AUTO": {
+      "VENTILATION_EXTRACT_TOGGLE": 1
+    },
+    "OVRD": {
+      "VENTILATION_EXTRACT_TOGGLE": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_VENTILATION_EXTRACT_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2980 (PUSH_OVHD_VENTILATION_EXTRACT)"
+    },
+    {
+      "legend": "OVRD",
+      "colour": "white",
+      "condition": "(L:A32NX_VENTILATION_EXTRACT_TOGGLE, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2980 (PUSH_OVHD_VENTILATION_EXTRACT)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "AUTO"
+  },
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.vent/vent.extract.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/vent/ § BLOWER and EXTRACT"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

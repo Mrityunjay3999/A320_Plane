@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Mechanical behaviour of controls (guards, one-way, momentary, spring, latch).
+// Shared by the UI and the automated control tests so both behave identically.
+import type { ControlDef } from './types';
+
+export interface Io {
+  get(name: string): number;
+  set(name: string, value: number): void;
+}
+
+export type Action =
+  | { type: 'press' } // pb press (alternate toggles; momentary goes to PRESS)
+  | { type: 'release' } // end of a momentary press / spring-loaded toggle
+  | { type: 'select'; label: string }
+  | { type: 'value'; value: number } // continuous knob
+  | { type: 'guard'; open: boolean };
+
+export interface Result {
+  ok: boolean;
+  reason?: string;
+}
+
+export const guardVar = (c: ControlDef) => (c.guard === 'local' ? `TRAINER_GUARD_${c.id.replace(/\./g, '_').toUpperCase()}` : c.guard!);
+export const initialValue = (c: ControlDef) => c.initial ?? c.positions[0]?.value ?? 0;
+
+export function guardIsOpen(c: ControlDef, io: Io): boolean {
+  return !c.guard || io.get(guardVar(c)) > 0.5;
+}
+
+export function currentPosition(c: ControlDef, io: Io) {
+  if (!c.simVar) return undefined;
+  const v = io.get(c.simVar);
+  let best = c.positions[0];
+  for (const p of c.positions) if (Math.abs(p.value - v) < Math.abs((best?.value ?? 0) - v)) best = p;
+  return best;
+}
+
+function write(c: ControlDef, io: Io, value: number): Result {
+  if (!c.simVar) return { ok: false, reason: 'display only' };
+  if (c.oneWay) {
+    const cur = io.get(c.simVar);
+    if (Math.abs(cur - initialValue(c)) > 1e-6 && Math.abs(value - cur) > 1e-6) return { ok: false, reason: 'one-way control: instructor reset required' };
+  }
+  io.set(c.simVar, value);
+  return { ok: true };
+}
+
+export function operate(c: ControlDef, io: Io, a: Action): Result {
+  if (a.type === 'guard') {
+    if (!c.guard) return { ok: false, reason: 'no guard' };
+    io.set(guardVar(c), a.open ? 1 : 0);
+    return { ok: true };
+  }
+  if (c.kind === 'display' || c.kind === 'annunciator') return { ok: false, reason: 'indicator only' };
+  if (!guardIsOpen(c, io) && a.type !== 'release') return { ok: false, reason: 'guard closed' };
+  if (!c.simVar) return { ok: false, reason: 'no variable' };
+  switch (a.type) {
+    case 'press': {
+      if (c.momentary) return write(c, io, c.positions[0].value);
+      if (c.latch) return write(c, io, c.positions[c.positions.length - 1].value);
+      const cur = currentPosition(c, io);
+      const idx = c.positions.findIndex((p) => p === cur);
+      const next = c.positions[(idx + 1) % c.positions.length];
+      return write(c, io, next.value);
+    }
+    case 'release': {
+      if (c.momentary) { io.set(c.simVar, c.positions[1]?.value ?? 0); return { ok: true }; }
+      if (c.springReturn !== undefined) { io.set(c.simVar, c.springReturn); return { ok: true }; }
+      return { ok: true };
+    }
+    case 'select': {
+      const p = c.positions.find((x) => x.label === a.label);
+      if (!p) return { ok: false, reason: `no position ${a.label}` };
+      return write(c, io, p.value);
+    }
+    case 'value':
+      return write(c, io, a.value);
+  }
+}

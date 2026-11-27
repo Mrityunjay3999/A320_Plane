@@ -1,0 +1,48 @@
+{
+  "id": "oxy.passenger",
+  "panel": "ovhd.oxygen",
+  "label": "PASSENGER SYS ON",
+  "positions": [],
+  "mechanics": {
+    "kind": "annunciator",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "SYS ON": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "SYS ON",
+      "colour": "white",
+      "condition": "(L:A32NX_OXYGEN_PASSENGER_LIGHT_ON, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:3676 (PUSH_OVHD_OXYGEN_PASSENGER)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.oxygen/oxy.passenger.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/oxygen/ § PASSENGER SYS ON:"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

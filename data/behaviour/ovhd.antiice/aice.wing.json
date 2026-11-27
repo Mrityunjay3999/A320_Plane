@@ -1,0 +1,68 @@
+{
+  "id": "aice.wing",
+  "panel": "ovhd.antiice",
+  "label": "WING",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "1",
+    "ON": "1"
+  },
+  "simWrites": {
+    "OFF": {
+      "BUTTON_OVHD_ANTI_ICE_WING_POSITION": 0
+    },
+    "ON": {
+      "BUTTON_OVHD_ANTI_ICE_WING_POSITION": 1
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_PNEU_WING_ANTI_ICE_HAS_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs (PNEU_WING_ANTI_ICE_HAS_FAULT)",
+      "note": "FBW models no power dependency for this legend"
+    },
+    {
+      "legend": "ON",
+      "colour": "blue",
+      "condition": "(L:A32NX_BUTTON_OVHD_ANTI_ICE_WING_POSITION, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "Ground test 30 s (PNEU_WING_ANTI_ICE_GROUND_TIMER).",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "OFF unless icing"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.antiice/aice.wing.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/ § WING anti-ice"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

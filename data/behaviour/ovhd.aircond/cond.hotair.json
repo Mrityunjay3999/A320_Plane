@@ -1,0 +1,68 @@
+{
+  "id": "cond.hotair",
+  "panel": "ovhd.aircond",
+  "label": "HOT AIR",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or",
+    "OFF": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "ON": {
+      "OVHD_COND_HOT_AIR_PB_IS_ON": 1
+    },
+    "OFF": {
+      "OVHD_COND_HOT_AIR_PB_IS_ON": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_COND_HOT_AIR_PB_HAS_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2729 (PUSH_OVHD_AIRCOND_HOTAIR)"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_COND_HOT_AIR_PB_IS_ON, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:2729 (PUSH_OVHD_AIRCOND_HOTAIR)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [
+    21004
+  ],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.aircond/cond.hotair.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/air_conditioning/mod.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/ § HOT AIR"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

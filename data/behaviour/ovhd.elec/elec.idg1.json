@@ -1,0 +1,59 @@
+{
+  "id": "elec.idg1",
+  "panel": "ovhd.elec",
+  "label": "IDG 1",
+  "positions": [
+    "NORM",
+    "DISC"
+  ],
+  "mechanics": {
+    "kind": "guardedPb",
+    "momentary": false,
+    "latch": false,
+    "guard": "local",
+    "oneWay": true,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "NORM": {
+      "OVHD_ELEC_IDG_1_PB_IS_RELEASED": 0
+    },
+    "DISC": {
+      "OVHD_ELEC_IDG_1_PB_IS_RELEASED": 1
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_ELEC_IDG_1_PB_HAS_FAULT)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:1604 (PUSH_OVHD_ELEC_IDG1)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "One-way. Do not hold for more than 3 s (real aircraft).",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "NORM (guard closed)"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.elec/elec.idg1.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/electrical/mod.rs",
+    "fbw-common/src/wasm/systems/systems/src/electrical/engine_generator.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/ § IDG 1 + 2 (guarded)"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

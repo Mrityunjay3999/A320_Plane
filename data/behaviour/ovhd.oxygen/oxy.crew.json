@@ -1,0 +1,62 @@
+{
+  "id": "oxy.crew",
+  "panel": "ovhd.oxygen",
+  "label": "CREW SUPPLY",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "OFF": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "ON": {
+      "PUSH_OVHD_OXYGEN_CREW": 1
+    },
+    "OFF": {
+      "PUSH_OVHD_OXYGEN_CREW": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:PUSH_OVHD_OXYGEN_CREW, Bool) !",
+      "status": "unverified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml PUSH_OVHD_OXYGEN_CREW TOGGLE_SIMVAR"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "coldDark": "OFF",
+    "preflight": "ON"
+  },
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.oxygen/oxy.crew.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/oxygen/ § CREW SUPPLY:"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

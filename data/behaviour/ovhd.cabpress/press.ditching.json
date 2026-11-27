@@ -1,0 +1,58 @@
+{
+  "id": "press.ditching",
+  "panel": "ovhd.cabpress",
+  "label": "DITCHING",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "guardedPb",
+    "momentary": false,
+    "latch": false,
+    "guard": "local",
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "ON": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "OFF": {
+      "OVHD_PRESS_DITCHING_PB_IS_ON": 0
+    },
+    "ON": {
+      "OVHD_PRESS_DITCHING_PB_IS_ON": 1
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "ON",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_PRESS_DITCHING_PB_IS_ON)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:3995 (PUSH_OVHD_CABINPRESS_DITCHING)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "OFF (guard closed)"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.cabpress/press.ditching.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/air_conditioning/cabin_pressure_controller.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cab-press/ § DITCHING guarded"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

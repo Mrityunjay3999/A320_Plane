@@ -1,0 +1,68 @@
+{
+  "id": "cond.eng2bleed",
+  "panel": "ovhd.aircond",
+  "label": "ENG 2 BLEED",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FAULT": "1",
+    "OFF": "1"
+  },
+  "simWrites": {
+    "ON": {
+      "OVHD_PNEU_ENG_2_BLEED_PB_IS_AUTO": 1
+    },
+    "OFF": {
+      "OVHD_PNEU_ENG_2_BLEED_PB_IS_AUTO": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_PNEU_ENG_2_BLEED_PB_HAS_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
+      "note": "FBW models no power dependency for this legend"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_PNEU_ENG_2_BLEED_PB_IS_AUTO, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:287",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.aircond/cond.eng2bleed.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/ § ENG 1 and ENG 2 BLEED"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

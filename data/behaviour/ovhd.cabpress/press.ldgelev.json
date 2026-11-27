@@ -1,0 +1,80 @@
+{
+  "id": "press.ldgelev",
+  "panel": "ovhd.cabpress",
+  "label": "LDG ELEV",
+  "positions": [
+    "AUTO",
+    "-2",
+    "0",
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14"
+  ],
+  "mechanics": {
+    "kind": "knob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "0": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 0
+    },
+    "2": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 2000
+    },
+    "4": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 4000
+    },
+    "6": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 6000
+    },
+    "8": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 8000
+    },
+    "10": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 10000
+    },
+    "12": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 12000
+    },
+    "14": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": 14000
+    },
+    "AUTO": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": -3000
+    },
+    "-2": {
+      "OVHD_PRESS_LDG_ELEV_KNOB": -2000
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "AUTO"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.cabpress/press.ldgelev.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/air_conditioning.rs (ldg_elev_is_auto: value < -2100)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cab-press/ § LDG ELEV sel"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

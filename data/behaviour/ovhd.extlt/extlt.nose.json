@@ -1,0 +1,52 @@
+{
+  "id": "extlt.nose",
+  "panel": "ovhd.extlt",
+  "label": "NOSE",
+  "positions": [
+    "T.O",
+    "TAXI",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "T.O": {
+      "LIGHTING_LANDING_1": 0
+    },
+    "TAXI": {
+      "LIGHTING_LANDING_1": 1
+    },
+    "OFF": {
+      "LIGHTING_LANDING_1": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.extlt/extlt.nose.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#external-lights-panel (2=OFF, 1=TAXI, 0=T.O.)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ext-lt/ § NOSE"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "systemEffects"
+  ]
+}

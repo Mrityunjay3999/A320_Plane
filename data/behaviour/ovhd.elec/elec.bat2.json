@@ -1,0 +1,70 @@
+{
+  "id": "elec.bat2",
+  "panel": "ovhd.elec",
+  "label": "BAT 2",
+  "positions": [
+    "AUTO",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Battery charge limiter is supplied by its hot bus.",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or",
+    "OFF": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "AUTO": {
+      "OVHD_ELEC_BAT_2_PB_IS_AUTO": 1
+    },
+    "OFF": {
+      "OVHD_ELEC_BAT_2_PB_IS_AUTO": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_OVHD_ELEC_BAT_2_PB_HAS_FAULT, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:65"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_ELEC_BAT_2_PB_IS_AUTO, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Elec.xml:65"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "BCL startup delay 1 s (battery_charge_limiter.rs Off::STARTUP_DELAY_IN_SECONDS).",
+  "failureModes": [
+    24110
+  ],
+  "normalPosition": {
+    "coldDark": "OFF",
+    "preflight": "AUTO"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.elec/elec.bat2.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/electrical/battery_charge_limiter.rs",
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/electrical/direct_current.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/ § BAT 1 + 2"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

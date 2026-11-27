@@ -1,0 +1,40 @@
+{
+  "id": "elec.bat1v",
+  "panel": "ovhd.elec",
+  "label": "BAT 1",
+  "positions": [],
+  "mechanics": {
+    "kind": "display",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "display": "(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_HOT_1_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.elec/elec.bat1v.spec.ts"
+  ],
+  "source": [
+    "fbw-common/src/wasm/systems/systems/src/electrical/battery.rs",
+    "fbw-a32nx/src/systems/instruments/src/BAT",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/ § BAT 1 + 2"
+  ],
+  "unverified": [
+    "ecam",
+    "lightPower"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "elec.commercial",
+  "panel": "ovhd.elec",
+  "label": "COMMERCIAL",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "OFF": "(L:A32NX_ELEC_AC_2_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "ON": {
+      "OVHD_ELEC_COMMERCIAL_PB_IS_ON": 1
+    },
+    "OFF": {
+      "OVHD_ELEC_COMMERCIAL_PB_IS_ON": 0
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(L:A32NX_OVHD_ELEC_COMMERCIAL_PB_IS_ON, Bool) !",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:1574 (PUSH_OVHD_ELEC_COMMERCIAL)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "ON"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.elec/elec.commercial.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/electrical/galley.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/elec/ § COMMERCIAL"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "cargo.dischaft",
+  "panel": "ovhd.cargo",
+  "label": "DISCH AFT",
+  "positions": [
+    "NORM",
+    "DISCH"
+  ],
+  "mechanics": {
+    "kind": "guardedPb",
+    "momentary": false,
+    "latch": false,
+    "guard": "local",
+    "oneWay": true,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "DISCH": "1"
+  },
+  "simWrites": {
+    "NORM": {
+      "CARGOSMOKE_AFT_DISCHARGED": 0
+    },
+    "DISCH": {
+      "CARGOSMOKE_AFT_DISCHARGED": 1
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "DISCH",
+      "colour": "amber",
+      "condition": "(L:A32NX_CARGOSMOKE_AFT_DISCHARGED, Bool)",
+      "status": "unverified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml CARGOSMOKE_AFT_DISCHARGED",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.cargo/cargo.dischaft.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cargo-smoke/ § DISCH"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

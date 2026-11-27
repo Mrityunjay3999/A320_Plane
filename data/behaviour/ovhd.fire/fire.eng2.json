@@ -1,0 +1,60 @@
+{
+  "id": "fire.eng2",
+  "panel": "ovhd.fire",
+  "label": "ENG 2 FIRE",
+  "positions": [
+    "IN",
+    "RELEASED OUT"
+  ],
+  "mechanics": {
+    "kind": "firePb",
+    "momentary": false,
+    "latch": false,
+    "guard": "FIRE_GUARD_ENG2",
+    "oneWay": true,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": {
+    "FIRE": "1"
+  },
+  "simWrites": {
+    "IN": {
+      "FIRE_BUTTON_ENG2": 0
+    },
+    "RELEASED OUT": {
+      "FIRE_BUTTON_ENG2": 1
+    }
+  },
+  "systemEffects": "FBW Rust reads FIRE_BUTTON_ENGx: hydraulic fire shut-off valve closes, bleed/pack isolation, generator.",
+  "lights": [
+    {
+      "legend": "FIRE",
+      "colour": "red",
+      "condition": "(L:A32NX_FIRE_TEST_ENG2, Bool) (A:ENG ON FIRE:2, Bool) 1 == or",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml FBW_Airbus_FIRE_BUTTON (SEQ1_POWERED=1, ON_FIRE)",
+      "note": "ENG ON FIRE is an MSFS variable; the trainer sets it from fire failures.; FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "Guard must be lifted first. One-way per FBW API (\"Can't be reset\").",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "IN, guard closed"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.fire/fire.eng2.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/behavior/src/A32NX_Interior_Fire.xml",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fire-panel",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fire/ § ENG 1 + 2 FIRE"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

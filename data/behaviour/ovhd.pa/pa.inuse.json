@@ -1,0 +1,50 @@
+{
+  "id": "pa.inuse",
+  "panel": "ovhd.pa",
+  "label": "PA IN USE",
+  "positions": [],
+  "mechanics": {
+    "kind": "annunciator",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "PA": "1"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "PA",
+      "colour": "white",
+      "condition": "(L:A32NX_PA_IN_USE, Bool)",
+      "status": "unverified",
+      "source": "Trainer-authored",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.pa/pa.inuse.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/pa-cockpit-video/ § PA in use Light"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

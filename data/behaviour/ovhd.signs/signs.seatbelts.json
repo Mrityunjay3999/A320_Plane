@@ -1,0 +1,49 @@
+{
+  "id": "signs.seatbelts",
+  "panel": "ovhd.signs",
+  "label": "SEAT BELTS",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "CABIN SEATBELTS ALERT SWITCH": 1
+    },
+    "OFF": {
+      "CABIN SEATBELTS ALERT SWITCH": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "SEAT BELTS memo (Phase 2 FWC).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.signs/signs.seatbelts.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/signs/ § SEAT BELTS"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "sounds",
+    "source",
+    "systemEffects"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "calls.aft",
+  "panel": "ovhd.calls",
+  "label": "AFT",
+  "positions": [
+    "PRESS",
+    "REL"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": true,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "PRESS": {
+      "PUSH_OVHD_CALLS_AFT": 1
+    },
+    "REL": {
+      "PUSH_OVHD_CALLS_AFT": 0
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.calls/calls.aft.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/calls/ § FWD/AFT"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "sounds",
+    "source",
+    "systemEffects"
+  ]
+}

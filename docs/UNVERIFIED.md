@@ -6,3 +6,167 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 |---|---|---|
 | Cold & dark initial state: BAT 1/2 pb OFF | FBW's Rust pb is created `new_auto`; the MSFS cold & dark preset (outside Rust) sets them OFF. The trainer seeds OFF so FBW's battery charge limiter starts in its `Off` state. The contactor closing logic itself is FBW (`fbw-common/src/wasm/systems/systems/src/electrical/battery_charge_limiter.rs`) | Seed choice only; check against the FBW flyPad/preset code in Phase 2 |
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
+
+<!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->
+## Controls with unverified fields (156 of 156)
+
+| Control | Panel | Implementation | Unverified fields |
+|---|---|---|---|
+| ON BAT (`adirs.onbat`) | ovhd.adirs | fbw-rust | ecam |
+| CDU DATA (`adirs.cdu`) | ovhd.adirs | stored-only | controlPower, ecam, lights, positions, simWrites, source, systemEffects |
+| IR 1 (`adirs.ir1`) | ovhd.adirs | fbw-rust | ecam |
+| IR 2 (`adirs.ir2`) | ovhd.adirs | fbw-rust | ecam |
+| IR 3 (`adirs.ir3`) | ovhd.adirs | fbw-rust | ecam |
+| ADR 1 (`adirs.adr1`) | ovhd.adirs | fbw-rust | ecam |
+| ADR 2 (`adirs.adr2`) | ovhd.adirs | fbw-rust | ecam |
+| ADR 3 (`adirs.adr3`) | ovhd.adirs | fbw-rust | ecam |
+| IR 1 MODE (`adirs.mode1`) | ovhd.adirs | fbw-rust | ecam |
+| IR 2 MODE (`adirs.mode2`) | ovhd.adirs | fbw-rust | ecam |
+| IR 3 MODE (`adirs.mode3`) | ovhd.adirs | fbw-rust | ecam |
+| ELAC 1 (`fltctl.elac1`) | ovhd.fltctl.l | aux-unverified | controlPower, ecam, systemEffects |
+| SEC 1 (`fltctl.sec1`) | ovhd.fltctl.l | aux-unverified | controlPower, ecam, systemEffects |
+| FAC 1 (`fltctl.fac1`) | ovhd.fltctl.l | aux-unverified | controlPower, ecam, systemEffects |
+| EVAC COMMAND (`evac.command`) | ovhd.evac | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| HORN SHUT OFF (`evac.horn`) | ovhd.evac | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| CAPT / CAPT & PURS (`evac.captpurs`) | ovhd.evac | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| RAT & EMER GEN (`emerelec.ratfault`) | ovhd.emerelec | fbw-rust | ecam |
+| EMER GEN TEST (`emerelec.mantest`) | ovhd.emerelec | stored-only | controlPower, ecam, source, systemEffects |
+| GEN 1 LINE (`emerelec.gen1line`) | ovhd.emerelec | fbw-rust | ecam |
+| MAN ON (`emerelec.manon`) | ovhd.emerelec | fbw-rust | ecam |
+| TERR (`gpws.terr`) | ovhd.gpws | fbw-rust | ecam |
+| SYS (`gpws.sys`) | ovhd.gpws | fbw-rust | ecam |
+| G/S MODE (`gpws.gsmode`) | ovhd.gpws | fbw-rust | ecam |
+| FLAP MODE (`gpws.flapmode`) | ovhd.gpws | fbw-rust | ecam |
+| LDG FLAP 3 (`gpws.ldgflap3`) | ovhd.gpws | fbw-rust | ecam |
+| GND CTL (`rcdr.gndctl`) | ovhd.rcdr | stored-only | controlPower, ecam, source, systemEffects |
+| CVR ERASE (`rcdr.cvrerase`) | ovhd.rcdr | stored-only | controlPower, ecam, interlocks, simWrites, source, systemEffects, timing |
+| CVR TEST (`rcdr.cvrtest`) | ovhd.rcdr | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| MASK MAN ON (`oxy.maskmanon`) | ovhd.oxygen | stored-only | controlPower, ecam, interlocks, source, systemEffects |
+| PASSENGER SYS ON (`oxy.passenger`) | ovhd.oxygen | stored-only | controlPower, ecam, source, systemEffects |
+| CREW SUPPLY (`oxy.crew`) | ovhd.oxygen | stored-only | controlPower, ecam, lights, source, systemEffects |
+| TMR RESET (`oxy.tmrreset`) | ovhd.oxygen | stored-only | controlPower, ecam, source, systemEffects |
+| MECH (`calls.mech`) | ovhd.calls | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| FWD (`calls.fwd`) | ovhd.calls | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| AFT (`calls.aft`) | ovhd.calls | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| ALL (`calls.all`) | ovhd.calls | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| EMER CALL (`calls.emer`) | ovhd.calls | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| WIPER CAPT (`wiper.l`) | ovhd.wiper.l | stored-only | controlPower, ecam, simWrites, systemEffects |
+| RAIN RPLNT CAPT (`wiper.rplntl`) | ovhd.wiper.l | stored-only | controlPower, ecam, interlocks, source, systemEffects |
+| ENG 1 FIRE (`fire.eng1`) | ovhd.fire | fbw-rust | ecam |
+| AGENT 1 (`fire.eng1agent1`) | ovhd.fire | aux-sourced | controlPower, ecam, timing |
+| AGENT 2 (`fire.eng1agent2`) | ovhd.fire | aux-sourced | controlPower, ecam, timing |
+| TEST (`fire.eng1test`) | ovhd.fire | aux-sourced | controlPower, ecam, sounds |
+| APU FIRE (`fire.apu`) | ovhd.fire | fbw-rust | ecam |
+| AGENT (`fire.apuagent1`) | ovhd.fire | aux-sourced | controlPower, ecam, timing |
+| TEST (`fire.aputest`) | ovhd.fire | aux-sourced | controlPower, ecam, sounds |
+| ENG 2 FIRE (`fire.eng2`) | ovhd.fire | fbw-rust | ecam |
+| AGENT 1 (`fire.eng2agent1`) | ovhd.fire | aux-sourced | controlPower, ecam, timing |
+| AGENT 2 (`fire.eng2agent2`) | ovhd.fire | aux-sourced | controlPower, ecam, timing |
+| TEST (`fire.eng2test`) | ovhd.fire | aux-sourced | controlPower, ecam, sounds |
+| ENG 1 PUMP (`hyd.eng1pump`) | ovhd.hyd | fbw-rust | ecam |
+| RAT MAN ON (`hyd.ratmanon`) | ovhd.hyd | fbw-rust | ecam |
+| BLUE ELEC PUMP (`hyd.bluepump`) | ovhd.hyd | fbw-rust | ecam |
+| PTU (`hyd.ptu`) | ovhd.hyd | fbw-rust | ecam, sounds |
+| ENG 2 PUMP (`hyd.eng2pump`) | ovhd.hyd | fbw-rust | ecam |
+| YELLOW ELEC PUMP (`hyd.yellowpump`) | ovhd.hyd | fbw-rust | ecam |
+| L TK PUMP 1 (`fuel.l1`) | ovhd.fuel | aux-unverified | controlPower, ecam, lights, systemEffects |
+| L TK PUMP 2 (`fuel.l2`) | ovhd.fuel | aux-unverified | controlPower, ecam, lights, systemEffects |
+| MODE SEL (`fuel.modesel`) | ovhd.fuel | stored-only | controlPower, ecam, source, systemEffects |
+| CTR TK PUMP 1 (`fuel.c1`) | ovhd.fuel | aux-unverified | controlPower, ecam, lights, systemEffects |
+| CTR TK PUMP 2 (`fuel.c2`) | ovhd.fuel | aux-unverified | controlPower, ecam, lights, systemEffects |
+| X FEED (`fuel.xfeed`) | ovhd.fuel | aux-unverified | controlPower, ecam, lights, source, systemEffects, timing |
+| R TK PUMP 1 (`fuel.r1`) | ovhd.fuel | aux-unverified | controlPower, ecam, lights, systemEffects |
+| R TK PUMP 2 (`fuel.r2`) | ovhd.fuel | aux-unverified | controlPower, ecam, lights, systemEffects |
+| BAT 1 (`elec.bat1v`) | ovhd.elec | fbw-rust | ecam, lightPower |
+| BAT 1 (`elec.bat1`) | ovhd.elec | fbw-rust | ecam |
+| GALY & CAB (`elec.galycab`) | ovhd.elec | fbw-rust | ecam |
+| IDG 1 (`elec.idg1`) | ovhd.elec | fbw-rust | ecam |
+| GEN 1 (`elec.gen1`) | ovhd.elec | fbw-rust | ecam |
+| APU GEN (`elec.apugen`) | ovhd.elec | fbw-rust | ecam |
+| BUS TIE (`elec.bustie`) | ovhd.elec | fbw-rust | ecam |
+| EXT PWR (`elec.extpwr`) | ovhd.elec | fbw-rust | ecam |
+| AC ESS FEED (`elec.acessfeed`) | ovhd.elec | fbw-rust | ecam |
+| GEN 2 (`elec.gen2`) | ovhd.elec | fbw-rust | ecam |
+| IDG 2 (`elec.idg2`) | ovhd.elec | fbw-rust | ecam |
+| COMMERCIAL (`elec.commercial`) | ovhd.elec | fbw-rust | ecam |
+| BAT 2 (`elec.bat2v`) | ovhd.elec | fbw-rust | ecam, lightPower |
+| BAT 2 (`elec.bat2`) | ovhd.elec | fbw-rust | ecam |
+| PACK FLOW (`cond.packflow`) | ovhd.aircond | fbw-rust | ecam |
+| COCKPIT (`cond.ckpt`) | ovhd.aircond | fbw-rust | ecam |
+| FWD CABIN (`cond.fwd`) | ovhd.aircond | fbw-rust | ecam |
+| AFT CABIN (`cond.aft`) | ovhd.aircond | fbw-rust | ecam |
+| HOT AIR (`cond.hotair`) | ovhd.aircond | fbw-rust | ecam |
+| ENG 1 BLEED (`cond.eng1bleed`) | ovhd.aircond | fbw-rust | ecam |
+| APU BLEED (`cond.apubleed`) | ovhd.aircond | fbw-rust | ecam |
+| X BLEED (`cond.xbleed`) | ovhd.aircond | fbw-rust | ecam |
+| ENG 2 BLEED (`cond.eng2bleed`) | ovhd.aircond | fbw-rust | ecam |
+| PACK 1 (`cond.pack1`) | ovhd.aircond | fbw-rust | ecam |
+| PACK 2 (`cond.pack2`) | ovhd.aircond | fbw-rust | ecam |
+| RAM AIR (`cond.ramair`) | ovhd.aircond | stored-only | controlPower, ecam, source, systemEffects |
+| WING (`aice.wing`) | ovhd.antiice | fbw-rust | ecam |
+| ENG 1 (`aice.eng1`) | ovhd.antiice | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ENG 2 (`aice.eng2`) | ovhd.antiice | stored-only | controlPower, ecam, lights, source, systemEffects |
+| PROBE/WINDOW HEAT (`aice.probe`) | ovhd.antiice | stored-only | controlPower, ecam, source, systemEffects |
+| MAN V/S CTL (`press.mansvs`) | ovhd.cabpress | fbw-rust | ecam |
+| MODE SEL (`press.modesel`) | ovhd.cabpress | fbw-rust | ecam |
+| LDG ELEV (`press.ldgelev`) | ovhd.cabpress | fbw-rust | ecam |
+| DITCHING (`press.ditching`) | ovhd.cabpress | fbw-rust | ecam |
+| STROBE (`extlt.strobe`) | ovhd.extlt | stored-only | controlPower, ecam, systemEffects |
+| BEACON (`extlt.beacon`) | ovhd.extlt | fbw-rust | ecam |
+| WING (`extlt.wing`) | ovhd.extlt | stored-only | controlPower, ecam, source, systemEffects |
+| NAV & LOGO (`extlt.navlogo`) | ovhd.extlt | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| RWY TURN OFF (`extlt.rwyturnoff`) | ovhd.extlt | stored-only | controlPower, ecam, source, systemEffects |
+| LAND L (`extlt.landl`) | ovhd.extlt | stored-only | controlPower, ecam, interlocks, systemEffects |
+| LAND R (`extlt.landr`) | ovhd.extlt | stored-only | controlPower, ecam, interlocks, systemEffects |
+| NOSE (`extlt.nose`) | ovhd.extlt | stored-only | controlPower, ecam, systemEffects |
+| MASTER SW (`apu.master`) | ovhd.apu | fbw-rust | ecam |
+| START (`apu.start`) | ovhd.apu | fbw-rust | ecam |
+| SEAT BELTS (`signs.seatbelts`) | ovhd.signs | stored-only | controlPower, ecam, sounds, source, systemEffects |
+| NO SMOKING (`signs.nosmoking`) | ovhd.signs | stored-only | controlPower, ecam, systemEffects |
+| EMER EXIT LT (`signs.emerexit`) | ovhd.signs | stored-only | controlPower, ecam, systemEffects |
+| OVHD INTEG LT (`intlt.ovhdinteg`) | ovhd.intlt | stored-only | controlPower, ecam, source, systemEffects |
+| ICE IND & STBY COMPASS (`intlt.icestby`) | ovhd.intlt | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| DOME (`intlt.dome`) | ovhd.intlt | stored-only | controlPower, ecam, simWrites, systemEffects |
+| ANN LT (`intlt.annlt`) | ovhd.intlt | aux-sourced | controlPower, ecam |
+| ELAC 2 (`fltctl.elac2`) | ovhd.fltctl.r | aux-unverified | controlPower, ecam, systemEffects |
+| SEC 2 (`fltctl.sec2`) | ovhd.fltctl.r | aux-unverified | controlPower, ecam, systemEffects |
+| SEC 3 (`fltctl.sec3`) | ovhd.fltctl.r | aux-unverified | controlPower, ecam, systemEffects |
+| FAC 2 (`fltctl.fac2`) | ovhd.fltctl.r | aux-unverified | controlPower, ecam, systemEffects |
+| BLOWER (`vent.blower`) | ovhd.vent | stored-only | controlPower, ecam, source, systemEffects |
+| EXTRACT (`vent.extract`) | ovhd.vent | stored-only | controlPower, ecam, source, systemEffects |
+| CAB FANS (`vent.cabfans`) | ovhd.vent | fbw-rust | ecam |
+| ENG 1 MAN START (`engman.start1`) | ovhd.engman | stored-only | controlPower, ecam, source, systemEffects |
+| ENG 2 MAN START (`engman.start2`) | ovhd.engman | stored-only | controlPower, ecam, source, systemEffects |
+| ENG 1 N1 MODE (`engman.n1mode1`) | ovhd.engman | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| ENG 2 N1 MODE (`engman.n1mode2`) | ovhd.engman | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| FWD SMOKE (`cargo.smokefwd`) | ovhd.cargo | stored-only | controlPower, ecam, lights, source, systemEffects |
+| AFT SMOKE (`cargo.smokeaft`) | ovhd.cargo | stored-only | controlPower, ecam, lights, source, systemEffects |
+| DISCH FWD (`cargo.dischfwd`) | ovhd.cargo | stored-only | controlPower, ecam, lights, source, systemEffects |
+| DISCH AFT (`cargo.dischaft`) | ovhd.cargo | stored-only | controlPower, ecam, lights, source, systemEffects |
+| CARGO SMOKE TEST (`cargo.test`) | ovhd.cargo | stored-only | controlPower, ecam, source, systemEffects |
+| AFT ISOL VALVE (`cargo.aftisol`) | ovhd.cargo | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| PA IN USE (`pa.inuse`) | ovhd.pa | stored-only | controlPower, ecam, lights, source, systemEffects |
+| COCKPIT DOOR VIDEO (`pa.doorvideo`) | ovhd.pa | stored-only | controlPower, ecam, source, systemEffects |
+| VHF1 (`acp3.txvhf1`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| VHF2 (`acp3.txvhf2`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| VHF3 (`acp3.txvhf3`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| HF1 (`acp3.txhf1`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| HF2 (`acp3.txhf2`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| INT (`acp3.txint`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| CAB (`acp3.txcab`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| PA (`acp3.txpa`) | ovhd.acp3 | stored-only | controlPower, ecam, lights, simWrites, source, systemEffects |
+| VHF1 VOL (`acp3.rxvhf1`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| VHF2 VOL (`acp3.rxvhf2`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| VHF3 VOL (`acp3.rxvhf3`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| HF1 VOL (`acp3.rxhf1`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| HF2 VOL (`acp3.rxhf2`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| INT VOL (`acp3.rxint`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| CAB VOL (`acp3.rxcab`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| PA VOL (`acp3.rxpa`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| INT/RAD (`acp3.intrad`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| VOICE (`acp3.voice`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| RESET (`acp3.reset`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
+| WIPER F/O (`wiper.r`) | ovhd.wiper.r | stored-only | controlPower, ecam, simWrites, systemEffects |
+| RAIN RPLNT F/O (`wiper.rplntr`) | ovhd.wiper.r | stored-only | controlPower, ecam, interlocks, source, systemEffects |
+
+<!-- END GENERATED CONTROLS -->

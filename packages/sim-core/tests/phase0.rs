@@ -86,3 +86,57 @@ fn input_log_replay_restores_internal_state() {
     let mut early = SimCore::replay(&log, 1.0);
     assert_eq!(early.get("ELEC_DC_BAT_BUS_IS_POWERED"), 0.);
 }
+
+#[test]
+fn fire_agent_discharges_only_after_fire_pb_pushed() {
+    // FBW A32NX_Interior_Fire.xml FBW_Airbus_FIRE_AGENT
+    let mut sim = SimCore::new_cold_and_dark();
+    sim.set("FIRE_ENG1_AGENT1_PB_PRESSED", 1.);
+    sim.step(100.);
+    sim.set("FIRE_ENG1_AGENT1_PB_PRESSED", 0.);
+    sim.step(100.);
+    assert_eq!(sim.get("FIRE_ENG1_AGENT1_Discharge"), 0.);
+    sim.set("FIRE_BUTTON_ENG1", 1.);
+    sim.set("FIRE_ENG1_AGENT1_PB_PRESSED", 1.);
+    sim.step(100.);
+    sim.set("FIRE_ENG1_AGENT1_PB_PRESSED", 0.);
+    sim.step(100.);
+    assert_eq!(sim.get("FIRE_ENG1_AGENT1_Discharge"), 1.);
+    assert_eq!(sim.get("FIRE_ENG1_AGENT2_Discharge"), 0.);
+}
+
+#[test]
+fn aux_vars_survive_replay() {
+    let mut sim = SimCore::new_cold_and_dark();
+    sim.set("OVHD_INTLT_ANN", 0.);
+    sim.step(200.);
+    let log = SimCore::log_from_text(&sim.log_to_text());
+    let mut r = SimCore::replay(&log, sim.sim_time());
+    assert_eq!(r.get("OVHD_INTLT_ANN"), 0.);
+    assert!(!r.is_fbw("OVHD_INTLT_ANN"));
+    assert!(r.is_fbw("OVHD_ELEC_BAT_1_PB_IS_AUTO"));
+}
+
+#[test]
+fn apu_start_reaches_avail_on_batteries() {
+    let mut sim = SimCore::new_cold_and_dark();
+    sim.set("OVHD_ELEC_BAT_1_PB_IS_AUTO", 1.);
+    sim.set("OVHD_ELEC_BAT_2_PB_IS_AUTO", 1.);
+    sim.step(1500.);
+    sim.set("OVHD_APU_MASTER_SW_PB_IS_ON", 1.);
+    sim.step(25000.);
+    assert!(sim.get("APU_FLAP_OPEN_PERCENTAGE") >= 100.);
+    sim.set("OVHD_APU_START_PB_IS_ON", 1.);
+    let mut avail_at = None;
+    for s in 0..120 {
+        sim.step(1000.);
+        if avail_at.is_none() && sim.get("OVHD_APU_START_PB_IS_AVAILABLE") > 0.5 {
+            avail_at = Some(s + 1);
+        }
+    }
+    let (n, ssm) = sim_core::decode_arinc429(sim.get("APU_N"));
+    assert_eq!(sim.get("OVHD_APU_MASTER_SW_PB_HAS_FAULT"), 0.);
+    assert!(avail_at.is_some(), "APU never AVAIL, N={n} ssm={ssm}");
+    assert!(n > 95., "APU N {n}");
+    println!("APU AVAIL after {} s", avail_at.unwrap());
+}

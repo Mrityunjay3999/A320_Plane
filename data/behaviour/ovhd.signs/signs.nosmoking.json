@@ -1,0 +1,52 @@
+{
+  "id": "signs.nosmoking",
+  "panel": "ovhd.signs",
+  "label": "NO SMOKING",
+  "positions": [
+    "ON",
+    "AUTO",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION": 0
+    },
+    "AUTO": {
+      "XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION": 1
+    },
+    "OFF": {
+      "XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "NO SMOKING / NO PED memo (Phase 2 FWC).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.signs/signs.nosmoking.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#signs-panel (0=ON, 1=AUTO, 2=OFF)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/signs/ § NO SMOKING"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "systemEffects"
+  ]
+}

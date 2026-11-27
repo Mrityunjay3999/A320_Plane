@@ -1,0 +1,52 @@
+{
+  "id": "cond.fwd",
+  "panel": "ovhd.aircond",
+  "label": "FWD CABIN",
+  "positions": [
+    "COLD",
+    "NORM",
+    "HOT"
+  ],
+  "mechanics": {
+    "kind": "knob",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+  "lightPower": "n/a",
+  "simWrites": {
+    "COLD": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 0
+    },
+    "NORM": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 150
+    },
+    "HOT": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 300
+    }
+  },
+  "systemEffects": "FBW Rust system model (see source).",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "FBW model timing.",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "12 o'clock"
+  },
+  "impl": "fbw-rust",
+  "tests": [
+    "tests/controls/generated/ovhd.aircond/cond.fwd.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/air_conditioning.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/ § COCKPIT, FWD CABIN, AFT CABIN"
+  ],
+  "unverified": [
+    "ecam"
+  ]
+}

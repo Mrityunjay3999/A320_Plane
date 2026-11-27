@@ -1,0 +1,71 @@
+{
+  "id": "aice.eng2",
+  "panel": "ovhd.antiice",
+  "label": "ENG 2",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "1",
+    "ON": "1"
+  },
+  "simWrites": {
+    "OFF": {
+      "BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION": 0
+    },
+    "ON": {
+      "BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION": 1
+    }
+  },
+  "systemEffects": "FBW handles engine anti-ice through the MSFS glue aspect with_engine_anti_ice (not part of a320_systems); effect on bleed to be wired in Phase 3.",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "0",
+      "status": "unverified",
+      "source": "FBW API: \"ENG fault light N/A\"",
+      "note": "FBW models no power dependency for this legend"
+    },
+    {
+      "legend": "ON",
+      "colour": "blue",
+      "condition": "(L:A32NX_BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/behavior/src/A32NX_Interior_Misc.xml:237",
+      "note": "FBW models no power dependency for this legend"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "all": "OFF unless icing"
+  },
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.antiice/aice.eng2.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/anti-ice/ § ENG 1 + 2"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

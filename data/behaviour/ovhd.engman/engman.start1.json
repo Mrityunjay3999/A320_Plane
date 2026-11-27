@@ -1,0 +1,58 @@
+{
+  "id": "engman.start1",
+  "panel": "ovhd.engman",
+  "label": "ENG 1 MAN START",
+  "positions": [
+    "OFF",
+    "ON"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "ON": "(L:A32NX_ELEC_AC_ESS_SHED_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_AC_STAT_INV_BUS_IS_POWERED, Bool) or"
+  },
+  "simWrites": {
+    "OFF": {
+      "ENGMANSTART1_TOGGLE": 0
+    },
+    "ON": {
+      "ENGMANSTART1_TOGGLE": 1
+    }
+  },
+  "systemEffects": "Engine start logic is in FBW FADEC C++ (fbw-a32nx/src/wasm/fadec_a32nx), wired in Phase 3.",
+  "lights": [
+    {
+      "legend": "ON",
+      "colour": "blue",
+      "condition": "(L:A32NX_ENGMANSTART1_TOGGLE, Bool)",
+      "status": "verified",
+      "source": "fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects/AirPlanes/FlyByWire_A320_NEO/model/A320_NEO_INTERIOR.xml:3013 (PUSH_OVHD_ENGMANSTART_1)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.engman/engman.start1.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/eng-man/ § ENG MAN START"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "source",
+    "systemEffects"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "adirs.cdu",
+  "panel": "ovhd.adirs",
+  "label": "CDU DATA",
+  "positions": [
+    "TEST",
+    "TK/GS",
+    "PPOS",
+    "WIND",
+    "HDG",
+    "STS"
+  ],
+  "mechanics": {
+    "kind": "rotary",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "TEST": {
+      "ADIRS_CDU_DATA_SELECTOR": 0
+    },
+    "TK/GS": {
+      "ADIRS_CDU_DATA_SELECTOR": 1
+    },
+    "PPOS": {
+      "ADIRS_CDU_DATA_SELECTOR": 2
+    },
+    "WIND": {
+      "ADIRS_CDU_DATA_SELECTOR": 3
+    },
+    "HDG": {
+      "ADIRS_CDU_DATA_SELECTOR": 4
+    },
+    "STS": {
+      "ADIRS_CDU_DATA_SELECTOR": 5
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.adirs/adirs.cdu.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/adirs/"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "positions",
+    "simWrites",
+    "source",
+    "systemEffects"
+  ]
+}

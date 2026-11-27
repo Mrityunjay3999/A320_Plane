@@ -1,0 +1,71 @@
+{
+  "id": "fuel.l1",
+  "panel": "ovhd.fuel",
+  "label": "L TK PUMP 1",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "pb",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "AC 1 (pumps 1) / AC 2 (pumps 2) — assumed",
+  "lightPower": {
+    "FAULT": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)",
+    "OFF": "(L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool)"
+  },
+  "simWrites": {
+    "ON": {
+      "FUELSYSTEM PUMP SWITCH:2": 1
+    },
+    "OFF": {
+      "FUELSYSTEM PUMP SWITCH:2": 0
+    }
+  },
+  "systemEffects": "Feeds FBW Rust fuel model through FUELSYSTEM PUMP ACTIVE (MSFS circuit logic replaced by trainer aux logic).",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(A:FUELSYSTEM PUMP SWITCH:2, Bool) (A:FUELSYSTEM PUMP ACTIVE:2, Bool) ! and",
+      "status": "unverified",
+      "source": "Paraphrased from FBW docs ovhd/fuel (FAULT = low delivery pressure); expression is trainer-authored"
+    },
+    {
+      "legend": "OFF",
+      "colour": "white",
+      "condition": "(A:FUELSYSTEM PUMP SWITCH:2, Bool) !",
+      "status": "unverified",
+      "source": "Trainer-authored from FBW docs ovhd/fuel"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {
+    "coldDark": "ON (lights only when powered)",
+    "all": "ON"
+  },
+  "impl": "aux-unverified",
+  "tests": [
+    "tests/controls/generated/ovhd.fuel/fuel.l1.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#fuel-panel",
+    "packages/sim-core/src/aux_systems.rs",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/fuel/ § L + R TK PUMPS 1 + 2"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "systemEffects"
+  ]
+}

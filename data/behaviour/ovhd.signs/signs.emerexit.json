@@ -1,0 +1,52 @@
+{
+  "id": "signs.emerexit",
+  "panel": "ovhd.signs",
+  "label": "EMER EXIT LT",
+  "positions": [
+    "ON",
+    "ARM",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "XMLVAR_SWITCH_OVHD_INTLT_EMEREXIT_POSITION": 0
+    },
+    "ARM": {
+      "XMLVAR_SWITCH_OVHD_INTLT_EMEREXIT_POSITION": 1
+    },
+    "OFF": {
+      "XMLVAR_SWITCH_OVHD_INTLT_EMEREXIT_POSITION": 2
+    }
+  },
+  "systemEffects": "unverified",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ovhd.signs/signs.emerexit.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#signs-panel (0=ON, 1=AUTO/ARM, 2=OFF)",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/signs/ § EMER EXIT LT"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "systemEffects"
+  ]
+}
