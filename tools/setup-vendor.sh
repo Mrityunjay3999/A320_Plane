@@ -9,7 +9,7 @@ git -C vendor/aircraft sparse-checkout set \
   fbw-a32nx/src/systems/failures fbw-a32nx/src/systems/shared/src \
   fbw-a32nx/src/systems/systems-host/systems/FWC fbw-a32nx/src/systems/systems-host/systems/ECP \
   fbw-a32nx/src/systems/systems-host/systems/DmcSdPageLogic \
-  fbw-a32nx/src/systems/instruments/src/EWD fbw-a32nx/src/systems/instruments/src/SD fbw-a32nx/src/behavior
+  fbw-a32nx/src/systems/instruments/src/EWD fbw-a32nx/src/systems/instruments/src/SD fbw-a32nx/src/behavior fbw-common/src/wasm/fadec_common
 git submodule update --init --filter=blob:none vendor/fbw-docs || git submodule update --init vendor/fbw-docs
 git -C vendor/fbw-docs sparse-checkout init --cone
 git -C vendor/fbw-docs sparse-checkout set docs/pilots-corner/a32nx/a32nx-briefing/flight-deck docs/pilots-corner/a32nx/a32nx-briefing/ecam docs/aircraft/a32nx/a32nx-api

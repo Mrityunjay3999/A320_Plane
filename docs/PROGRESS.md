@@ -1,6 +1,19 @@
 # Progress
 
-Next: **Phase 3** — bleed, packs, fuel, hydraulics, FADEC engine start, SD ENG/BLEED/FUEL/HYD/COND/PRESS pages.
+Next: **Phase 4** — FWC warnings and cautions port, failure injection UI (named, timed), STATUS page content, aural alerts, start faults.
+
+## Phase 3: Bleed, packs, fuel, hydraulics, engine start, SD pages — DONE (2026-11-28)
+
+Acceptance (SPEC section 11): full automatic engine start on both engines matches FBW behaviour in a recorded test. **Met for the FBW parts**, with the engine-core spool-up as a documented stand-in:
+- `packages/sim-core/src/fadec.rs`: FBW FADEC ported to Rust (engine state machine OFF/ON/STARTING/RESTARTING/SHUTTING, starter logic, start and shutdown procedures, idle parameters). Coefficients are read from FBW's own headers at build time (`build.rs`), not copied.
+- **Parity test** (`tests/fadec_parity.rs`): FBW's `Polynomials_A32NX.hpp` and `Tables1502_A32NX.hpp` are compiled natively with clang and 693 sampled values must match the Rust port to 1e-9.
+- **Recorded start test** (`automatic_engine_start_both_engines`): APU → APU BLEED → IGN/START → ENG 2 then ENG 1 MASTER ON. FBW Rust pneumatics opens the start valve, the starter duct pressurises, light-off around 25 % N2, peak EGT 459 °C, FBW closes the start valve at 65 % N2, idle N2 68.2 % / N1 19.6 % at about 49 s. Then GEN 1/2 line contactors close and green/yellow EDPs pressurise (FBW Rust). Master OFF shuts the engine down.
+- **Pedestal engine panel**: ENG MASTER 1/2 (lift-to-move), ENG MODE SEL, FIRE/FAULT lights. IGNITION memo (FBW PseudoFWC 0000070), SD ENG page called by IGN/START (FBW DmcSdPageLogic).
+- **E/WD**: live N1 and EGT dials, N2 (grey background while starting), FF; amber XX when the FADEC is unpowered.
+- **SD pages**: ENG (fuel used, oil, start valve and duct pressure, igniter), BLEED (pack valves, pack outlet and flow, X BLEED, APU valve, engine HP/PR valves, pressure, temperature, RAM AIR), HYD (G/B/Y pressure, pumps, fire valves, reservoirs, PTU, RAT), FUEL (tanks, pumps, LP valves, crossfeed, FOB, fuel used), COND (zone and duct temperatures, trim valves, hot air), CAB PRESS (ΔP, V/S, cabin altitude, outflow valve, safety valve, LDG ELEV, system in use).
+- **Tests**: Rust 11, Vitest 168 files / 411 tests, E2E 21 + 11 checks (`tests/e2e/engine-start.mjs`: both engines started with taps only; IGNITION memo, ENG page, GEN FAULT out, ENG PUMP FAULT out).
+
+Not exact yet: see the engine rows in UNVERIFIED.md (core spool-up stand-in, instant fuel valve, idle-only running engine, oil pressure, no tank depletion, no CRANK/manual start or start faults).
 
 ## Phase 2: Electrical + APU + lighting, ECAM memos, SD ELEC/APU, ECP — DONE (2026-11-27)
 

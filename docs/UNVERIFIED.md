@@ -13,10 +13,17 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | Cold & dark: APU BLEED pb OFF | FBW Rust seeds the pb ON; trainer cold & dark sets it OFF (normal configuration before APU start) | Seed choice |
 | FWC flight phase | Simplified to phase 1 (engines stopped) / 2 (an engine running) until the FBW flight-phase logic (FwsLegacyFlightPhases.ts) is ported in Phase 7 | Simplification |
 | IR IN ALIGN memo time | FBW reads align minutes from the IR discrete word; trainer derives them from ADIRS_REMAINING_IR_ALIGNMENT_TIME | Equivalent source |
+| Engine core spool-up ("sim N2") | In FBW the MSFS turbine model spins the core from starter air and fuel; FBW's FADEC follows it. Trainer stand-in in `packages/sim-core/src/fadec.rs` (MOTORING_RATE, MOTORING_MAX, COMBUSTION_RATE) tuned to about 50 s from ENG MASTER ON to idle. The FADEC logic on top of it (state machine, start/shutdown polynomials, idle tables) is FBW's and passes the C++ parity test | Replace if an open core model becomes available |
+| Engine LP fuel valve travel | Trainer opens/closes instantly (MSFS models travel time) | Unverified timing |
+| Engine at idle when running | Thrust levers arrive in Phase 5; until then a running engine is held at FBW's idle parameters | Simplification |
+| Engine oil pressure | FBW's oil model (`updateOil`) is disabled at the pinned commit; SD ENG oil pressure is a trainer stand-in | Stand-in |
+| Fuel burn from tanks | FBW `updateFuel` (tank depletion) not ported yet; fuel used per engine is counted, tank quantities do not drop | Phase 4 |
+| ENG MODE SEL CRANK / MAN START, start faults (hot, hung, no light-off), FAULT light | Not modelled yet (FBW drives these through MSFS starter events and FADEC checks) | Phase 4 |
+| E/WD FADEC power | FBW `FADEC_POWERED_ENGn` includes a 5 min power-up period; trainer shows engine values when ENG MASTER is ON or the engine is not OFF | Simplification |
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
 
 <!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->
-## Controls with unverified fields (157 of 157)
+## Controls with unverified fields (164 of 164)
 
 | Control | Panel | Implementation | Unverified fields |
 |---|---|---|---|
@@ -177,5 +184,12 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | RESET (`acp3.reset`) | ovhd.acp3 | stored-only | controlPower, ecam, simWrites, source, systemEffects |
 | WIPER F/O (`wiper.r`) | ovhd.wiper.r | stored-only | controlPower, ecam, simWrites, systemEffects |
 | RAIN RPLNT F/O (`wiper.rplntr`) | ovhd.wiper.r | stored-only | controlPower, ecam, interlocks, source, systemEffects |
+| ENG 1 FIRE (`eng.fire1`) | ped.eng | aux-sourced | controlPower, ecam, lights, source |
+| ENG 1 FAULT (`eng.fault1`) | ped.eng | stored-only | controlPower, ecam, lights, source, systemEffects |
+| ENG 1 MASTER (`eng.master1`) | ped.eng | aux-sourced | controlPower, ecam, timing |
+| MODE (`eng.modesel`) | ped.eng | fbw-rust | interlocks |
+| ENG 2 MASTER (`eng.master2`) | ped.eng | aux-sourced | controlPower, ecam, timing |
+| ENG 2 FIRE (`eng.fire2`) | ped.eng | aux-sourced | controlPower, ecam, lights, source |
+| ENG 2 FAULT (`eng.fault2`) | ped.eng | stored-only | controlPower, ecam, lights, source, systemEffects |
 
 <!-- END GENERATED CONTROLS -->

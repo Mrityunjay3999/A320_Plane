@@ -4,9 +4,11 @@
 // without modification and exposes a small set/get/step/failure API.
 
 mod aux_systems;
+pub mod fadec;
 mod failures;
 
 use aux_systems::AuxSystems;
+use fadec::{Engine, Inputs};
 
 use std::time::Duration;
 
@@ -106,6 +108,7 @@ pub fn decode_arinc429(raw: f64) -> (f64, u32) {
 
 pub struct SimCore {
     aux: AuxSystems,
+    engines: [Engine; 2],
     log: Vec<(f64, InputEvent)>,
     recording: bool,
     bed: SimulationTestBed<A320>,
@@ -128,6 +131,7 @@ impl SimCore {
         }
         let mut core = Self {
             aux: AuxSystems::new(),
+            engines: [Engine::new(1), Engine::new(2)],
             log: Vec::new(),
             recording: false,
             bed,
@@ -151,6 +155,8 @@ impl SimCore {
         core.set("OVHD_ELEC_BAT_2_PB_IS_AUTO", 0.);
         // FBW seeds APU BLEED ON; a cold & dark aircraft has it OFF (normal before APU start).
         core.set("OVHD_PNEU_APU_BLEED_PB_IS_ON", 0.);
+        // ENG MODE SEL rests in NORM (MSFS would seed the ignition switch).
+        core.set("TURB ENG IGNITION SWITCH EX1:1", 1.);
         core.step(100.);
         core.sim_time_s = 0.;
         core.recording = true;
@@ -244,6 +250,52 @@ impl SimCore {
             .collect()
     }
 
+    /// FADEC port (fadec.rs). Inputs/outputs use the variable names FBW's FADEC uses.
+    fn update_fadec(&mut self, dt: f64) {
+        let igniter = self.get("TURB ENG IGNITION SWITCH EX1:1").round() as i32;
+        // MSFS keeps both ignition switches and the FBW XML selector in step.
+        self.set_raw("TURB ENG IGNITION SWITCH EX1:2", igniter as f64);
+        self.set_raw("XMLVAR_ENG_MODE_SEL", igniter as f64);
+        let ambient_c = self.get("AMBIENT TEMPERATURE");
+        let p_hpa = self.get("AMBIENT PRESSURE") * 33.8639;
+        for idx in 0..2 {
+            let n = idx + 1;
+            // LP fuel valve: open with ENG MASTER ON unless the ENG FIRE pb is released.
+            // MSFS valve travel time not modelled (UNVERIFIED: instant).
+            let master = self.get(&format!("FUELSYSTEM VALVE SWITCH:{n}")) > 0.5;
+            let fire = self.get(&format!("FIRE_BUTTON_ENG{n}")) > 0.5;
+            let open = master && !fire;
+            self.set_raw(&format!("FUELSYSTEM VALVE OPEN:{n}"), if open { 1. } else { 0. });
+            let inputs = Inputs {
+                igniter,
+                fuel_valve_open: open,
+                starter_pressurized: self.get(&format!("PNEU_ENG_{n}_STARTER_PRESSURIZED")) > 0.5,
+                ambient_c,
+                alt_ft: 0.,
+                mach: 0.,
+                p_hpa,
+            };
+            self.engines[idx].update(dt, &inputs);
+            let e = &self.engines[idx];
+            let (state, n1, n2, egt, ff, oil, starter, used) = (e.state as i32 as f64, e.n1, e.n2, e.egt, e.ff, e.oil_temp, e.starter_active(), e.fuel_used);
+            let theta_sqrt = fadec::model::theta(ambient_c).sqrt();
+            for (name, v) in [
+                (format!("ENGINE_STATE:{n}"), state),
+                (format!("ENGINE_N1:{n}"), n1),
+                (format!("ENGINE_N2:{n}"), n2),
+                (format!("ENGINE_EGT:{n}"), egt),
+                (format!("ENGINE_FF:{n}"), ff),
+                (format!("ENGINE_OIL_TEMPERATURE:{n}"), oil),
+                (format!("ENGINE_FUEL_USED:{n}"), used),
+                (format!("TURB ENG CORRECTED N1:{n}"), n1 / theta_sqrt),
+                (format!("TURB ENG CORRECTED N2:{n}"), n2 / theta_sqrt),
+                (format!("GENERAL ENG STARTER ACTIVE:{n}"), if starter { 1. } else { 0. }),
+            ] {
+                self.set_raw(&name, v);
+            }
+        }
+    }
+
     fn update_aux(&mut self) {
         let mut aux = std::mem::take(&mut self.aux);
         let mut pending: Vec<(String, f64)> = Vec::new();
@@ -302,6 +354,7 @@ impl SimCore {
             let dt = remaining.min(50.);
             self.apply_glue();
             self.update_aux();
+            self.update_fadec(dt / 1000.);
             self.bed.run_with_delta(Duration::from_secs_f64(dt / 1000.));
             self.sim_time_s += dt / 1000.;
             remaining -= dt;

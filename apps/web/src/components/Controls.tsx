@@ -155,15 +155,19 @@ export function Rotary({ c }: { c: ControlDef }) {
 // ------------------------------------------------------------------ Toggle switch
 export function Toggle({ c }: { c: ControlDef }) {
   const cur = useSim(() => currentPosition(c, io)?.label ?? '');
+  const lifted = useSim(() => guardIsOpen(c, io));
   const handlers = usePressHandlers(c, () => {});
   const sel = (label: string) => {
+    if (c.guard && !lifted) { operate(c, io, { type: 'guard', open: true }); click('guard'); return; }
     const r = operate(c, io, { type: 'select', label });
     click(r.ok ? 'toggle' : 'deny');
+    if (r.ok && c.guard) operate(c, io, { type: 'guard', open: false });
   };
   const release = () => { if (c.springReturn !== undefined) { operate(c, io, { type: 'release' }); click('toggle'); } };
   const idx = c.positions.findIndex((p) => p.label === cur);
   return (
     <div className="ctl ctl-toggle" data-control={c.id}>
+      {c.guard && <div className={`lift ${lifted ? 'on' : ''}`}>{lifted ? 'LIFTED' : 'LIFT TO MOVE'}</div>}
       <div className="tog" role="radiogroup" aria-label={c.label} {...handlers}>
         {c.positions.map((p, i) => (
           <button key={p.label} role="radio" aria-checked={p.label === cur} className={`tog-pos ${p.label === cur ? 'sel' : ''}`}

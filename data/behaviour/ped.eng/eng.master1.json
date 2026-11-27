@@ -1,0 +1,52 @@
+{
+  "id": "eng.master1",
+  "panel": "ped.eng",
+  "label": "ENG 1 MASTER",
+  "positions": [
+    "ON",
+    "OFF"
+  ],
+  "mechanics": {
+    "kind": "toggle",
+    "momentary": false,
+    "latch": false,
+    "guard": "local",
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": "n/a",
+  "simWrites": {
+    "ON": {
+      "FUELSYSTEM VALVE SWITCH:1": 1
+    },
+    "OFF": {
+      "FUELSYSTEM VALVE SWITCH:1": 0
+    }
+  },
+  "systemEffects": "Opens the engine LP fuel valve (trainer: instant; MSFS models valve travel) which the FADEC port reads as engineFuelValveOpen; master ON with IGN/START triggers the FBW FADEC state machine OFF -> STARTING.",
+  "lights": [],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "Lever must be lifted before it can move (lift = first tap). Start needs IGN/START and starter air (APU bleed or crossbleed).",
+  "timing": "Start time from the FADEC port: about 50 s from master ON to idle (core spool-up stand-in, unverified).",
+  "failureModes": [],
+  "normalPosition": {
+    "coldDark": "OFF",
+    "afterStart": "ON"
+  },
+  "impl": "aux-sourced",
+  "tests": [
+    "tests/controls/generated/ped.eng/eng.master1.spec.ts"
+  ],
+  "source": [
+    "fbw-a32nx/src/wasm/fadec_a32nx/src/Fadec/EngineControlA32NX.cpp",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#eng-panel",
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/ § ENG MASTER 1 + 2"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "timing"
+  ]
+}

@@ -140,3 +140,50 @@ fn apu_start_reaches_avail_on_batteries() {
     assert!(n > 95., "APU N {n}");
     println!("APU AVAIL after {} s", avail_at.unwrap());
 }
+
+/// Phase 3 acceptance: automatic start of both engines on APU bleed.
+#[test]
+fn automatic_engine_start_both_engines() {
+    let mut sim = SimCore::new_cold_and_dark();
+    for (n, v) in [("OVHD_ELEC_BAT_1_PB_IS_AUTO", 1.), ("OVHD_ELEC_BAT_2_PB_IS_AUTO", 1.)] { sim.set(n, v); }
+    sim.step(1500.);
+    sim.set("OVHD_APU_MASTER_SW_PB_IS_ON", 1.);
+    sim.step(25000.);
+    sim.set("OVHD_APU_START_PB_IS_ON", 1.);
+    sim.step(70000.);
+    assert_eq!(sim.get("OVHD_APU_START_PB_IS_AVAILABLE"), 1.);
+    sim.set("OVHD_PNEU_APU_BLEED_PB_IS_ON", 1.);
+    sim.step(10000.);
+    sim.set("TURB ENG IGNITION SWITCH EX1:1", 2.);
+    sim.step(1000.);
+    let mut log = vec![];
+    for eng in [2, 1] {
+        sim.set(&format!("FUELSYSTEM VALVE SWITCH:{eng}"), 1.);
+        let mut t_on = None;
+        let mut max_egt: f64 = 0.;
+        for s in 0..150 {
+            sim.step(1000.);
+            max_egt = max_egt.max(sim.get(&format!("ENGINE_EGT:{eng}")));
+            if s % 10 == 0 {
+                log.push(format!("eng{eng} t={s} state={} N2={:.1} N1={:.1} EGT={:.0} FF={:.0} valve={} press={}", sim.get(&format!("ENGINE_STATE:{eng}")), sim.get(&format!("ENGINE_N2:{eng}")), sim.get(&format!("ENGINE_N1:{eng}")), sim.get(&format!("ENGINE_EGT:{eng}")), sim.get(&format!("ENGINE_FF:{eng}")), sim.get(&format!("PNEU_ENG_{eng}_STARTER_VALVE_OPEN")), sim.get(&format!("PNEU_ENG_{eng}_STARTER_PRESSURIZED"))));
+            }
+            if t_on.is_none() && sim.get(&format!("ENGINE_STATE:{eng}")) == 1. { t_on = Some(s + 1); }
+        }
+        println!("{}", log.join("\n"));
+        assert!(t_on.is_some(), "engine {eng} did not reach ON\n{}", log.join("\n"));
+        println!("engine {eng}: ON after {} s, peak EGT {max_egt:.0}", t_on.unwrap());
+        assert_eq!(sim.get(&format!("PNEU_ENG_{eng}_STARTER_VALVE_OPEN")), 0., "start valve closed after start");
+    }
+    sim.set("TURB ENG IGNITION SWITCH EX1:1", 1.);
+    sim.step(5000.);
+    // Engine-driven generators and hydraulic pumps now supply the aircraft (FBW Rust)
+    assert_eq!(sim.get("ELEC_CONTACTOR_9XU1_IS_CLOSED"), 1., "GEN 1 line contactor");
+    assert_eq!(sim.get("ELEC_CONTACTOR_9XU2_IS_CLOSED"), 1., "GEN 2 line contactor");
+    assert!(sim.get("HYD_GREEN_SYSTEM_1_SECTION_PRESSURE") > 2500.);
+    assert!(sim.get("HYD_YELLOW_SYSTEM_1_SECTION_PRESSURE") > 2500.);
+    // Shutdown: master OFF spins the engine down
+    sim.set("FUELSYSTEM VALVE SWITCH:1", 0.);
+    sim.step(30000.);
+    assert_eq!(sim.get("ENGINE_STATE:1"), 4.);
+    assert!(sim.get("ENGINE_N2:1") < 30.);
+}

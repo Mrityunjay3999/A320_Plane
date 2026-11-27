@@ -32,6 +32,7 @@ export interface FwcState {
  * FBW computes this in FwsLegacyFlightPhases.ts from many inputs. UNVERIFIED simplification.
  */
 export function computeState(get: Get): FwcState {
+  // FBW: engine running = FADEC state ON (EngineControlA32NX.cpp states)
   const engineRunning = get('ENGINE_STATE:1') === 1 || get('ENGINE_STATE:2') === 1;
   const flightPhase = engineRunning ? 2 : 1;
   // FBW: alignTime = minutes remaining encoded in the IR discrete word (PseudoFWC.ts ~3049).
@@ -72,6 +73,7 @@ export function computeMemos(get: Get, s = computeState(get)): MemoLine[] {
   if (get('XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION') === 0) add('0000090', '000009001', 'LEFT', 7278, 'unverified', 'NO_SMOKING_MEMO derived from switch ON; AUTO with gear down not modelled');
 
   // ---- RIGHT memos ----
+  if (get('TURB ENG IGNITION SWITCH EX1:1') === 2) add('0000070', '000007001', 'RIGHT', 7450);
   if (get('HYD_PTU_ON_ECAM_MEMO') > 0.5) add('0000160', '000016001', 'RIGHT', 7423);
   if (get('RAT_STOW_POSITION') > 0.1) add('0000210', '000021001', 'RIGHT', 7432, 'unverified', 'RAT OUT from RAT stow position');
   if (get('ELEC_EMER_GEN_POTENTIAL') > 100) add('0000310', '000031001', 'RIGHT', 7441, 'unverified', 'EMER GEN from emergency generator potential');

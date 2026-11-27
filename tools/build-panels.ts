@@ -9,6 +9,7 @@ import type { ControlDef, Legend, PanelDef } from '../packages/panel-model/src';
 import { rpnVars, ALIASES } from '../packages/panel-model/src';
 import { DOCS, type LegendSpec, type PanelSpec, type Spec } from './panels/dsl';
 import { OVHD_FWD } from './panels/ovhd-fwd';
+import { PEDESTAL } from './panels/pedestal';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -20,7 +21,7 @@ const INTERIOR_PATH = 'fbw-a32nx/src/base/flybywire-aircraft-a320-neo/SimObjects
 const errors: string[] = [];
 const powerDefaulted = new Set<string>();
 const ANN_SUPPLY = '(L:A32NX_ELEC_DC_BAT_BUS_IS_POWERED, Bool) (L:A32NX_ELEC_DC_ESS_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_1_BUS_IS_POWERED, Bool) or (L:A32NX_ELEC_DC_2_BUS_IS_POWERED, Bool) or';
-const PANELS: PanelSpec[] = [...OVHD_FWD];
+const PANELS: PanelSpec[] = [...OVHD_FWD, ...PEDESTAL];
 
 function resolveXml(s: Spec) {
   if (!s.xml) return undefined;

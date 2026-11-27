@@ -1,0 +1,49 @@
+{
+  "id": "eng.fault1",
+  "panel": "ped.eng",
+  "label": "ENG 1 FAULT",
+  "positions": [],
+  "mechanics": {
+    "kind": "annunciator",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FAULT": "1"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "unverified",
+  "lights": [
+    {
+      "legend": "FAULT",
+      "colour": "amber",
+      "condition": "(L:A32NX_ENG_1_START_FAULT, Bool)",
+      "status": "unverified",
+      "source": "Start faults not modelled yet (Phase 4)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "stored-only",
+  "tests": [
+    "tests/controls/generated/ped.eng/eng.fault1.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/ § FIRE and FAULT Light:"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+  ]
+}

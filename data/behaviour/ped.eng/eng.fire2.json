@@ -1,0 +1,48 @@
+{
+  "id": "eng.fire2",
+  "panel": "ped.eng",
+  "label": "ENG 2 FIRE",
+  "positions": [],
+  "mechanics": {
+    "kind": "annunciator",
+    "momentary": false,
+    "latch": false,
+    "guard": null,
+    "oneWay": false,
+    "springReturnTo": null
+  },
+  "controlPower": "unverified",
+  "lightPower": {
+    "FIRE": "1"
+  },
+  "simWrites": "n/a (indicator)",
+  "systemEffects": "Trainer aux logic ported from FBW XML (see source).",
+  "lights": [
+    {
+      "legend": "FIRE",
+      "colour": "red",
+      "condition": "(L:A32NX_FIRE_TEST_ENG2, Bool) (A:ENG ON FIRE:2, Bool) or",
+      "status": "unverified",
+      "source": "Same condition as the ENG 2 FIRE pb light (A32NX_Interior_Fire.xml)"
+    }
+  ],
+  "ecam": "Pending FWC port (Phase 2/4).",
+  "sounds": "Mechanical click.",
+  "interlocks": "none known",
+  "timing": "none",
+  "failureModes": [],
+  "normalPosition": {},
+  "impl": "aux-sourced",
+  "tests": [
+    "tests/controls/generated/ped.eng/eng.fire2.spec.ts"
+  ],
+  "source": [
+    "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/ § FIRE and FAULT Light:"
+  ],
+  "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source"
+  ]
+}

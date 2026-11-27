@@ -12,7 +12,7 @@ const VIEWS = [
   { id: 'ovhd', label: 'Overhead' },
   { id: 'ecam', label: 'ECAM' },
   { id: 'glare', label: 'Glareshield + Main', phase: 5 },
-  { id: 'ped', label: 'Pedestal', phase: 5 },
+  { id: 'ped', label: 'Pedestal' },
 ] as const;
 
 function Shell() {
@@ -37,10 +37,11 @@ function Shell() {
       <main style={{ zoom }}>
         {!ready && !error && <div className="loading">Loading FlyByWire systems…</div>}
         {error && <div className="loading error" role="alert">The simulator could not start: {error}</div>}
-        {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /></div></div>}
+        {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="pedestal" label="Pedestal: engine panel" /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
         {ready && view === 'ecam' && <EcamView />}
-        {ready && (view === 'glare' || view === 'ped') && <div className="placeholder">This view is built in Phase 5. See docs/PROGRESS.md.</div>}
+        {ready && view === 'ped' && <><OverheadView area="pedestal" label="Pedestal" /><div className="placeholder">Engine panel built (Phase 3). The rest of the pedestal (MCDU, RMP, thrust levers, flaps…) is Phase 5.</div></>}
+        {ready && view === 'glare' && <div className="placeholder">This view is built in Phase 5. See docs/PROGRESS.md.</div>}
       </main>
       {instr && <Instructor onClose={() => setInstr(false)} />}
       <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>

@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { arinc, computeMemos, parseEcamText, SdLogic, computeState, type SdPage } from '../../../../packages/ecam/src';
 import messagesJson from '../../../../data/ecam-messages.json';
 import { client, io, useSim } from '../sim';
+import { BleedPage, CondPage, EngPage, FuelPage, HydPage, PressPage } from './SdPages';
 import { click } from '../sound';
 
 const MESSAGES = (messagesJson as { messages: Record<string, { text: string }> }).messages;
@@ -40,10 +41,49 @@ function EcamText({ text }: { text: string }) {
 }
 
 // ----------------------------------------------------------------- E/WD
+interface EngInd { fadec: boolean; n1: number; egt: number; n2: number; ff: number; starting: boolean }
+function Dial({ cx, cy, r, frac, value, warn }: { cx: number; cy: number; r: number; frac: number; value: string; warn: boolean }) {
+  const a0 = Math.PI * 1.25, sweep = Math.PI * 1.5;
+  const pt = (f: number, rr: number) => [cx + rr * Math.cos(a0 - f * sweep), cy - rr * Math.sin(a0 - f * sweep)];
+  const [x0, y0] = pt(0, r), [x1, y1] = pt(1, r), [nx, ny] = pt(Math.max(0, Math.min(1, frac)), r - 4);
+  return (
+    <g>
+      <path d={`M${x0} ${y0} A${r} ${r} 0 1 1 ${x1} ${y1}`} className="gauge-arc" />
+      <line x1={cx} y1={cy} x2={nx} y2={ny} className={warn ? 'needle-red' : 'needle'} />
+      <rect x={cx + 4} y={cy + r * 0.25} width={r * 0.95} height="30" className="srcbox" />
+      <text x={cx + r * 0.95} y={cy + r * 0.25 + 24} textAnchor="end" className={warn ? 'e-red' : 'e-green'}>{value}</text>
+    </g>
+  );
+}
+function EngineBlock({ e, x }: { e: EngInd; x: number }) {
+  if (!e.fadec) return (
+    <g transform={`translate(${x},70)`}>
+      <circle r="62" cx="70" cy="70" className="gauge-off" /><text x="70" y="78" className="e-amber big" textAnchor="middle">XX</text>
+      <circle r="55" cx="70" cy="190" className="gauge-off" /><text x="70" y="198" className="e-amber big" textAnchor="middle">XX</text>
+      <text x="120" y="292" className="e-amber" textAnchor="middle">XX</text><text x="120" y="342" className="e-amber" textAnchor="middle">XX</text>
+    </g>
+  );
+  return (
+    <g transform={`translate(${x},70)`} data-n2={e.n2.toFixed(1)} data-n1={e.n1.toFixed(1)} data-egt={e.egt.toFixed(0)}>
+      <Dial cx={70} cy={70} r={62} frac={e.n1 / 110} value={e.n1.toFixed(1)} warn={e.n1 > 104} />
+      <Dial cx={70} cy={190} r={55} frac={e.egt / 1100} value={e.egt.toFixed(0)} warn={e.egt > 1060} />
+      {e.starting ? <rect x="70" y="268" width="100" height="32" className="n2-start" /> : null}
+      <text x="160" y="292" className="e-green" textAnchor="end">{e.n2.toFixed(1)}</text>
+      <text x="160" y="342" className="e-green" textAnchor="end">{(Math.round(e.ff / 20) * 20).toFixed(0)}</text>
+    </g>
+  );
+}
+
 export function Ewd() {
   const d = useSim(() => ({
     powered: io.get('ELEC_AC_ESS_BUS_IS_POWERED') > 0.5,
     memos: computeMemos(io.get).map((m) => ({ ...m, text: MESSAGES[m.code]?.text ?? m.code })),
+    eng: [1, 2].map((n) => {
+      const st = io.get(`ENGINE_STATE:${n}`);
+      // FADEC powered: engine master ON or engine not OFF (FBW FADEC_POWERED_ENGn also has a 5 min power-up period; UNVERIFIED simplification)
+      const fadec = io.get(`FUELSYSTEM VALVE SWITCH:${n}`) > 0.5 || st !== 0;
+      return { fadec, n1: io.get(`ENGINE_N1:${n}`), egt: io.get(`ENGINE_EGT:${n}`), n2: io.get(`ENGINE_N2:${n}`), ff: io.get(`ENGINE_FF:${n}`), starting: st === 2 || st === 3 };
+    }),
     fobKg: ['FUEL TANK LEFT MAIN QUANTITY', 'FUEL TANK RIGHT MAIN QUANTITY', 'FUEL TANK LEFT AUX QUANTITY', 'FUEL TANK RIGHT AUX QUANTITY', 'FUEL TANK CENTER QUANTITY'].reduce((a, n) => a + io.get(n), 0) * 6.7 * 0.45359237,
   }));
   const left = d.memos.filter((m) => m.side === 'LEFT');
@@ -53,19 +93,9 @@ export function Ewd() {
       <svg viewBox="0 0 768 768" className={`du-screen ${d.powered ? '' : 'du-off'}`} role="img" aria-label={d.powered ? `E/WD memos: ${d.memos.map((m) => m.key).join(', ') || 'none'}` : 'E/WD not powered'}>
         <rect width="768" height="768" fill="#000" />
         {d.powered && <>
-          {[0, 1].map((e) => (
-            <g key={e} transform={`translate(${e ? 470 : 90},70)`}>
-              <circle r="62" cx="70" cy="70" className="gauge-off" />
-              <text x="70" y="78" className="e-amber big" textAnchor="middle">XX</text>
-            </g>
-          ))}
-          {['N1 %', 'EGT °C', 'N2 %', 'FF KG/H'].map((l, i) => (
-            <g key={l}>
-              <text x="384" y={i < 2 ? 110 + i * 120 : 330 + (i - 2) * 50} className="e-white" textAnchor="middle">{l}</text>
-              {i >= 2 && [0, 1].map((e) => <text key={e} x={e ? 560 : 210} y={330 + (i - 2) * 50} className="e-amber" textAnchor="middle">XX</text>)}
-            </g>
-          ))}
-          {[0, 1].map((e) => <g key={e} transform={`translate(${e ? 470 : 90},200)`}><circle r="55" cx="70" cy="60" className="gauge-off" /><text x="70" y="68" className="e-amber big" textAnchor="middle">XX</text></g>)}
+          {d.eng.map((e, i) => <EngineBlock key={i} e={e} x={i ? 470 : 90} />)}
+          {['N1', 'EGT', 'N2', 'FF'].map((l, i) => <text key={l} x="384" y={[120, 260, 340, 390][i]} className="e-white" textAnchor="middle">{l}</text>)}
+          {['%', '°C', '%', 'KG/H'].map((u, i) => <text key={i} x="384" y={[145, 285, 362, 412][i]} className="e-cyan sm" textAnchor="middle">{u}</text>)}
           <text x="40" y="460" className="e-white">FOB :</text>
           <text x="250" y="460" className="e-green big" textAnchor="end">{Math.round(d.fobKg / 10) * 10}</text>
           <text x="262" y="460" className="e-cyan">KG</text>
@@ -74,7 +104,7 @@ export function Ewd() {
           <line x1="460" y1="500" x2="460" y2="760" className="sep" />
           {left.map((m, i) => <text key={m.key} x="20" y={530 + i * 34}><EcamText text={m.text} /></text>)}
           {right.map((m, i) => <text key={m.key} x="480" y={530 + i * 34}><EcamText text={m.text} /></text>)}
-          <text x="380" y="755" className="e-dim" textAnchor="middle">ENG indications: Phase 3 (FADEC)</text>
+          <text x="380" y="755" className="e-dim" textAnchor="middle">Thrust limit / FLX / TOGA marks: Phase 5 (thrust levers)</text>
         </>}
       </svg>
       <figcaption>E/WD · AC ESS</figcaption>
@@ -205,7 +235,7 @@ function StatusPage() {
 }
 
 function PendingPage({ page }: { page: SdPage }) {
-  return <g><text x="384" y="34" textAnchor="middle" className="e-white e-ul title">{page === 'FCTL' ? 'F/CTL' : page}</text><text x="384" y="300" textAnchor="middle" className="e-dim">This SD page is built in Phase 3.</text></g>;
+  return <g><text x="384" y="34" textAnchor="middle" className="e-white e-ul title">{page === 'FCTL' ? 'F/CTL' : page}</text><text x="384" y="300" textAnchor="middle" className="e-dim">This SD page is built in a later phase (WHEEL/F-CTL: Phase 5, CRZ: Phase 7).</text></g>;
 }
 
 export function Sd() {
@@ -218,7 +248,7 @@ export function Sd() {
       <svg viewBox="0 0 768 768" className={`du-screen ${s.powered ? '' : 'du-off'}`} role="img" aria-label={s.powered ? `SD ${page} page` : 'SD not powered'}>
         <rect width="768" height="768" fill="#000" />
         {s.powered && <>
-          {page === 'ELEC' ? <ElecPage /> : page === 'APU' ? <ApuPage /> : page === 'DOOR' ? <DoorPage /> : page === 'STS' ? <StatusPage /> : <PendingPage page={page} />}
+          {page === 'ELEC' ? <ElecPage /> : page === 'APU' ? <ApuPage /> : page === 'DOOR' ? <DoorPage /> : page === 'STS' ? <StatusPage /> : page === 'ENG' ? <EngPage /> : page === 'BLEED' ? <BleedPage /> : page === 'HYD' ? <HydPage /> : page === 'FUEL' ? <FuelPage /> : page === 'COND' ? <CondPage /> : page === 'PRESS' ? <PressPage /> : <PendingPage page={page} />}
           <line x1="0" y1="700" x2="768" y2="700" className="sep" />
           <text x="20" y="730" className="e-white sm">TAT</text><text x="110" y="730" className="e-green sm" textAnchor="end">{s.sat >= 0 ? '+' : ''}{s.sat.toFixed(0)}</text><text x="116" y="730" className="e-cyan sm">°C</text>
           <text x="20" y="756" className="e-white sm">SAT</text><text x="110" y="756" className="e-green sm" textAnchor="end">{s.sat >= 0 ? '+' : ''}{s.sat.toFixed(0)}</text><text x="116" y="756" className="e-cyan sm">°C</text>

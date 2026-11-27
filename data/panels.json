@@ -559,6 +559,27 @@
      "wiper.rplntr"
     ]
    ]
+  },
+  {
+   "id": "ped.eng",
+   "title": "ENG",
+   "area": "pedestal",
+   "docPage": "pedestal/engine",
+   "grid": {
+    "col": 1,
+    "row": 1
+   },
+   "rows": [
+    [
+     "eng.fire1",
+     "eng.fault1",
+     "eng.master1",
+     "eng.modesel",
+     "eng.master2",
+     "eng.fire2",
+     "eng.fault2"
+    ]
+   ]
   }
  ],
  "controls": [
@@ -9303,6 +9324,465 @@
     "controlPower",
     "ecam",
     "interlocks",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "eng.fire1",
+   "panel": "ped.eng",
+   "label": "ENG 1 FIRE",
+   "kind": "annunciator",
+   "positions": [],
+   "upper": {
+    "text": "FIRE",
+    "color": "red",
+    "code": "(L:A32NX_FIRE_TEST_ENG1, Bool) (A:ENG ON FIRE:1, Bool) or",
+    "power": "1",
+    "source": "Same condition as the ENG 1 FIRE pb light (A32NX_Interior_Fire.xml)",
+    "status": "unverified"
+   },
+   "description": "Red FIRE light: engine 1 fire warning (same detection as the overhead FIRE pb).",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "docHeading": "FIRE and FAULT Light:",
+   "impl": "aux-sourced",
+   "controlPower": "unverified",
+   "systemEffects": "Trainer aux logic ported from FBW XML (see source).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source"
+   ]
+  },
+  {
+   "id": "eng.fault1",
+   "panel": "ped.eng",
+   "label": "ENG 1 FAULT",
+   "kind": "annunciator",
+   "positions": [],
+   "upper": {
+    "text": "FAULT",
+    "color": "amber",
+    "code": "(L:A32NX_ENG_1_START_FAULT, Bool)",
+    "power": "1",
+    "source": "Start faults not modelled yet (Phase 4)",
+    "status": "unverified"
+   },
+   "description": "Amber FAULT light: HP fuel valve position disagrees, automatic start aborted, or thrust control malfunction.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "docHeading": "FIRE and FAULT Light:",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source",
+    "systemEffects"
+   ]
+  },
+  {
+   "id": "eng.master1",
+   "panel": "ped.eng",
+   "label": "ENG 1 MASTER",
+   "kind": "toggle",
+   "simVar": "FUELSYSTEM VALVE SWITCH:1",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 0,
+   "guard": "local",
+   "description": "Engine 1 master lever (lift to move). ON opens the LP and HP fuel valves and, with the mode selector on IGN/START, starts the automatic start sequence. OFF closes the fuel valves and shuts the engine down.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "docHeading": "ENG MASTER 1 + 2",
+   "impl": "aux-sourced",
+   "controlPower": "unverified",
+   "systemEffects": "Opens the engine LP fuel valve (trainer: instant; MSFS models valve travel) which the FADEC port reads as engineFuelValveOpen; master ON with IGN/START triggers the FBW FADEC state machine OFF -> STARTING.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "Lever must be lifted before it can move (lift = first tap). Start needs IGN/START and starter air (APU bleed or crossbleed).",
+   "timing": "Start time from the FADEC port: about 50 s from master ON to idle (core spool-up stand-in, unverified).",
+   "failureModes": [],
+   "normalPosition": {
+    "coldDark": "OFF",
+    "afterStart": "ON"
+   },
+   "effects": [
+    {
+     "name": "Master ON with IGN/START and APU bleed starts the engine",
+     "preset": "extPwr",
+     "steps": [
+      {
+       "set": [
+        "OVHD_APU_MASTER_SW_PB_IS_ON",
+        1
+       ]
+      },
+      {
+       "wait": 25000
+      },
+      {
+       "set": [
+        "OVHD_APU_START_PB_IS_ON",
+        1
+       ]
+      },
+      {
+       "wait": 70000
+      },
+      {
+       "set": [
+        "OVHD_PNEU_APU_BLEED_PB_IS_ON",
+        1
+       ]
+      },
+      {
+       "wait": 5000
+      },
+      {
+       "select": [
+        "eng.modesel",
+        "IGN/START"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "select": [
+        "eng.master1",
+        "ON"
+       ]
+      },
+      {
+       "wait": 2000
+      },
+      {
+       "expect": [
+        "ENGINE_STATE:1",
+        "==",
+        2
+       ]
+      },
+      {
+       "expect": [
+        "PNEU_ENG_1_STARTER_VALVE_OPEN",
+        "==",
+        1
+       ]
+      },
+      {
+       "wait": 70000
+      },
+      {
+       "expect": [
+        "ENGINE_STATE:1",
+        "==",
+        1
+       ]
+      },
+      {
+       "expect": [
+        "ENGINE_N2:1",
+        ">",
+        67
+       ]
+      },
+      {
+       "expect": [
+        "PNEU_ENG_1_STARTER_VALVE_OPEN",
+        "==",
+        0
+       ]
+      }
+     ],
+     "source": "fbw-a32nx/src/wasm/fadec_a32nx/src/Fadec/EngineControlA32NX.cpp"
+    }
+   ],
+   "source": [
+    "fbw-a32nx/src/wasm/fadec_a32nx/src/Fadec/EngineControlA32NX.cpp",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#eng-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "timing"
+   ]
+  },
+  {
+   "id": "eng.modesel",
+   "panel": "ped.eng",
+   "label": "MODE",
+   "kind": "rotary",
+   "simVar": "TURB ENG IGNITION SWITCH EX1:1",
+   "positions": [
+    {
+     "label": "CRANK",
+     "value": 0
+    },
+    {
+     "label": "NORM",
+     "value": 1
+    },
+    {
+     "label": "IGN/START",
+     "value": 2
+    }
+   ],
+   "initial": 1,
+   "description": "Engine mode selector. IGN/START: arms the automatic start (with ENG MASTER ON) and calls the ENG page. CRANK: allows a dry or wet crank with the MAN START pb. NORM: normal position after start; continuous ignition is selected automatically when needed.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "docHeading": "ENG MODE selector",
+   "impl": "fbw-rust",
+   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
+   "systemEffects": "FBW Rust system model (see source).",
+   "ecam": "IGNITION memo in IGN/START (PseudoFWC.ts 0000070); SD calls ENG page (DmcSdPageLogic.ts).",
+   "sounds": "Mechanical click.",
+   "interlocks": "CRANK / manual start not modelled yet (FBW handles it in MSFS starter events).",
+   "timing": "FBW model timing.",
+   "failureModes": [],
+   "normalPosition": {
+    "coldDark": "NORM",
+    "start": "IGN/START",
+    "afterStart": "NORM"
+   },
+   "effects": [],
+   "source": [
+    "fbw-a32nx/src/wasm/fadec_a32nx/src/Fadec/EngineControlA32NX.cpp",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#eng-panel",
+    "fbw-a32nx/src/wasm/systems/a320_systems/src/pneumatic.rs"
+   ],
+   "unverified": [
+    "interlocks"
+   ]
+  },
+  {
+   "id": "eng.master2",
+   "panel": "ped.eng",
+   "label": "ENG 2 MASTER",
+   "kind": "toggle",
+   "simVar": "FUELSYSTEM VALVE SWITCH:2",
+   "positions": [
+    {
+     "label": "ON",
+     "value": 1
+    },
+    {
+     "label": "OFF",
+     "value": 0
+    }
+   ],
+   "initial": 0,
+   "guard": "local",
+   "description": "Engine 2 master lever (lift to move). ON opens the LP and HP fuel valves and, with the mode selector on IGN/START, starts the automatic start sequence. OFF closes the fuel valves and shuts the engine down.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "docHeading": "ENG MASTER 1 + 2",
+   "impl": "aux-sourced",
+   "controlPower": "unverified",
+   "systemEffects": "Opens the engine LP fuel valve (trainer: instant; MSFS models valve travel) which the FADEC port reads as engineFuelValveOpen; master ON with IGN/START triggers the FBW FADEC state machine OFF -> STARTING.",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "Lever must be lifted before it can move (lift = first tap). Start needs IGN/START and starter air (APU bleed or crossbleed).",
+   "timing": "Start time from the FADEC port: about 50 s from master ON to idle (core spool-up stand-in, unverified).",
+   "failureModes": [],
+   "normalPosition": {
+    "coldDark": "OFF",
+    "afterStart": "ON"
+   },
+   "effects": [
+    {
+     "name": "Master ON with IGN/START and APU bleed starts the engine",
+     "preset": "extPwr",
+     "steps": [
+      {
+       "set": [
+        "OVHD_APU_MASTER_SW_PB_IS_ON",
+        1
+       ]
+      },
+      {
+       "wait": 25000
+      },
+      {
+       "set": [
+        "OVHD_APU_START_PB_IS_ON",
+        1
+       ]
+      },
+      {
+       "wait": 70000
+      },
+      {
+       "set": [
+        "OVHD_PNEU_APU_BLEED_PB_IS_ON",
+        1
+       ]
+      },
+      {
+       "wait": 5000
+      },
+      {
+       "select": [
+        "eng.modesel",
+        "IGN/START"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "select": [
+        "eng.master2",
+        "ON"
+       ]
+      },
+      {
+       "wait": 2000
+      },
+      {
+       "expect": [
+        "ENGINE_STATE:2",
+        "==",
+        2
+       ]
+      },
+      {
+       "expect": [
+        "PNEU_ENG_2_STARTER_VALVE_OPEN",
+        "==",
+        1
+       ]
+      },
+      {
+       "wait": 70000
+      },
+      {
+       "expect": [
+        "ENGINE_STATE:2",
+        "==",
+        1
+       ]
+      },
+      {
+       "expect": [
+        "ENGINE_N2:2",
+        ">",
+        67
+       ]
+      },
+      {
+       "expect": [
+        "PNEU_ENG_2_STARTER_VALVE_OPEN",
+        "==",
+        0
+       ]
+      }
+     ],
+     "source": "fbw-a32nx/src/wasm/fadec_a32nx/src/Fadec/EngineControlA32NX.cpp"
+    }
+   ],
+   "source": [
+    "fbw-a32nx/src/wasm/fadec_a32nx/src/Fadec/EngineControlA32NX.cpp",
+    "https://docs.flybywiresim.com/aircraft/a32nx/a32nx-api/a32nx-flightdeck-api/#eng-panel"
+   ],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "timing"
+   ]
+  },
+  {
+   "id": "eng.fire2",
+   "panel": "ped.eng",
+   "label": "ENG 2 FIRE",
+   "kind": "annunciator",
+   "positions": [],
+   "upper": {
+    "text": "FIRE",
+    "color": "red",
+    "code": "(L:A32NX_FIRE_TEST_ENG2, Bool) (A:ENG ON FIRE:2, Bool) or",
+    "power": "1",
+    "source": "Same condition as the ENG 2 FIRE pb light (A32NX_Interior_Fire.xml)",
+    "status": "unverified"
+   },
+   "description": "Red FIRE light: engine 2 fire warning.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "docHeading": "FIRE and FAULT Light:",
+   "impl": "aux-sourced",
+   "controlPower": "unverified",
+   "systemEffects": "Trainer aux logic ported from FBW XML (see source).",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
+    "source"
+   ]
+  },
+  {
+   "id": "eng.fault2",
+   "panel": "ped.eng",
+   "label": "ENG 2 FAULT",
+   "kind": "annunciator",
+   "positions": [],
+   "upper": {
+    "text": "FAULT",
+    "color": "amber",
+    "code": "(L:A32NX_ENG_2_START_FAULT, Bool)",
+    "power": "1",
+    "source": "Start faults not modelled yet (Phase 4)",
+    "status": "unverified"
+   },
+   "description": "Amber FAULT light for engine 2.",
+   "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/pedestal/engine/",
+   "docHeading": "FIRE and FAULT Light:",
+   "impl": "stored-only",
+   "controlPower": "unverified",
+   "systemEffects": "unverified",
+   "ecam": "Pending FWC port (Phase 2/4).",
+   "sounds": "Mechanical click.",
+   "interlocks": "none known",
+   "timing": "none",
+   "failureModes": [],
+   "normalPosition": {},
+   "effects": [],
+   "source": [],
+   "unverified": [
+    "controlPower",
+    "ecam",
+    "lights",
     "source",
     "systemEffects"
    ]

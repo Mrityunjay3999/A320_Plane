@@ -168,3 +168,13 @@ footer { padding: 8px 16px; font-size: 12px; color: var(--muted); background: va
 .split-ecam { position: sticky; top: 72px; }
 @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split-ecam { position: static; } }
 .loading.error { color: #ff9d9d; }
+
+.valve { fill: none; stroke: #13e25a; stroke-width: 3; } .valve-amber { fill: none; stroke: #ffa200; stroke-width: 3; }
+.line-white { fill: none; stroke: #f0f0f0; stroke-width: 2; } .line-amber { fill: none; stroke: #ffa200; stroke-width: 3; } .line-dash { fill: none; stroke: #f0f0f0; stroke-width: 2; stroke-dasharray: 8 6; }
+.srcbox-green { fill: none; stroke: #13e25a; stroke-width: 2; } .srcbox-amber { fill: none; stroke: #ffa200; stroke-width: 2; }
+.fill-green { fill: #13e25a; } .fill-amber { fill: #ffa200; }
+.n2-start { fill: #3a3d40; }
+
+.pedestal { display: grid; gap: 10px; margin-top: 12px; }
+.pedestal .panel { background: #3f464d; }
+.lift { font-size: 9px; color: var(--muted); } .lift.on { color: var(--lt-amber); }
