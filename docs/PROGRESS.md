@@ -2,7 +2,18 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
-Next: **Phase 6** — training engine.
+Next: **Phase 7**: scripted flight profiles, FWC flight phases, T.O/LDG memos.
+
+## Phase 6: Training engine — DONE (2026-11-28)
+
+- `packages/training`: Session engine validating steps against live sim state (variables, controls operated, FMGS state, trainee confirmation for reminders). Steps can share a group (any order inside it).
+- **Modes**: Guided (step text and glowing controls), Practice (no prompts; text hint after one deviation, highlight after two), Exam (no help, sim-time timer, critical error fails the run).
+- **Error detection**: order errors (a later step's control used early), wrong controls, critical errors per flow (wrong engine, fire pb without fire, RAT on the ground, IDG disconnect, gear up on the ground…), omissions (skip).
+- **Scoring**: steps completed % − 5 per order error − 3 per wrong control − 2 per hint (not in exam); a critical error caps at 40 (0 in exam); pass at 80 with no critical error. Time is sim time.
+- **Content** (trainer's own wording after general Airbus SOP structure; operator-variable steps marked ◇): 8 normal flows (exterior reminder, preliminary cockpit prep, cockpit prep + FMGS, before start, engine start, after start, taxi/before take-off, after landing/parking/securing), 9 checklists (BEFORE START … SECURING, each response verified against the aircraft), 4 failure drills (ENG 1 FIRE ground, GEN 1 FAULT, HYD G SYS LO PR, APU FIRE) with automatic setup (preset + failures).
+- **UI**: Training drawer (mode, list with best score, progress export/import/clear), sticky step banner (step, timer, Confirm/Skip/End, deviation warning), highlight pulse on the controls, debrief with score breakdown and timeline. Progress is stored in the browser (localStorage) and can be exported as JSON.
+- **Tests**: every one of the 21 flows/checklists/drills is completed by a generic solver that uses only the real controls against the real FBW sim and must score 100 with no deviations; drill setups must raise their ECAM alert; scoring/mode unit tests. Vitest 307 files / 734 tests; new E2E `tests/e2e/training.mjs` (10 checks).
+- Gaps: the drill steps are checked in a fixed order; ECAM "clear" actions (CLR) are not yet part of drill validation. Debrief has no replay of the session (the instructor snapshot replay exists separately).
 
 ## Phase 5: Glareshield, main panel, pedestal, PFD/ND, FMGS — DONE WITH GAPS
 

@@ -48,7 +48,18 @@ function write(c: ControlDef, io: Io, value: number): Result {
   return { ok: true };
 }
 
+/** Global listener for successful operations (training engine: wrong-control and order checks). */
+type OperateListener = (c: ControlDef, a: Action, io: Io) => void;
+let listener: OperateListener | null = null;
+export function setOperateListener(l: OperateListener | null) { listener = l; }
+
 export function operate(c: ControlDef, io: Io, a: Action): Result {
+  const r = operateInner(c, io, a);
+  if (r.ok && listener && a.type !== 'release' && !(a.type === 'guard' && !a.open)) listener(c, a, io);
+  return r;
+}
+
+function operateInner(c: ControlDef, io: Io, a: Action): Result {
   if (a.type === 'guard') {
     if (!c.guard) return { ok: false, reason: 'no guard' };
     io.set(guardVar(c), a.open ? 1 : 0);

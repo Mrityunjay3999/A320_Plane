@@ -6,6 +6,7 @@ import { OverheadView } from './components/OverheadView';
 import { EcamProvider, EcamView, Ewd, Sd, WarningPanel } from './components/Ecam';
 import { Clock, Isis, Nd, Pfd } from './components/Instruments';
 import { Mcdu } from './components/Mcdu';
+import { Debrief, TrainingBanner, TrainingDrawer, useTraining } from './components/Training';
 import { useReady } from './sim';
 import { setSound } from './sound';
 
@@ -24,6 +25,8 @@ function Shell() {
   const [zoom, setZoom] = useState(1);
   const [sound, setS] = useState(true);
   const explore = useExplore();
+  const training = useTraining();
+  const [train, setTrain] = useState(false);
   return (
     <div className="app">
       <header className="top">
@@ -33,9 +36,11 @@ function Shell() {
           <button className={explore.mode ? 'on' : ''} onClick={() => explore.setMode(!explore.mode)} aria-pressed={explore.mode} title="Explore mode: tap any control to learn about it">Explore</button>
           <label className="zoom">Zoom <input type="range" min={0.75} max={1.5} step={0.05} value={zoom} onChange={(e) => setZoom(+e.target.value)} aria-label="Zoom" /></label>
           <button onClick={() => { setSound(!sound); setS(!sound); }} aria-pressed={sound}>{sound ? 'Sound on' : 'Sound off'}</button>
-          <button className={instr ? 'on' : ''} onClick={() => setInstr(!instr)}>Instructor</button>
+          <button className={train ? 'on' : ''} onClick={() => { setTrain(!train); setInstr(false); }}>Training</button>
+          <button className={instr ? 'on' : ''} onClick={() => { setInstr(!instr); setTrain(false); }}>Instructor</button>
         </div>
       </header>
+      <TrainingBanner t={training} />
       <main style={{ zoom }}>
         {!ready && !error && <div className="loading">Loading FlyByWire systems…</div>}
         {error && <div className="loading error" role="alert">The simulator could not start: {error}</div>}
@@ -57,6 +62,8 @@ function Shell() {
         )}
       </main>
       {instr && <Instructor onClose={() => setInstr(false)} />}
+      {train && <TrainingDrawer t={training} onClose={() => setTrain(false)} />}
+      <Debrief t={training} />
       <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>
     </div>
   );
