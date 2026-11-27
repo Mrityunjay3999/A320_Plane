@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Flight Warning Computer: memo logic ported from FlyByWire PseudoFWC.ts
+// (fbw-a32nx/src/systems/systems-host/systems/FWC/PseudoFWC.ts @ a8682e49, GPL-3.0).
+// Each memo cites the FBW line of its definition. Inputs read from the sim.
+const FWC = 'fbw-a32nx/src/systems/systems-host/systems/FWC/PseudoFWC.ts';
+
+export type Get = (name: string) => number;
+
+export interface MemoLine { key: string; code: string; side: 'LEFT' | 'RIGHT'; source: string; status: 'verified' | 'unverified'; note?: string }
+
+/** Decode FBW ARINC 429 words: value or null when SSM is not normal operation. */
+const dv = new DataView(new ArrayBuffer(4));
+export function arinc(raw: number): { value: number; ssm: number } {
+  const lo = raw % 2 ** 32;
+  dv.setUint32(0, lo);
+  return { value: dv.getFloat32(0), ssm: Math.floor(raw / 2 ** 32) };
+}
+
+export interface FwcState {
+  flightPhase: number;
+  engineRunning: boolean;
+  alignTimeMin: number;
+  irInAlign: boolean;
+  irsInAlignMemo1: boolean;
+  irsInAlignMemo2: boolean;
+  powered: boolean;
+}
+
+/**
+ * Simplified FWC flight phase (ground part only until Phase 7):
+ * 1 = electrical power, engines stopped; 2 = first engine started.
+ * FBW computes this in FwsLegacyFlightPhases.ts from many inputs. UNVERIFIED simplification.
+ */
+export function computeState(get: Get): FwcState {
+  const engineRunning = get('ENGINE_STATE:1') === 1 || get('ENGINE_STATE:2') === 1;
+  const flightPhase = engineRunning ? 2 : 1;
+  // FBW: alignTime = minutes remaining encoded in the IR discrete word (PseudoFWC.ts ~3049).
+  // Trainer: derived from ADIRS_REMAINING_IR_ALIGNMENT_TIME (seconds) written by FBW Rust ADIRS.
+  const remaining = get('ADIRS_REMAINING_IR_ALIGNMENT_TIME');
+  const alignTimeMin = remaining > 0 ? Math.min(7, Math.ceil(remaining / 60)) : 0;
+  const irInAlign = [1, 2, 3].some((n) => get(`OVHD_ADIRS_IR_${n}_MODE_SELECTOR_KNOB`) === 1) && remaining > 0;
+  return {
+    flightPhase, engineRunning, alignTimeMin, irInAlign,
+    // PseudoFWC.ts ~3073: memo 1 when alignTime >= 4, memo 2 when 1..3 (phases 1-2)
+    irsInAlignMemo1: irInAlign && (flightPhase === 1 || flightPhase === 2) && alignTimeMin >= 4,
+    irsInAlignMemo2: irInAlign && (flightPhase === 1 || flightPhase === 2) && alignTimeMin >= 1 && alignTimeMin <= 3,
+    // FWC 1 is supplied by AC ESS in the aircraft; trainer gates memos on the E/WD supply.
+    powered: get('ELEC_AC_ESS_BUS_IS_POWERED') > 0.5,
+  };
+}
+
+const IR1_CODES: Record<number, string> = { 7: '000003001', 6: '000003004', 5: '000003007', 4: '000003010' };
+
+export function computeMemos(get: Get, s = computeState(get)): MemoLine[] {
+  const out: MemoLine[] = [];
+  const add = (key: string, code: string, side: 'LEFT' | 'RIGHT', line: number, status: MemoLine['status'] = 'verified', note?: string) =>
+    out.push({ key, code, side, source: `${FWC}:${line}`, status, note });
+
+  // ---- LEFT memos (inhibited by T.O / LDG memo, not yet implemented) ----
+  if (s.irsInAlignMemo1) {
+    // greenSteady when no engine running; amberSteady with an engine running (codes +2)
+    const base = IR1_CODES[s.alignTimeMin];
+    if (base) add('0000030', s.engineRunning ? String(+base + 2).padStart(9, '0') : base, 'LEFT', 7143);
+  }
+  if (s.irsInAlignMemo2) {
+    const t = s.alignTimeMin;
+    const code = t === 3 ? '000003101' : t === 2 ? '000003104' : '000003107';
+    add('0000031', s.engineRunning ? String(+code + 2).padStart(9, '0') : code, 'LEFT', 7185, 'unverified', 'IR IN ALIGN 1-3 MN code selection follows the >= 4 MN pattern');
+  }
+  if (get('CABIN SEATBELTS ALERT SWITCH') > 0.5) add('0000080', '000008001', 'LEFT', 7269);
+  // FBW reads L:A32NX_NO_SMOKING_MEMO (set by model XML). Trainer: switch ON (0). UNVERIFIED for AUTO.
+  if (get('XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION') === 0) add('0000090', '000009001', 'LEFT', 7278, 'unverified', 'NO_SMOKING_MEMO derived from switch ON; AUTO with gear down not modelled');
+
+  // ---- RIGHT memos ----
+  if (get('HYD_PTU_ON_ECAM_MEMO') > 0.5) add('0000160', '000016001', 'RIGHT', 7423);
+  if (get('RAT_STOW_POSITION') > 0.1) add('0000210', '000021001', 'RIGHT', 7432, 'unverified', 'RAT OUT from RAT stow position');
+  if (get('ELEC_EMER_GEN_POTENTIAL') > 100) add('0000310', '000031001', 'RIGHT', 7441, 'unverified', 'EMER GEN from emergency generator potential');
+  const eng1AI = get('BUTTON_OVHD_ANTI_ICE_ENG_1_POSITION') > 0.5;
+  const eng2AI = get('BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION') > 0.5;
+  if (eng1AI || eng2AI) add('0000260', '000026001', 'RIGHT', 7512, 'unverified', 'FBW reads MSFS ENG ANTI ICE:n; trainer reads the pb position');
+  if (get('PNEU_WING_ANTI_ICE_SYSTEM_SELECTED') > 0.5) add('0000270', '000027001', 'RIGHT', 7525);
+  const apuAvail = get('OVHD_APU_START_PB_IS_AVAILABLE') > 0.5;
+  const apuBleed = get('APU_BLEED_AIR_VALVE_OPEN') > 0.5;
+  if (apuAvail && !apuBleed) add('0000170', '000017001', 'RIGHT', 7547);
+  if (apuAvail && apuBleed) add('0000180', '000018001', 'RIGHT', 7560);
+  // FBW: landing light animation >= 30 %. Trainer: switch not in RETRACT (no light animation). UNVERIFIED timing.
+  const ldg = (v: number) => get(v === 2 ? 'LIGHTING_LANDING_2' : 'LIGHTING_LANDING_3') < 2;
+  if (ldg(2) || ldg(3)) add('0000190', '000019001', 'RIGHT', 7573, 'unverified', 'Extended as soon as the switch leaves RETRACT');
+  if (get('BRAKE_FAN_BTN_PRESSED') > 0.5) add('0000220', '000022001', 'RIGHT', 7587);
+  return s.powered ? out : [];
+}

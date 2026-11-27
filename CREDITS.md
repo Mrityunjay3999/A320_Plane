@@ -13,4 +13,6 @@ Not affiliated with or endorsed by Airbus or FlyByWire Simulations.
 
 FBW model-behaviour XML (`fbw-a32nx/src/behavior/src/*.xml` and `A320_NEO_INTERIOR.xml`, GPL-3.0) is parsed by `tools/xml-lights.py` into `data/fbw-xml-*.json`; light condition and light power expressions are evaluated verbatim. No MSFS 3D models, textures or other assets are used.
 
+ECAM: E/WD message text is extracted from `fbw-a32nx/src/systems/shared/src/EwdMessages.ts` into `data/ecam-messages.json`; memo conditions and SD page selection are ported from `PseudoFWC.ts` and `DmcSdPageLogic.ts` into `packages/ecam` (GPL-3.0, with line references). Display drawings are original.
+
 FlyByWire copyright headers in vendored and copied files are preserved.

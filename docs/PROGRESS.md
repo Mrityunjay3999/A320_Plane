@@ -1,5 +1,22 @@
 # Progress
 
+Next: **Phase 3** — bleed, packs, fuel, hydraulics, FADEC engine start, SD ENG/BLEED/FUEL/HYD/COND/PRESS pages.
+
+## Phase 2: Electrical + APU + lighting, ECAM memos, SD ELEC/APU, ECP — DONE (2026-11-27)
+
+Acceptance (SPEC section 11): cold & dark to APU running with correct memos and SD pages; ANN LT TEST works. **Met** (unit tests `tests/ecam.spec.ts`, E2E 21/21).
+
+What works:
+- **E/WD** (powered by AC ESS, as FBW `EWD.tsx`): memo area left/right with FBW message text and colours (`data/ecam-messages.json`, 531 messages extracted from FBW `EwdMessages.ts` by `tools/extract-ecam.ts`), FOB. Engine indications show amber XX until FADEC (Phase 3).
+- **Memos ported from FBW `PseudoFWC.ts`** (`packages/ecam/src/fwc.ts`, each with its FBW line): IR IN ALIGN x MN (green, amber with an engine running), SEAT BELTS, NO SMOKING, HYD PTU, RAT OUT, EMER GEN, ENG A.ICE, WING A.ICE, APU AVAIL, APU BLEED, LDG LT, BRAKE FAN.
+- **SD** (powered by AC 2, as FBW `SD/index.tsx`): automatic page calling ported from FBW `DmcSdPageLogic.ts` (ENG with ENG MODE SEL, APU with MASTER ON until N > 95 % confirmed, DOOR in phase 1, WHEEL in phase 2…), manual selection from the ECP, STATUS page (NORMAL). Pages: **ELEC** (all buses, BAT/TR/ESS TR/GEN/APU GEN/EXT PWR values, contactor flow lines, IDG temps, GALLEY SHED), **APU** (AVAIL, APU GEN, bleed pressure, N and EGT gauges, FLAP OPEN, LOW FUEL PRESS), **DOOR/OXY** (simplified), bottom permanent data (TAT, SAT, UTC, GW).
+- **ECAM control panel**: page keys with lit indicator, ALL (cycles pages), STS, RCL, CLR, EMER CANC, T.O CONFIG.
+- **Views**: Overhead + ECAM split (default), Overhead, ECAM.
+- Fixes found while doing this: zone temperature selectors are in °C in FBW (18–30, seeded 24); LDG ELEV AUTO = −4000 as FBW; cold & dark APU BLEED OFF (FBW seeds it ON).
+- Hosted build: published as a private claude.ai page; GitHub Pages workflow (`.github/workflows/pages.yml`) ready for when a repository is connected.
+
+Not exact yet (documented in UNVERIFIED.md): FWC flight phase simplified to 1/2 on the ground; IR IN ALIGN 1–3 MN code choice; NO SMOKING memo only for switch ON; LDG LT memo without light extension delay; ECP T.O CONFIG / CLR / RCL / EMER CANC have no alerts to act on until the FWC warning port (Phase 4); DOOR page door states fixed closed; engine part of the E/WD waits for FADEC (Phase 3).
+
 ## Phase 1: Skeleton, primitives, overhead forward panel, behaviour specs — DONE (2026-11-27)
 
 Acceptance (SPEC section 11): 100 % of section 4.1 controls present and clickable, extract script reports 0 missing, every 4.1 control has a behaviour spec. **Met.**
@@ -34,7 +51,7 @@ Not yet functional (stored only, documented per control): EVAC, RCDR, OXYGEN, CA
 | Failures injectable | 88/104 FBW failures |
 | ECAM E/WD messages | 0/585 (Phase 2/4) |
 
-Next: Phase 2 — electrical + APU + lighting fully wired, ECAM E/WD memos, SD ELEC/APU pages, ECP.
+
 
 ## Phase 0: Feasibility spike — DONE (2026-11-27)
 

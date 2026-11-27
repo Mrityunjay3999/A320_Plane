@@ -3,19 +3,21 @@ import { useState } from 'react';
 import { ExploreProvider, useExplore } from './components/Explore';
 import { Instructor } from './components/Instructor';
 import { OverheadView } from './components/OverheadView';
+import { EcamProvider, EcamView } from './components/Ecam';
 import { useReady } from './sim';
 import { setSound } from './sound';
 
 const VIEWS = [
+  { id: 'split', label: 'Overhead + ECAM' },
   { id: 'ovhd', label: 'Overhead' },
+  { id: 'ecam', label: 'ECAM' },
   { id: 'glare', label: 'Glareshield + Main', phase: 5 },
   { id: 'ped', label: 'Pedestal', phase: 5 },
-  { id: 'ecam', label: 'ECAM', phase: 2 },
 ] as const;
 
 function Shell() {
-  const ready = useReady();
-  const [view, setView] = useState<(typeof VIEWS)[number]['id']>('ovhd');
+  const { ready, error } = useReady();
+  const [view, setView] = useState<(typeof VIEWS)[number]['id']>('split');
   const [instr, setInstr] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [sound, setS] = useState(true);
@@ -33,9 +35,12 @@ function Shell() {
         </div>
       </header>
       <main style={{ zoom }}>
-        {!ready && <div className="loading">Loading FlyByWire systems…</div>}
+        {!ready && !error && <div className="loading">Loading FlyByWire systems…</div>}
+        {error && <div className="loading error" role="alert">The simulator could not start: {error}</div>}
+        {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
-        {ready && view !== 'ovhd' && <div className="placeholder">This view is built in Phase {VIEWS.find((v) => v.id === view && 'phase' in v)?.['phase' as never]}. See docs/PROGRESS.md.</div>}
+        {ready && view === 'ecam' && <EcamView />}
+        {ready && (view === 'glare' || view === 'ped') && <div className="placeholder">This view is built in Phase 5. See docs/PROGRESS.md.</div>}
       </main>
       {instr && <Instructor onClose={() => setInstr(false)} />}
       <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>
@@ -44,5 +49,5 @@ function Shell() {
 }
 
 export function App() {
-  return <ExploreProvider><Shell /></ExploreProvider>;
+  return <ExploreProvider><EcamProvider><Shell /></EcamProvider></ExploreProvider>;
 }

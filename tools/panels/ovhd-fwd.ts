@@ -378,8 +378,8 @@ const elec: Spec[] = [
 
 // ---------------------------------------------------------------- AIR COND
 const tempKnob = (id: string, label: string, v: string, heading: string): Spec => ({
-  id, label, kind: 'knob', simVar: v, positions: pos(['COLD', 0], ['NORM', 150], ['HOT', 300]), initial: 150,
-  description: `Zone temperature selector (about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT).`,
+  id, label, kind: 'knob', simVar: v, positions: pos(['COLD 18', 18], ['20', 20], ['22', 22], ['24', 24], ['26', 26], ['28', 28], ['HOT 30', 30]),
+  description: `Zone temperature selector: about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT. FBW reads the selected temperature in °C.`,
   doc: 'ovhd/ac', heading, impl: 'fbw-rust', normal: { all: "12 o'clock" }, source: [`${RS}/air_conditioning.rs`],
 });
 const aircond: Spec[] = [
@@ -431,7 +431,7 @@ const press: Spec[] = [
     description: 'Spring-loaded toggle that drives the outflow valve when MODE SEL is MAN: UP opens it (cabin climbs), DN closes it (cabin descends).', doc: 'ovhd/cab-press', heading: 'MAN V/S CTL', impl: 'fbw-rust', interlocks: 'Only effective with MODE SEL in MAN.', source: [`${CS}/air_conditioning/cabin_pressure_controller.rs (0 open, 1 none, 2 closed)`] },
   pb({ id: 'press.modesel', label: 'MODE SEL', on: 'AUTO', off: 'MAN', simVar: 'OVHD_PRESS_MODE_SEL_PB_IS_AUTO', xml: { node: 'PUSH_OVHD_CABINPRESS_MODESEL' }, upper: { text: 'FAULT', color: 'amber' }, lower: { text: 'MAN', color: 'white' },
     description: 'AUTO: pressurisation fully automatic (one of two controllers active). MAN: the MAN V/S CTL switch drives the outflow valve. FAULT: both automatic systems failed.', doc: 'ovhd/cab-press', heading: 'MODE SEL', impl: 'fbw-rust', failureModes: [21015, 21016], normal: { all: 'AUTO' }, source: [`${CS}/air_conditioning/cabin_pressure_controller.rs`] }),
-  { id: 'press.ldgelev', label: 'LDG ELEV', kind: 'knob', simVar: 'OVHD_PRESS_LDG_ELEV_KNOB', positions: pos(['AUTO', -3000], ['-2', -2000], ['0', 0], ['2', 2000], ['4', 4000], ['6', 6000], ['8', 8000], ['10', 10000], ['12', 12000], ['14', 14000]), initial: -3000,
+  { id: 'press.ldgelev', label: 'LDG ELEV', kind: 'knob', simVar: 'OVHD_PRESS_LDG_ELEV_KNOB', positions: pos(['AUTO', -4000], ['-2', -2000], ['0', 0], ['2', 2000], ['4', 4000], ['6', 6000], ['8', 8000], ['10', 10000], ['12', 12000], ['14', 14000]),
     description: 'AUTO: landing elevation comes from the FMGS. Out of AUTO the selected elevation (−2000 to 14 000 ft) is used for cabin pressure scheduling.', doc: 'ovhd/cab-press', heading: 'LDG ELEV sel', impl: 'fbw-rust', normal: { all: 'AUTO' },
     source: [`${RS}/air_conditioning.rs (ldg_elev_is_auto: value < -2100)`] },
   { id: 'press.ditching', label: 'DITCHING', kind: 'guardedPb', simVar: 'OVHD_PRESS_DITCHING_PB_IS_ON', positions: pos(['OFF', 0], ['ON', 1]), guard: 'local', xml: { node: 'PUSH_OVHD_CABINPRESS_DITCHING' },

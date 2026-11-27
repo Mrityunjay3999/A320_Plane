@@ -1,0 +1,2306 @@
+{
+ "source": "fbw-a32nx/src/systems/shared/src/EwdMessages.ts",
+ "messages": {
+  "213122101": {
+   "text": " EXCESS CAB ALT",
+   "group": "CAB PR$1",
+   "line": 142
+  },
+  "213122102": {
+   "text": "\u001b<5m -CREW OXY MASKS.....USE",
+   "line": 143
+  },
+  "213122103": {
+   "text": "\u001b<5m -SIGNS...............ON",
+   "line": 144
+  },
+  "213122104": {
+   "text": "\u001b<7m     .\u001b4mEMER DESCENT\u001bm:",
+   "line": 145
+  },
+  "213122105": {
+   "text": "\u001b<5m -DESCENT.......INITIATE",
+   "line": 146
+  },
+  "213122106": {
+   "text": "\u001b<5m -THR LEVERS........IDLE",
+   "line": 147
+  },
+  "213122107": {
+   "text": "\u001b<5m -SPD BRK...........FULL",
+   "line": 148
+  },
+  "213122108": {
+   "text": "\u001b<5m SPD.....MAX/APPROPRIATE",
+   "line": 149
+  },
+  "213122109": {
+   "text": "\u001b<5m -ENG MODE SEL.......IGN",
+   "line": 150
+  },
+  "213122110": {
+   "text": "\u001b<5m -ATC.............NOTIFY",
+   "line": 151
+  },
+  "213122111": {
+   "text": "\u001b<5m -CABIN CREW......ADVISE",
+   "line": 152
+  },
+  "213122112": {
+   "text": "\u001b<5m -EMER DES (PA).ANNOUNCE",
+   "line": 153
+  },
+  "213122113": {
+   "text": "\u001b<5m -XPDR 7700.....CONSIDER",
+   "line": 154
+  },
+  "213122114": {
+   "text": "\u001b<5m MAX FL.....100/MEA-MORA",
+   "line": 155
+  },
+  "213122115": {
+   "text": "\u001b<7m  .IF CAB ALT>14000FT:",
+   "line": 156
+  },
+  "213122116": {
+   "text": "\u001b<5m -PAX OXY MASKS...MAN ON",
+   "line": 157
+  },
+  "213122201": {
+   "text": " SYS 1 FAULT",
+   "group": "CAB PR$4",
+   "line": 489
+  },
+  "213122301": {
+   "text": " SYS 2 FAULT",
+   "group": "CAB PR$4",
+   "line": 490
+  },
+  "213122401": {
+   "text": " SYS 1+2 FAULT",
+   "group": "CAB PR$3",
+   "line": 437
+  },
+  "213122402": {
+   "text": "\u001b<5m -MODE SEL...........MAN",
+   "line": 438
+  },
+  "213122403": {
+   "text": "\u001b<5m -MAN V/S CTL....AS RQRD",
+   "line": 439
+  },
+  "213123101": {
+   "text": " LO DIFF PR",
+   "group": "CAB PR$3",
+   "line": 455
+  },
+  "213123102": {
+   "text": "\u001b<5m -EXPECT HI CAB RATE",
+   "line": 456
+  },
+  "213123103": {
+   "text": "\u001b<5m -A/C V/S.........REDUCE",
+   "line": 457
+  },
+  "213123201": {
+   "text": " OFV NOT OPEN",
+   "group": "CAB PR$3",
+   "line": 440
+  },
+  "213123202": {
+   "text": "\u001b<5m -MODE SEL...........MAN",
+   "line": 441
+  },
+  "213123203": {
+   "text": "\u001b<5m -MAN V/S CTL....FULL UP",
+   "line": 442
+  },
+  "213123204": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL:",
+   "line": 443
+  },
+  "213123205": {
+   "text": "\u001b<5m -PACK 1.............OFF",
+   "line": 444
+  },
+  "213123206": {
+   "text": "\u001b<5m -PACK 2.............OFF",
+   "line": 445
+  },
+  "213123301": {
+   "text": " SAFETY VALVE OPEN",
+   "group": "CAB PR$3",
+   "line": 446
+  },
+  "213123302": {
+   "text": "\u001b<7m .IF DIFF PR BELOW 0 PSI:",
+   "line": 447
+  },
+  "213123303": {
+   "text": "\u001b<5m -EXPECT HI CAB RATE",
+   "line": 448
+  },
+  "213123304": {
+   "text": "\u001b<5m -A/C V/S.........REDUCE",
+   "line": 449
+  },
+  "213123305": {
+   "text": "\u001b<7m .IF DIFF PR ABV 8 PSI:",
+   "line": 450
+  },
+  "213123306": {
+   "text": "\u001b<5m -MODE SEL...........MAN",
+   "line": 451
+  },
+  "213123307": {
+   "text": "\u001b<5m -MAN V/S CTL....AS RQRD",
+   "line": 452
+  },
+  "213123308": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL:",
+   "line": 453
+  },
+  "213123309": {
+   "text": "\u001b<5m -A/C FL..........REDUCE",
+   "line": 454
+  },
+  "213123501": {
+   "text": " EXCES RESIDUAL PR",
+   "group": "CAB PR$2",
+   "line": 180
+  },
+  "213123502": {
+   "text": "\u001b<5m -PACK 1.............OFF",
+   "line": 181
+  },
+  "213123503": {
+   "text": "\u001b<5m -PACK 2.............OFF",
+   "line": 182
+  },
+  "213123504": {
+   "text": "\u001b<5m -CABIN CREW.......ALERT",
+   "line": 183
+  },
+  "216120201": {
+   "text": " PACK 1 FAULT",
+   "group": "AIR$4",
+   "line": 412
+  },
+  "216120202": {
+   "text": "\u001b<5m -PACK 1.............OFF",
+   "line": 413
+  },
+  "216120301": {
+   "text": " PACK 2 FAULT",
+   "group": "AIR$4",
+   "line": 414
+  },
+  "216120302": {
+   "text": "\u001b<5m -PACK 2.............OFF",
+   "line": 415
+  },
+  "216120601": {
+   "text": " PACK 1+2 FAULT",
+   "group": "AIR$4",
+   "line": 404
+  },
+  "216120602": {
+   "text": "\u001b<5m -PACK 1.............OFF",
+   "line": 405
+  },
+  "216120603": {
+   "text": "\u001b<5m -PACK 2.............OFF",
+   "line": 406
+  },
+  "216120604": {
+   "text": "\u001b<5m -DES TO FL 100/MEA-MORA",
+   "line": 407
+  },
+  "216120605": {
+   "text": "\u001b<7m  .WHEN DIFF PR <1 PSI",
+   "line": 408
+  },
+  "216120606": {
+   "text": "\u001b<7m   AND FL BELOW 100:",
+   "line": 409
+  },
+  "216120607": {
+   "text": "\u001b<5m -RAM AIR.............ON",
+   "line": 410
+  },
+  "216120608": {
+   "text": "\u001b<5m MAX FL.....100/MEA-MORA",
+   "line": 411
+  },
+  "216120701": {
+   "text": " PACK 1 OFF",
+   "group": "AIR$4",
+   "line": 416
+  },
+  "216120801": {
+   "text": " PACK 2 OFF",
+   "group": "AIR$4",
+   "line": 417
+  },
+  "216129101": {
+   "text": " COND CTL 1-A FAULT",
+   "group": "AIR$7",
+   "line": 478
+  },
+  "216129401": {
+   "text": " COND CTL 2-A FAULT",
+   "group": "AIR$7",
+   "line": 480
+  },
+  "216129701": {
+   "text": " COND CTL 1-B FAULT",
+   "group": "AIR$7",
+   "line": 479
+  },
+  "216129801": {
+   "text": " COND CTL 2-B FAULT",
+   "group": "AIR$7",
+   "line": 481
+  },
+  "216321001": {
+   "text": " CKPT DUCT OVHT",
+   "group": "COND$2",
+   "line": 418
+  },
+  "216321002": {
+   "text": "\u001b<7m  .WHEN DUCT TEMP<70 DEG C:",
+   "line": 419
+  },
+  "216321003": {
+   "text": "\u001b<7m  .WHEN DUCT TEMP<158 DEG F:",
+   "line": 420
+  },
+  "216321004": {
+   "text": "\u001b<5m -HOT AIR....OFF THEN ON",
+   "line": 421
+  },
+  "216321101": {
+   "text": " FWD CAB DUCT OVHT",
+   "group": "COND$2",
+   "line": 422
+  },
+  "216321102": {
+   "text": "\u001b<7m  .WHEN DUCT TEMP<70 DEG C:",
+   "line": 423
+  },
+  "216321103": {
+   "text": "\u001b<7m  .WHEN DUCT TEMP<158 DEG F:",
+   "line": 424
+  },
+  "216321104": {
+   "text": "\u001b<5m -HOT AIR....OFF THEN ON",
+   "line": 425
+  },
+  "216321201": {
+   "text": " AFT CAB DUCT OVHT",
+   "group": "COND$2",
+   "line": 426
+  },
+  "216321202": {
+   "text": "\u001b<7m  .WHEN DUCT TEMP<70 DEG C:",
+   "line": 427
+  },
+  "216321203": {
+   "text": "\u001b<7m  .WHEN DUCT TEMP<158 DEG F:",
+   "line": 428
+  },
+  "216321204": {
+   "text": "\u001b<5m -HOT AIR....OFF THEN ON",
+   "line": 429
+  },
+  "216321801": {
+   "text": " L+R CAB FAN FAULT",
+   "group": "COND$2",
+   "line": 435
+  },
+  "216321802": {
+   "text": "\u001b<5m -PACK FLOW...........HI",
+   "line": 436
+  },
+  "216326001": {
+   "text": "",
+   "group": "COND$4",
+   "line": 482
+  },
+  "216326002": {
+   "text": "\u001b<4mLAV+GALLEY FAN FAULT",
+   "line": 483
+  },
+  "216329001": {
+   "text": " HOT AIR FAULT",
+   "group": "COND$2",
+   "line": 430
+  },
+  "216329002": {
+   "text": "\u001b<5m -HOT AIR............OFF",
+   "line": 431
+  },
+  "216329003": {
+   "text": "\u001b<7m  .IF HOT AIR STILL OPEN:",
+   "line": 432
+  },
+  "216329004": {
+   "text": "\u001b<5m -PACK 1.............OFF",
+   "line": 433
+  },
+  "216329005": {
+   "text": "\u001b<5m -PACK 2.............OFF",
+   "line": 434
+  },
+  "216330501": {
+   "text": " TRIM AIR SYS FAULT",
+   "group": "COND$4",
+   "line": 484
+  },
+  "216330502": {
+   "text": "\u001b<4m -CPKT TRIM VALVE",
+   "line": 485
+  },
+  "216330503": {
+   "text": "\u001b<4m -FWD CAB TRIM VALVE",
+   "line": 486
+  },
+  "216330504": {
+   "text": "\u001b<4m -AFT CAB TRIM VALVE",
+   "line": 487
+  },
+  "216330505": {
+   "text": "\u001b<4m -TRIM AIR HI PR",
+   "line": 488
+  },
+  "220000501": {
+   "text": " AP OFF",
+   "group": "AUTO FLT$1",
+   "line": 66
+  },
+  "220001501": {
+   "text": "\u001b<2mAP OFF",
+   "line": 560
+  },
+  "220002101": {
+   "text": "\u001b<4mA/THR OFF",
+   "line": 561
+  },
+  "220002201": {
+   "text": " A/THR OFF",
+   "group": "AUTO FLT$2",
+   "line": 320
+  },
+  "220002202": {
+   "text": "\u001b<5m -THR LEVERS........MOVE",
+   "line": 321
+  },
+  "220002401": {
+   "text": " A/THR LIMITED",
+   "group": "AUTO FLT$2",
+   "line": 322
+  },
+  "220002402": {
+   "text": "\u001b<5m -THR LEVERS........MOVE",
+   "line": 323
+  },
+  "220019501": {
+   "text": " FAC 2 FAULT",
+   "group": "AUTO FLT$3",
+   "line": 335
+  },
+  "220019502": {
+   "text": "\u001b<5m -FAC 2......OFF THEN ON",
+   "line": 336
+  },
+  "220019503": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 337
+  },
+  "220019504": {
+   "text": "\u001b<5m -FAC 2..............OFF",
+   "line": 338
+  },
+  "220020001": {
+   "text": " FAC 1 FAULT",
+   "group": "AUTO FLT$3",
+   "line": 331
+  },
+  "220020002": {
+   "text": "\u001b<5m -FAC 1......OFF THEN ON",
+   "line": 332
+  },
+  "220020003": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 333
+  },
+  "220020004": {
+   "text": "\u001b<5m -FAC 1..............OFF",
+   "line": 334
+  },
+  "220020201": {
+   "text": " FCU 1+2 FAULT",
+   "group": "AUTO FLT$3",
+   "line": 339
+  },
+  "220020202": {
+   "text": "\u001b<5m -PFD BARO REF: STD ONLY",
+   "line": 340
+  },
+  "220020501": {
+   "text": " FAC 1+2 FAULT",
+   "group": "AUTO FLT$3",
+   "line": 324
+  },
+  "220020502": {
+   "text": "\u001b<5mRUD WITH CARE ABV 140 KT",
+   "line": 325
+  },
+  "220020503": {
+   "text": "\u001b<5m -FAC 1......OFF THEN ON",
+   "line": 326
+  },
+  "220020504": {
+   "text": "\u001b<5m -FAC 2......OFF THEN ON",
+   "line": 327
+  },
+  "220020505": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 328
+  },
+  "220020506": {
+   "text": "\u001b<5m -FAC 1..............OFF",
+   "line": 329
+  },
+  "220020507": {
+   "text": "\u001b<5m -FAC 2..............OFF",
+   "line": 330
+  },
+  "220021001": {
+   "text": " FCU 1 FAULT",
+   "group": "AUTO FLT$4",
+   "line": 471
+  },
+  "220021002": {
+   "text": "\u001b<5m -BARO REF.........CHECK",
+   "line": 472
+  },
+  "220021501": {
+   "text": " FCU 2 FAULT",
+   "group": "AUTO FLT$4",
+   "line": 473
+  },
+  "220021502": {
+   "text": "\u001b<5m -BARO REF.........CHECK",
+   "line": 474
+  },
+  "221070001": {
+   "text": " SPEEDS TOO LOW",
+   "group": "T.O$2",
+   "line": 341
+  },
+  "221070002": {
+   "text": "\u001b<5m -TOW AND T.O DATA.CHECK",
+   "line": 342
+  },
+  "221071001": {
+   "text": " V1/VR/V2 DISAGREE",
+   "group": "T.O$2",
+   "line": 343
+  },
+  "221072001": {
+   "text": " SPEEDS NOT INSERTED",
+   "group": "T.O$2",
+   "line": 344
+  },
+  "240000101": {
+   "text": " GEN 1 FAULT",
+   "group": "ELEC$3",
+   "line": 218
+  },
+  "240000102": {
+   "text": "\u001b<5m -GEN 1......OFF THEN ON",
+   "line": 219
+  },
+  "240000103": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL:",
+   "line": 220
+  },
+  "240000104": {
+   "text": "\u001b<5m -GEN 1..............OFF",
+   "line": 221
+  },
+  "240000201": {
+   "text": " GEN 2 FAULT",
+   "group": "ELEC$3",
+   "line": 222
+  },
+  "240000202": {
+   "text": "\u001b<5m -GEN 2......OFF THEN ON",
+   "line": 223
+  },
+  "240000203": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL:",
+   "line": 224
+  },
+  "240000204": {
+   "text": "\u001b<5m -GEN 2..............OFF",
+   "line": 225
+  },
+  "240000401": {
+   "text": " APU GEN FAULT",
+   "group": "ELEC$3",
+   "line": 226
+  },
+  "240000402": {
+   "text": "\u001b<5m -APU GEN....OFF THEN ON",
+   "line": 227
+  },
+  "240000403": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL:",
+   "line": 228
+  },
+  "240000404": {
+   "text": "\u001b<5m -APU GEN............OFF",
+   "line": 229
+  },
+  "240003102": {
+   "text": "\u001b<5m MIN RAT SPEED.....140KT",
+   "line": 185
+  },
+  "240003103": {
+   "text": "\u001b<5m -GEN 1+2....OFF THEN ON",
+   "line": 186
+  },
+  "240003104": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 187
+  },
+  "240003105": {
+   "text": "\u001b<5m -BUS TIE............OFF",
+   "line": 188
+  },
+  "240003106": {
+   "text": "\u001b<5m -GEN 1+2....OFF THEN ON",
+   "line": 189
+  },
+  "240003107": {
+   "text": "\u001b<5m -EMER ELEC PWR...MAN ON",
+   "line": 190
+  },
+  "240003108": {
+   "text": "\u001b<5m -ENG MODE SEL.......IGN",
+   "line": 191
+  },
+  "240003109": {
+   "text": "\u001b<5m -VHF1/ATC1..........USE",
+   "line": 192
+  },
+  "240003110": {
+   "text": "\u001b<5m FUEL GRVTY FEED",
+   "line": 193
+  },
+  "240003111": {
+   "text": "\u001b<5m PROC:GRVTY FUEL FEEDING",
+   "line": 194
+  },
+  "240003112": {
+   "text": "\u001b<5m -FAC 1......OFF THEN ON",
+   "line": 195
+  },
+  "240003113": {
+   "text": "\u001b<5m -BUS TIE...........AUTO",
+   "line": 196
+  },
+  "240003114": {
+   "text": "\u001b<5m -APU (IF AVAIL)...START",
+   "line": 197
+  },
+  "240003115": {
+   "text": "\u001b<5m -BLOWER + EXTRACT..OVRD",
+   "line": 198
+  },
+  "240003116": {
+   "text": "\u001b<5m FUEL CONSUMPT INCRSD",
+   "line": 199
+  },
+  "240003117": {
+   "text": "\u001b<5m FMS PRED UNRELIABLE",
+   "line": 200
+  },
+  "240006001": {
+   "text": " GEN 1 OFF",
+   "group": "ELEC$3",
+   "line": 230
+  },
+  "240007001": {
+   "text": " GEN 2 OFF",
+   "group": "ELEC$3",
+   "line": 231
+  },
+  "240040001": {
+   "text": " IDG 1 DISCONNECTED",
+   "group": "ELEC$3",
+   "line": 216
+  },
+  "240040501": {
+   "text": " IDG 2 DISCONNECTED",
+   "group": "ELEC$3",
+   "line": 217
+  },
+  "240060001": {
+   "text": " BAT 1 OFF",
+   "group": "ELEC$4",
+   "line": 464
+  },
+  "240061001": {
+   "text": " BAT 2 OFF",
+   "group": "ELEC$4",
+   "line": 465
+  },
+  "240062001": {
+   "text": " EMER GEN 1 LINE OFF",
+   "group": "ELEC$4",
+   "line": 466
+  },
+  "260001001": {
+   "text": "",
+   "group": "ENG 1 FIRE$1",
+   "line": 92
+  },
+  "260001002": {
+   "text": "\u001b<5m -THR LEVER 1.......IDLE",
+   "line": 93
+  },
+  "260001003": {
+   "text": "\u001b<5m -THR LEVERS........IDLE",
+   "line": 94
+  },
+  "260001004": {
+   "text": "\u001b<7m  .WHEN A/C IS STOPPED:",
+   "line": 95
+  },
+  "260001005": {
+   "text": "\u001b<5m -PARKING BRK.........ON",
+   "line": 96
+  },
+  "260001006": {
+   "text": "\u001b<5m -ATC.............NOTIFY",
+   "line": 97
+  },
+  "260001007": {
+   "text": "\u001b<5m -CABIN CREW.......ALERT",
+   "line": 98
+  },
+  "260001008": {
+   "text": "\u001b<5m -ENG MASTER 1.......OFF",
+   "line": 99
+  },
+  "260001009": {
+   "text": "\u001b<5m -ENG 1 FIRE P/B....PUSH",
+   "line": 100
+  },
+  "260001010": {
+   "text": "\u001b<7m -AGENT1 AFTER 10S.DISCH",
+   "line": 101
+  },
+  "260001011": {
+   "text": "\u001b<5m -AGENT 1..........DISCH",
+   "line": 102
+  },
+  "260001012": {
+   "text": "\u001b<5m -AGENT 1..........DISCH",
+   "line": 103
+  },
+  "260001013": {
+   "text": "\u001b<5m -AGENT 2..........DISCH",
+   "line": 104
+  },
+  "260001014": {
+   "text": "\u001b<5m -EMER EVAC PROC...APPLY",
+   "line": 105
+  },
+  "260001015": {
+   "text": "\u001b<5m -ATC.............NOTIFY",
+   "line": 106
+  },
+  "260001016": {
+   "text": "\u001b<7m  .IF FIRE AFTER 30S:",
+   "line": 107
+  },
+  "260001017": {
+   "text": "\u001b<5m -AGENT 2..........DISCH",
+   "line": 108
+  },
+  "260002001": {
+   "text": "",
+   "group": "ENG 2 FIRE$1",
+   "line": 109
+  },
+  "260002002": {
+   "text": "\u001b<5m -THR LEVER 2.......IDLE",
+   "line": 110
+  },
+  "260002003": {
+   "text": "\u001b<5m -THR LEVERS........IDLE",
+   "line": 111
+  },
+  "260002004": {
+   "text": "\u001b<7m  .WHEN A/C IS STOPPED:",
+   "line": 112
+  },
+  "260002005": {
+   "text": "\u001b<5m -PARKING BRK.........ON",
+   "line": 113
+  },
+  "260002006": {
+   "text": "\u001b<5m -ATC.............NOTIFY",
+   "line": 114
+  },
+  "260002007": {
+   "text": "\u001b<5m -CABIN CREW.......ALERT",
+   "line": 115
+  },
+  "260002008": {
+   "text": "\u001b<5m -ENG MASTER 2.......OFF",
+   "line": 116
+  },
+  "260002009": {
+   "text": "\u001b<5m -ENG 2 FIRE P/B....PUSH",
+   "line": 117
+  },
+  "260002010": {
+   "text": "\u001b<5m -AGENT1 AFTER 10S.DISCH",
+   "line": 118
+  },
+  "260002011": {
+   "text": "\u001b<5m -AGENT 1..........DISCH",
+   "line": 119
+  },
+  "260002012": {
+   "text": "\u001b<5m -AGENT 1..........DISCH",
+   "line": 120
+  },
+  "260002013": {
+   "text": "\u001b<5m -AGENT 2..........DISCH",
+   "line": 121
+  },
+  "260002014": {
+   "text": "\u001b<5m -EMER EVAC PROC...APPLY",
+   "line": 122
+  },
+  "260002015": {
+   "text": "\u001b<5m -ATC.............NOTIFY",
+   "line": 123
+  },
+  "260002016": {
+   "text": "\u001b<7m  .IF FIRE AFTER 30S:",
+   "line": 124
+  },
+  "260002017": {
+   "text": "\u001b<5m -AGENT 2..........DISCH",
+   "line": 125
+  },
+  "260003001": {
+   "text": "",
+   "group": "APU FIRE$1",
+   "line": 126
+  },
+  "260003002": {
+   "text": "\u001b<5m -APU FIRE P/B......PUSH",
+   "line": 127
+  },
+  "260003003": {
+   "text": "\u001b<5m -AGENT AFTER 10S..DISCH",
+   "line": 128
+  },
+  "260003004": {
+   "text": "\u001b<5m -AGENT............DISCH",
+   "line": 129
+  },
+  "260003005": {
+   "text": "\u001b<5m -MASTER SW..........OFF",
+   "line": 130
+  },
+  "260015001": {
+   "text": " FWD CARGO SMOKE",
+   "group": "SMOKE$2",
+   "line": 171
+  },
+  "260015002": {
+   "text": "\u001b<5m -FWD ISOL VALVE.....OFF",
+   "line": 172
+  },
+  "260015003": {
+   "text": "\u001b<5m -CAB FANS...........OFF",
+   "line": 173
+  },
+  "260015004": {
+   "text": "\u001b<7m  .IF FWD CARG CLOSED:",
+   "line": 174
+  },
+  "260015005": {
+   "text": "\u001b<5m -AGENT............DISCH",
+   "line": 175
+  },
+  "260015006": {
+   "text": "\u001b<7m  .WHEN ON GROUND:",
+   "line": 176
+  },
+  "260015007": {
+   "text": "\u001b<7m BEFORE OPEN CRG DOORS:",
+   "line": 177
+  },
+  "260015008": {
+   "text": "\u001b<7m .BEFORE OPEN CRG DOORS:",
+   "line": 178
+  },
+  "260015009": {
+   "text": "\u001b<5m -PAX..........DISEMBARK",
+   "line": 179
+  },
+  "270005201": {
+   "text": " FLAP LVR NOT ZERO",
+   "group": "F/CTL$1",
+   "line": 67
+  },
+  "270008501": {
+   "text": "",
+   "group": "CONFIG$1",
+   "line": 131
+  },
+  "270008502": {
+   "text": "\u001b<2mSLATS NOT IN T.O CONFIG",
+   "line": 132
+  },
+  "270009001": {
+   "text": "",
+   "group": "CONFIG$2",
+   "line": 133
+  },
+  "270009002": {
+   "text": "\u001b<2mFLAPS NOT IN T.O CONFIG",
+   "line": 134
+  },
+  "270011001": {
+   "text": " ELAC 1 FAULT",
+   "group": "F/CTL$4",
+   "line": 265
+  },
+  "270011002": {
+   "text": "\u001b<5m -ELAC 1.....OFF THEN ON",
+   "line": 266
+  },
+  "270011003": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 267
+  },
+  "270011004": {
+   "text": "\u001b<5m -ELAC 1.............OFF",
+   "line": 268
+  },
+  "270011005": {
+   "text": "\u001b<5m FUEL CONSUMPT INCRSD",
+   "line": 269
+  },
+  "270011006": {
+   "text": "\u001b<5m FMS PRED UNRELIABLE",
+   "line": 270
+  },
+  "270012001": {
+   "text": " ELAC 2 FAULT",
+   "group": "F/CTL$4",
+   "line": 271
+  },
+  "270012002": {
+   "text": "\u001b<5m -ELAC 2.....OFF THEN ON",
+   "line": 272
+  },
+  "270012003": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 273
+  },
+  "270012004": {
+   "text": "\u001b<5m -ELAC 2.............OFF",
+   "line": 274
+  },
+  "270012005": {
+   "text": "\u001b<5m FUEL CONSUMPT INCRSD",
+   "line": 275
+  },
+  "270012006": {
+   "text": "\u001b<5m FMS PRED UNRELIABLE",
+   "line": 276
+  },
+  "270021001": {
+   "text": " SEC 1 FAULT",
+   "group": "F/CTL$4",
+   "line": 277
+  },
+  "270021002": {
+   "text": "\u001b<5m -SEC 1......OFF THEN ON",
+   "line": 278
+  },
+  "270021003": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 279
+  },
+  "270021004": {
+   "text": "\u001b<5m -SEC 1..............OFF",
+   "line": 280
+  },
+  "270021005": {
+   "text": "\u001b<5m SPD BRK......DO NOT USE",
+   "line": 281
+  },
+  "270022001": {
+   "text": " SEC 2 FAULT",
+   "group": "F/CTL$4",
+   "line": 282
+  },
+  "270022002": {
+   "text": "\u001b<5m -SEC 2......OFF THEN ON",
+   "line": 283
+  },
+  "270022003": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 284
+  },
+  "270022004": {
+   "text": "\u001b<5m -SEC 2..............OFF",
+   "line": 285
+  },
+  "270023001": {
+   "text": " SEC 3 FAULT",
+   "group": "F/CTL$4",
+   "line": 286
+  },
+  "270023002": {
+   "text": "\u001b<5m -SEC 3......OFF THEN ON",
+   "line": 287
+  },
+  "270023003": {
+   "text": "\u001b<7m   .IF UNSUCCESSFUL :",
+   "line": 288
+  },
+  "270023004": {
+   "text": "\u001b<5m -SEC 3..............OFF",
+   "line": 289
+  },
+  "270024001": {
+   "text": " PITCH TRIM",
+   "group": "CONFIG$4",
+   "line": 137
+  },
+  "270024002": {
+   "text": "\u001b<2m    NOT IN T.O RANGE",
+   "line": 138
+  },
+  "270034001": {
+   "text": "",
+   "group": "CONFIG$3",
+   "line": 135
+  },
+  "270034002": {
+   "text": "\u001b<2mSPD BRK NOT RETRACTED",
+   "line": 136
+  },
+  "270036001": {
+   "text": " FCDC 1+2 FAULT",
+   "group": "F/CTL$4",
+   "line": 256
+  },
+  "270036002": {
+   "text": "\u001b<5m -MONITOR F/CTL OVHD PNL",
+   "line": 257
+  },
+  "270036501": {
+   "text": " DIRECT LAW",
+   "group": "F/CTL$5",
+   "line": 291
+  },
+  "270036502": {
+   "text": "\u001b<4m      (PROT LOST)",
+   "line": 292
+  },
+  "270036503": {
+   "text": "\u001b<5m MAX SPEED.......320/.77",
+   "line": 293
+  },
+  "270036504": {
+   "text": "\u001b<5m -MAN PITCH TRIM.....USE",
+   "line": 294
+  },
+  "270036505": {
+   "text": "\u001b<5m MANEUVER WITH CARE",
+   "line": 295
+  },
+  "270036506": {
+   "text": "\u001b<5m MAX FL..............350",
+   "line": 296
+  },
+  "270036507": {
+   "text": "\u001b<5m USE SPD BRK WITH CARE",
+   "line": 297
+  },
+  "270036508": {
+   "text": "\u001b<5m SPD BRK......DO NOT USE",
+   "line": 298
+  },
+  "270037001": {
+   "text": " SPD BRK DISAGREE",
+   "group": "F/CTL$4",
+   "line": 258
+  },
+  "270037002": {
+   "text": "\u001b<5m -SPD BRK LEVER..RETRACT",
+   "line": 259
+  },
+  "270037003": {
+   "text": "\u001b<5m SPD BRK......DO NOT USE",
+   "line": 260
+  },
+  "270037301": {
+   "text": " RUD TRIM",
+   "group": "CONFIG$5",
+   "line": 139
+  },
+  "270037302": {
+   "text": "\u001b<2m    NOT IN T.O RANGE",
+   "line": 140
+  },
+  "270037501": {
+   "text": " ALTN LAW",
+   "group": "F/CTL$5",
+   "line": 306
+  },
+  "270037502": {
+   "text": "\u001b<4m      (PROT LOST)",
+   "line": 307
+  },
+  "270037503": {
+   "text": "\u001b<5m MAX SPEED........320 KT",
+   "line": 308
+  },
+  "270037504": {
+   "text": "\u001b<5m MAX SPEED.......320/.77",
+   "line": 309
+  },
+  "270037505": {
+   "text": "\u001b<5m MANEUVER WITH CARE",
+   "line": 310
+  },
+  "270037506": {
+   "text": "\u001b<5m MAX FL..............350",
+   "line": 311
+  },
+  "270037507": {
+   "text": "\u001b<5m SPD BRK......DO NOT USE",
+   "line": 312
+  },
+  "270039001": {
+   "text": " ALTN LAW",
+   "group": "F/CTL$5",
+   "line": 299
+  },
+  "270039002": {
+   "text": "\u001b<4m      (PROT LOST)",
+   "line": 300
+  },
+  "270039003": {
+   "text": "\u001b<5m MAX SPEED........320 KT",
+   "line": 301
+  },
+  "270039004": {
+   "text": "\u001b<5m MAX SPEED.......320/.77",
+   "line": 302
+  },
+  "270039005": {
+   "text": "\u001b<5m MANEUVER WITH CARE",
+   "line": 303
+  },
+  "270039006": {
+   "text": "\u001b<5m MAX FL..............350",
+   "line": 304
+  },
+  "270039007": {
+   "text": "\u001b<5m SPD BRK......DO NOT USE",
+   "line": 305
+  },
+  "270040001": {
+   "text": " L+R ELEV FAULT",
+   "group": "F/CTL$2",
+   "line": 158
+  },
+  "270040002": {
+   "text": "\u001b<5m MAX SPEED.......320/.77",
+   "line": 159
+  },
+  "270040003": {
+   "text": "\u001b<5m -MAN PITCH TRIM.....USE",
+   "line": 160
+  },
+  "270040004": {
+   "text": "\u001b<5m MANEUVER WITH CARE",
+   "line": 161
+  },
+  "270040005": {
+   "text": "\u001b<5m MAX FL..............350",
+   "line": 162
+  },
+  "270040006": {
+   "text": "\u001b<5m SPD BRK......DO NOT USE",
+   "line": 163
+  },
+  "270046001": {
+   "text": " PITCH TRIM/MCDU/CG",
+   "group": "F/CTL$4",
+   "line": 262
+  },
+  "270046002": {
+   "text": "\u001b<4m     DISAGREE",
+   "line": 263
+  },
+  "270046501": {
+   "text": " FLAP/MCDU DISAGREE",
+   "group": "F/CTL$4",
+   "line": 264
+  },
+  "270050201": {
+   "text": " SPD BRK STILL OUT",
+   "group": "F/CTL$4",
+   "line": 261
+  },
+  "270055001": {
+   "text": " SLAT TIP BRK FAULT",
+   "group": "F/CTL$6",
+   "line": 467
+  },
+  "270055501": {
+   "text": " FCDC 1 FAULT",
+   "group": "F/CTL$6",
+   "line": 469
+  },
+  "270055701": {
+   "text": " FCDC 2 FAULT",
+   "group": "F/CTL$6",
+   "line": 470
+  },
+  "270056001": {
+   "text": " FLAP TIP BRK FAULT",
+   "group": "F/CTL$6",
+   "line": 468
+  },
+  "270087001": {
+   "text": " GND SPLR NOT ARMED",
+   "group": "F/CTL$4",
+   "line": 290
+  },
+  "280013001": {
+   "text": " L WING TK LO LVL",
+   "group": "FUEL$3",
+   "line": 390
+  },
+  "280013002": {
+   "text": "\u001b<5m -FUEL MODE SEL......MAN",
+   "line": 391
+  },
+  "280013003": {
+   "text": "\u001b<7m  .IF NO FUEL LEAK AND",
+   "line": 392
+  },
+  "280013004": {
+   "text": "\u001b<7m   FUEL IMBALANCE:",
+   "line": 393
+  },
+  "280013005": {
+   "text": "\u001b<5m -FUEL X FEED.........ON",
+   "line": 394
+  },
+  "280013006": {
+   "text": "\u001b<5m -L TK PUMP 1........OFF",
+   "line": 395
+  },
+  "280013007": {
+   "text": "\u001b<5m -L TK PUMP 2........OFF",
+   "line": 396
+  },
+  "280014001": {
+   "text": " R WING TK LO LVL",
+   "group": "FUEL$3",
+   "line": 397
+  },
+  "280014002": {
+   "text": "\u001b<5m -FUEL MODE SEL......MAN",
+   "line": 398
+  },
+  "280014003": {
+   "text": "\u001b<7m  .IF NO FUEL LEAK AND",
+   "line": 399
+  },
+  "280014004": {
+   "text": "\u001b<7m   FUEL IMBALANCE:",
+   "line": 400
+  },
+  "280014005": {
+   "text": "\u001b<5m -FUEL X FEED.........ON",
+   "line": 401
+  },
+  "280014006": {
+   "text": "\u001b<5m -R TK PUMP 1........OFF",
+   "line": 402
+  },
+  "280014007": {
+   "text": "\u001b<5m -R TK PUMP 2........OFF",
+   "line": 403
+  },
+  "280014501": {
+   "text": " L+R WING TK LO LVL",
+   "group": "FUEL$1",
+   "line": 376
+  },
+  "280014502": {
+   "text": "\u001b<5m -FUEL MODE SEL......MAN",
+   "line": 377
+  },
+  "280014503": {
+   "text": "\u001b<5m -L TK PUMP 1.........ON",
+   "line": 378
+  },
+  "280014504": {
+   "text": "\u001b<5m -L TK PUMP 2.........ON",
+   "line": 379
+  },
+  "280014505": {
+   "text": "\u001b<5m -CTR TK L XFR........ON",
+   "line": 380
+  },
+  "280014506": {
+   "text": "\u001b<5m -CTR TK PUMP 1.......ON",
+   "line": 381
+  },
+  "280014507": {
+   "text": "\u001b<5m -R TK PUMP 1.........ON",
+   "line": 382
+  },
+  "280014508": {
+   "text": "\u001b<5m -R TK PUMP 2.........ON",
+   "line": 383
+  },
+  "280014509": {
+   "text": "\u001b<5m -CTR TK R XFR........ON",
+   "line": 384
+  },
+  "280014510": {
+   "text": "\u001b<5m -CTR TK PUMP 2.......ON",
+   "line": 385
+  },
+  "280014511": {
+   "text": "\u001b<7m    .IF NO FUEL LEAK:",
+   "line": 386
+  },
+  "280014512": {
+   "text": "\u001b<5m -FUEL X FEED.........ON",
+   "line": 387
+  },
+  "280014513": {
+   "text": "\u001b<7m    .IF GRVTY FEED:",
+   "line": 388
+  },
+  "280014514": {
+   "text": "\u001b<5m -FUEL X FEED........OFF",
+   "line": 389
+  },
+  "290012601": {
+   "text": " B RSVR OVHT",
+   "group": "HYD$2",
+   "line": 206
+  },
+  "290012602": {
+   "text": "\u001b<5m -BLUE ELEC PUMP.....OFF",
+   "line": 207
+  },
+  "290012701": {
+   "text": " Y RSVR OVHT",
+   "group": "HYD$2",
+   "line": 211
+  },
+  "290012702": {
+   "text": "\u001b<5m -PTU................OFF",
+   "line": 212
+  },
+  "290012703": {
+   "text": "\u001b<5m -YELLOW ENG 2 PUMP..OFF",
+   "line": 213
+  },
+  "290012704": {
+   "text": "\u001b<5m -YELLOW ELEC PUMP...OFF",
+   "line": 214
+  },
+  "290012801": {
+   "text": " G RSVR OVHT",
+   "group": "HYD$2",
+   "line": 208
+  },
+  "290012802": {
+   "text": "\u001b<5m -PTU................OFF",
+   "line": 209
+  },
+  "290012803": {
+   "text": "\u001b<5m -GREEN ENG 1 PUMP...OFF",
+   "line": 210
+  },
+  "290014301": {
+   "text": " RAT FAULT",
+   "group": "HYD$2",
+   "line": 215
+  },
+  "308118601": {
+   "text": " DETECTED",
+   "group": "SEVERE ICE$1",
+   "line": 458
+  },
+  "308118602": {
+   "text": "\u001b5m -WING ANTI ICE.......ON",
+   "line": 459
+  },
+  "308118603": {
+   "text": "\u001b5m -ENG MOD SEL........IGN",
+   "line": 460
+  },
+  "308128001": {
+   "text": " ICE DETECTED",
+   "group": "ANTI ICE$2",
+   "line": 461
+  },
+  "308128002": {
+   "text": "\u001b5m -ENG 1 ANTI ICE......ON",
+   "line": 462
+  },
+  "308128003": {
+   "text": "\u001b5m -ENG 2 ANTI ICE......ON",
+   "line": 463
+  },
+  "310011001": {
+   "text": " TRIPPED REAR PNL J-M",
+   "group": "C/B$1",
+   "line": 313
+  },
+  "310012001": {
+   "text": " TRIPPED REAR PNL N-R",
+   "group": "C/B$1",
+   "line": 314
+  },
+  "310013001": {
+   "text": " TRIPPED REAR PNL S-V",
+   "group": "C/B$1",
+   "line": 315
+  },
+  "310014001": {
+   "text": " TRIPPED REAR PNL W-Z",
+   "group": "C/B$1",
+   "line": 316
+  },
+  "310015001": {
+   "text": " TRIPPED ON OVHD PNL",
+   "group": "C/B$1",
+   "line": 317
+  },
+  "310016001": {
+   "text": " TRIPPED L ELEC BAY",
+   "group": "C/B$1",
+   "line": 318
+  },
+  "310022001": {
+   "text": " TRIPPED R ELEC BAY",
+   "group": "C/B$1",
+   "line": 319
+  },
+  "320000001": {
+   "text": "\u001b<4mAUTO BRK OFF",
+   "line": 562
+  },
+  "320001001": {
+   "text": " HOT",
+   "group": "BRAKES$1",
+   "line": 357
+  },
+  "320001002": {
+   "text": "\u001b<7m   .IF PERF PERMITS :",
+   "line": 358
+  },
+  "320001003": {
+   "text": "\u001b<5m -PARK BRK:PREFER CHOCKS",
+   "line": 359
+  },
+  "320001004": {
+   "text": "\u001b<5m MAX SPEED.......250/.60",
+   "line": 360
+  },
+  "320001005": {
+   "text": "\u001b<5m -BRK FAN.............ON",
+   "line": 361
+  },
+  "320001006": {
+   "text": "\u001b<5m -DELAY T.O FOR COOL",
+   "line": 362
+  },
+  "320001007": {
+   "text": "\u001b<5m -L/G........DN FOR COOL",
+   "line": 363
+  },
+  "320001008": {
+   "text": "\u001b<7m   .FOR L/G RETRACTION:",
+   "line": 364
+  },
+  "320001009": {
+   "text": "\u001b<5m MAX SPEED.......220/.54",
+   "line": 365
+  },
+  "320005001": {
+   "text": " PARK BRK ON",
+   "group": "CONFIG$6",
+   "line": 141
+  },
+  "320007001": {
+   "text": " A/SKID N/WS OFF",
+   "group": "BRAKES$1",
+   "line": 366
+  },
+  "320007002": {
+   "text": "\u001b<5m MAX BRK PR......1000PSI",
+   "line": 367
+  },
+  "320008101": {
+   "text": " PARK BRK ON",
+   "group": "BRAKES$1",
+   "line": 374
+  },
+  "320008102": {
+   "text": "\u001b<5m -PARK BRK...........OFF",
+   "line": 375
+  },
+  "320008701": {
+   "text": " PARK BRK LO PR",
+   "group": "BRAKES$1",
+   "line": 371
+  },
+  "320008702": {
+   "text": "\u001b<7m .BEFORE ENG SHUT DOWN:",
+   "line": 372
+  },
+  "320008703": {
+   "text": "\u001b<5m -CHOCKS CONSIDER",
+   "line": 373
+  },
+  "320013001": {
+   "text": " GEAR NOT UPLOCKED",
+   "group": "L/G$4",
+   "line": 345
+  },
+  "320013002": {
+   "text": "\u001b<5m MAX SPEED.......220/.54",
+   "line": 346
+  },
+  "320013003": {
+   "text": "\u001b<5m -L/G............RECYCLE",
+   "line": 347
+  },
+  "320013004": {
+   "text": "\u001b<7m    .IF UNSUCCESSFUL",
+   "line": 348
+  },
+  "320013005": {
+   "text": "\u001b<5m -L/G...............DOWN",
+   "line": 349
+  },
+  "320013006": {
+   "text": "\u001b<5m MAX SPEED.......280/.67",
+   "line": 350
+  },
+  "320013007": {
+   "text": "\u001b<5m AVOID EXCESS G FACTOR",
+   "line": 351
+  },
+  "320013008": {
+   "text": "\u001b<5m FUEL CONSUMPT INCRSD",
+   "line": 352
+  },
+  "320013009": {
+   "text": "\u001b<5m FMS PRED UNRELIABLE",
+   "line": 353
+  },
+  "320014001": {
+   "text": " GEAR NOT DOWNLOCKED",
+   "group": "L/G$3",
+   "line": 166
+  },
+  "320014002": {
+   "text": "\u001b<5m -L/G............RECYCLE",
+   "line": 167
+  },
+  "320014003": {
+   "text": "\u001b<7m    .IF UNSUCCESSFUL",
+   "line": 168
+  },
+  "320014004": {
+   "text": "\u001b<7m      AFTER 120S:",
+   "line": 169
+  },
+  "320014005": {
+   "text": "\u001b<5m -L/G GRVTY PROC...APPLY",
+   "line": 170
+  },
+  "320015001": {
+   "text": " GEAR NOT DOWN",
+   "group": "L/G$1",
+   "line": 164
+  },
+  "320015501": {
+   "text": " GEAR NOT DOWN",
+   "group": "L/G$2",
+   "line": 165
+  },
+  "320018001": {
+   "text": " LGCIU 1 FAULT",
+   "group": "L/G$6",
+   "line": 475
+  },
+  "320018002": {
+   "text": "\u001b<5m -GPWS SYS...........OFF",
+   "line": 476
+  },
+  "320019001": {
+   "text": " LGCIU 2 FAULT",
+   "group": "L/G$6",
+   "line": 477
+  },
+  "320019501": {
+   "text": " LGCIU 1+2 FAULT",
+   "group": "L/G$4",
+   "line": 354
+  },
+  "320019502": {
+   "text": "\u001b<5m -L/G GRVTY PROC...APPLY",
+   "line": 355
+  },
+  "320019503": {
+   "text": "\u001b<5m -GPWS SYS...........OFF",
+   "line": 356
+  },
+  "324308501": {
+   "text": " BRK Y ACCU LO PR",
+   "group": "BRAKES$1",
+   "line": 368
+  },
+  "324308502": {
+   "text": "\u001b<7m .BEFORE ENG SHUT DOWN:",
+   "line": 369
+  },
+  "324308503": {
+   "text": "\u001b<5m -CHOCKS CONSIDER",
+   "line": 370
+  },
+  "340004801": {
+   "text": " IR NOT ALIGNED",
+   "group": "NAV$9",
+   "line": 239
+  },
+  "340004802": {
+   "text": "\u001b<4m POSITION DISAGREE",
+   "line": 240
+  },
+  "340004803": {
+   "text": "\u001b<4m POSITION MISSING",
+   "line": 241
+  },
+  "340004804": {
+   "text": "\u001b<5m -PRESENT POS.....INSERT",
+   "line": 242
+  },
+  "340004805": {
+   "text": "\u001b<4m EXCESS MOTION",
+   "line": 243
+  },
+  "340004806": {
+   "text": "\u001b<4m IR 1 IN ALIGN",
+   "line": 244
+  },
+  "340004807": {
+   "text": "\u001b<4m IR 2 IN ALIGN",
+   "line": 245
+  },
+  "340004808": {
+   "text": "\u001b<4m IR 3 IN ALIGN",
+   "line": 246
+  },
+  "340004809": {
+   "text": "\u001b<4m IR 1+2 IN ALIGN",
+   "line": 247
+  },
+  "340004810": {
+   "text": "\u001b<4m IR 1+3 IN ALIGN",
+   "line": 248
+  },
+  "340004811": {
+   "text": "\u001b<4m IR 2+3 IN ALIGN",
+   "line": 249
+  },
+  "340004812": {
+   "text": "\u001b<4m IR 1+2+3 IN ALIGN",
+   "line": 250
+  },
+  "340010001": {
+   "text": " BARO REF DISCREPANCY",
+   "group": "NAV$9",
+   "line": 235
+  },
+  "340010002": {
+   "text": "\u001b<5m -BARO REF.......X CHECK",
+   "line": 236
+  },
+  "340010101": {
+   "text": " BARO VALUE DISAGREE",
+   "group": "NAV$9",
+   "line": 237
+  },
+  "340010102": {
+   "text": "\u001b<5m -BARO REF VALUE.X CHECK",
+   "line": 238
+  },
+  "340010501": {
+   "text": " ALT DISCREPANCY",
+   "group": "NAV$9",
+   "line": 232
+  },
+  "340010502": {
+   "text": "\u001b<5m -ALT............X CHECK",
+   "line": 233
+  },
+  "340010503": {
+   "text": "\u001b<5m -AIR DATA SWTG..AS REQD",
+   "line": 234
+  },
+  "340014001": {
+   "text": " RA 1 FAULT",
+   "group": "NAV$9",
+   "line": 251
+  },
+  "340015001": {
+   "text": " RA 2 FAULT",
+   "group": "NAV$9",
+   "line": 252
+  },
+  "340017001": {
+   "text": "",
+   "group": "OVER SPEED$11",
+   "line": 78
+  },
+  "340017002": {
+   "text": "\u001b<2m -VMO/MMO........350/.82",
+   "line": 79
+  },
+  "340021001": {
+   "text": "",
+   "group": "OVER SPEED$1",
+   "line": 68
+  },
+  "340021002": {
+   "text": "\u001b<2m -VFE...............177",
+   "line": 69
+  },
+  "340022001": {
+   "text": "",
+   "group": "OVER SPEED$3",
+   "line": 70
+  },
+  "340022002": {
+   "text": "\u001b<2m -VFE...............185",
+   "line": 71
+  },
+  "340023001": {
+   "text": "",
+   "group": "OVER SPEED$5",
+   "line": 72
+  },
+  "340023002": {
+   "text": "\u001b<2m -VFE...............200",
+   "line": 73
+  },
+  "340023501": {
+   "text": "",
+   "group": "OVER SPEED$6",
+   "line": 74
+  },
+  "340023502": {
+   "text": "\u001b<2m -VFE...............215",
+   "line": 75
+  },
+  "340024001": {
+   "text": "",
+   "group": "OVER SPEED$8",
+   "line": 76
+  },
+  "340024002": {
+   "text": "\u001b<2m -VFE...............230",
+   "line": 77
+  },
+  "340050001": {
+   "text": " TCAS FAULT",
+   "group": "NAV$9",
+   "line": 253
+  },
+  "340050701": {
+   "text": " TCAS STBY",
+   "group": "NAV$9",
+   "line": 254
+  },
+  "340088001": {
+   "text": " ATC/XPDR STBY",
+   "group": "NAV$9",
+   "line": 255
+  },
+  "770002701": {
+   "text": " ALL ENGINES FAILURE",
+   "group": "ENG$1",
+   "line": 80
+  },
+  "770002702": {
+   "text": "\u001b<5m -EMER ELEC PWR...MAN ON",
+   "line": 81
+  },
+  "770002703": {
+   "text": "\u001b<5m OPT RELIGHT SPD.280/.77",
+   "line": 82
+  },
+  "770002704": {
+   "text": "\u001b<5m OPT RELIGHT SPD.300/.77",
+   "line": 83
+  },
+  "770002705": {
+   "text": "\u001b<5m OPT RELIGHT SPD.260/.77",
+   "line": 84
+  },
+  "770002706": {
+   "text": "\u001b<5m OPT RELIGHT SPD.270/.77",
+   "line": 85
+  },
+  "770002707": {
+   "text": "\u001b<5m -APU..............START",
+   "line": 86
+  },
+  "770002708": {
+   "text": "\u001b<5m -THR LEVERS........IDLE",
+   "line": 87
+  },
+  "770002709": {
+   "text": "\u001b<5m -FAC 1......OFF THEN ON",
+   "line": 88
+  },
+  "770002710": {
+   "text": "\u001b<5m GLDG DIST: 2NM/1000FT",
+   "line": 89
+  },
+  "770002711": {
+   "text": "\u001b<5m -DIVERSION.....INITIATE",
+   "line": 90
+  },
+  "770002712": {
+   "text": "\u001b<5m-ALL ENG FAIL PROC.APPLY",
+   "line": 91
+  },
+  "770038201": {
+   "text": " REV SET",
+   "group": "ENG$3",
+   "line": 204
+  },
+  "770038202": {
+   "text": "\u001b<5m -THR LEVER......FWD THR",
+   "line": 205
+  },
+  "770064701": {
+   "text": " THR LEVERS NOT SET",
+   "group": "ENG$2",
+   "line": 201
+  },
+  "770064702": {
+   "text": "\u001b<5m -THR LEVERS.....MCT/FLX",
+   "line": 202
+  },
+  "770064703": {
+   "text": "\u001b<5m -THR LEVERS........TOGA",
+   "line": 203
+  },
+  "000000001": {
+   "text": "              \u001b<3mNORMAL",
+   "line": 491
+  },
+  "000001001": {
+   "text": "\u001b<3m\u001b4mT.O\u001bm AUTO BRK\u001b<5m.....MAX",
+   "line": 492
+  },
+  "000001002": {
+   "text": "\u001b<3m\u001b4mT.O\u001bm AUTO BRK MAX",
+   "line": 493
+  },
+  "000001003": {
+   "text": "    \u001b<3mSEAT BELTS\u001b<5m....ON",
+   "line": 494
+  },
+  "000001004": {
+   "text": "    \u001b<3mSEAT BELTS ON",
+   "line": 495
+  },
+  "000001005": {
+   "text": "    \u001b<3mCABIN\u001b<5m......CHECK",
+   "line": 496
+  },
+  "000001006": {
+   "text": "    \u001b<3mCABIN READY",
+   "line": 497
+  },
+  "000001007": {
+   "text": "    \u001b<3mSPLRS\u001b<5m........ARM",
+   "line": 498
+  },
+  "000001008": {
+   "text": "    \u001b<3mSPLRS ARM",
+   "line": 499
+  },
+  "000001009": {
+   "text": "    \u001b<3mFLAPS\u001b<5m........T.O",
+   "line": 500
+  },
+  "000001010": {
+   "text": "    \u001b<3mFLAPS T.O",
+   "line": 501
+  },
+  "000001011": {
+   "text": "    \u001b<3mT.O CONFIG\u001b<5m..TEST",
+   "line": 502
+  },
+  "000001012": {
+   "text": "    \u001b<3mT.O CONFIG NORMAL",
+   "line": 503
+  },
+  "000002001": {
+   "text": "\u001b<3m\u001b4mLDG\u001bm LDG GEAR\u001b<5m......DN",
+   "line": 504
+  },
+  "000002002": {
+   "text": "\u001b<3m\u001b4mLDG\u001bm LDG GEAR DN",
+   "line": 505
+  },
+  "000002003": {
+   "text": "    \u001b<3mSEAT BELTS\u001b<5m....ON",
+   "line": 506
+  },
+  "000002004": {
+   "text": "    \u001b<3mSEAT BELTS ON",
+   "line": 507
+  },
+  "000002005": {
+   "text": "    \u001b<3mCABIN\u001b<5m......CHECK",
+   "line": 508
+  },
+  "000002006": {
+   "text": "    \u001b<3mCABIN READY",
+   "line": 509
+  },
+  "000002007": {
+   "text": "    \u001b<3mSPLRS\u001b<5m........ARM",
+   "line": 510
+  },
+  "000002008": {
+   "text": "    \u001b<3mSPLRS ARM",
+   "line": 511
+  },
+  "000002009": {
+   "text": "    \u001b<3mFLAPS\u001b<5m.......FULL",
+   "line": 512
+  },
+  "000002010": {
+   "text": "    \u001b<3mFLAPS FULL",
+   "line": 513
+  },
+  "000002011": {
+   "text": "    \u001b<3mFLAPS\u001b<5m.....CONF 3",
+   "line": 514
+  },
+  "000002012": {
+   "text": "    \u001b<3mFLAPS CONF 3",
+   "line": 515
+  },
+  "000005001": {
+   "text": "\u001b<3mREFUELG",
+   "line": 516
+  },
+  "000003001": {
+   "text": "\u001b<3mIR IN ALIGN > 7 MN",
+   "line": 517
+  },
+  "000003002": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN > 7 MN\u001bm",
+   "line": 518
+  },
+  "000003003": {
+   "text": "\u001b<4mIR IN ALIGN > 7 MN",
+   "line": 519
+  },
+  "000003004": {
+   "text": "\u001b<3mIR IN ALIGN 6 MN",
+   "line": 520
+  },
+  "000003005": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN 6 MN\u001bm",
+   "line": 521
+  },
+  "000003006": {
+   "text": "\u001b<4mIR IN ALIGN 6 MN",
+   "line": 522
+  },
+  "000003007": {
+   "text": "\u001b<3mIR IN ALIGN 5 MN",
+   "line": 523
+  },
+  "000003008": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN 5 MN\u001bm",
+   "line": 524
+  },
+  "000003009": {
+   "text": "\u001b<4mIR IN ALIGN 5 MN",
+   "line": 525
+  },
+  "000003010": {
+   "text": "\u001b<3mIR IN ALIGN 4 MN",
+   "line": 526
+  },
+  "000003011": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN 4 MN\u001bm",
+   "line": 527
+  },
+  "000003012": {
+   "text": "\u001b<4mIR IN ALIGN 4 MN",
+   "line": 528
+  },
+  "000003101": {
+   "text": "\u001b<3mIR IN ALIGN 3 MN",
+   "line": 529
+  },
+  "000003102": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN 3 MN\u001bm",
+   "line": 530
+  },
+  "000003103": {
+   "text": "\u001b<4mIR IN ALIGN 3 MN",
+   "line": 531
+  },
+  "000003104": {
+   "text": "\u001b<3mIR IN ALIGN 2 MN",
+   "line": 532
+  },
+  "000003105": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN 2 MN\u001bm",
+   "line": 533
+  },
+  "000003106": {
+   "text": "\u001b<4mIR IN ALIGN 2 MN",
+   "line": 534
+  },
+  "000003107": {
+   "text": "\u001b<3mIR IN ALIGN 1 MN",
+   "line": 535
+  },
+  "000003108": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN 1 MN\u001bm",
+   "line": 536
+  },
+  "000003109": {
+   "text": "\u001b<4mIR IN ALIGN 1 MN",
+   "line": 537
+  },
+  "000003110": {
+   "text": "\u001b<3mIR IN ALIGN",
+   "line": 538
+  },
+  "000003111": {
+   "text": "\u001b<3m\u001b)mIR IN ALIGN\u001bm",
+   "line": 539
+  },
+  "000003112": {
+   "text": "\u001b<4mIR IN ALIGN",
+   "line": 540
+  },
+  "000003113": {
+   "text": "\u001b<3mIR ALIGNED",
+   "line": 541
+  },
+  "000002701": {
+   "text": "\u001b<3mIR 1 IN ATT ALIGN",
+   "line": 542
+  },
+  "000002702": {
+   "text": "\u001b<3mIR 2 IN ATT ALIGN",
+   "line": 543
+  },
+  "000002703": {
+   "text": "\u001b<3mIR 3 IN ATT ALIGN",
+   "line": 544
+  },
+  "000002704": {
+   "text": "\u001b<3mIR 1+2 IN ATT ALIGN",
+   "line": 545
+  },
+  "000002705": {
+   "text": "\u001b<3mIR 1+3 IN ATT ALIGN",
+   "line": 546
+  },
+  "000002706": {
+   "text": "\u001b<3mIR 2+3 IN ATT ALIGN",
+   "line": 547
+  },
+  "000002707": {
+   "text": "\u001b<3mIR 1+2+3 IN ATT ALIGN",
+   "line": 548
+  },
+  "000005501": {
+   "text": "\u001b<3mGND SPLRS ARMED",
+   "line": 549
+  },
+  "000008001": {
+   "text": "\u001b<3mSEAT BELTS",
+   "line": 550
+  },
+  "000009001": {
+   "text": "\u001b<3mNO SMOKING",
+   "line": 551
+  },
+  "000009501": {
+   "text": "\u001b<3mNO PORTABLE DEVICES",
+   "line": 552
+  },
+  "000010001": {
+   "text": "\u001b<3mSTROBE LT OFF",
+   "line": 553
+  },
+  "000010501": {
+   "text": "\u001b<3mOUTR TK FUEL XFRD",
+   "line": 554
+  },
+  "000030501": {
+   "text": "\u001b<3mGPWS FLAP MODE OFF",
+   "line": 555
+  },
+  "000014001": {
+   "text": "\u001b<6mT.O INHIBIT",
+   "line": 556
+  },
+  "000015001": {
+   "text": "\u001b<6mLDG INHIBIT",
+   "line": 557
+  },
+  "000035001": {
+   "text": "\u001b<2mLAND ASAP",
+   "line": 558
+  },
+  "000036001": {
+   "text": "\u001b<4mLAND ASAP",
+   "line": 559
+  },
+  "000006001": {
+   "text": "\u001b<3mSPEED BRK",
+   "line": 563
+  },
+  "000006002": {
+   "text": "\u001b<4mSPEED BRK",
+   "line": 564
+  },
+  "000020001": {
+   "text": "\u001b<3mPARK BRK",
+   "line": 565
+  },
+  "000016001": {
+   "text": "\u001b<3mHYD PTU",
+   "line": 566
+  },
+  "000021001": {
+   "text": "\u001b<3mRAT OUT",
+   "line": 567
+  },
+  "000021002": {
+   "text": "\u001b<3mRAT OUT",
+   "line": 568
+  },
+  "000031001": {
+   "text": "\u001b<3mEMER GEN",
+   "line": 569
+  },
+  "000004001": {
+   "text": "\u001b<3mNW STRG DISC",
+   "line": 570
+  },
+  "000004002": {
+   "text": "\u001b<4mNW STRG DISC",
+   "line": 571
+  },
+  "000007001": {
+   "text": "\u001b<3mIGNITION",
+   "line": 572
+  },
+  "000054001": {
+   "text": "\u001b<3mPRED W/S OFF",
+   "line": 573
+  },
+  "000054002": {
+   "text": "\u001b<4mPRED W/S OFF",
+   "line": 574
+  },
+  "000054501": {
+   "text": "\u001b<3mTERR OFF",
+   "line": 575
+  },
+  "000054502": {
+   "text": "\u001b<4mTERR OFF",
+   "line": 576
+  },
+  "000032001": {
+   "text": "\u001b<3mTCAS STBY",
+   "line": 577
+  },
+  "000032501": {
+   "text": "\u001b<4mTCAS STBY",
+   "line": 578
+  },
+  "000055201": {
+   "text": "\u001b<3mCOMPANY MSG",
+   "line": 579
+  },
+  "000026001": {
+   "text": "\u001b<3mENG A. ICE",
+   "line": 580
+  },
+  "000027001": {
+   "text": "\u001b<3mWING A. ICE",
+   "line": 581
+  },
+  "000027501": {
+   "text": "\u001b<3mICE NOT DET",
+   "line": 582
+  },
+  "000017001": {
+   "text": "\u001b<3mAPU AVAIL",
+   "line": 583
+  },
+  "000018001": {
+   "text": "\u001b<3mAPU BLEED",
+   "line": 584
+  },
+  "000019001": {
+   "text": "\u001b<3mLDG LT",
+   "line": 585
+  },
+  "000022001": {
+   "text": "\u001b<3mBRK FAN",
+   "line": 586
+  },
+  "000029001": {
+   "text": "\u001b<3mSWITCHG PNL",
+   "line": 587
+  },
+  "000030001": {
+   "text": "\u001b<3mGPWS FLAP 3",
+   "line": 588
+  },
+  "000056701": {
+   "text": "\u001b<3mVHF3 VOICE",
+   "line": 589
+  },
+  "000002201": {
+   "text": "\u001b<3mAUTO BRK LO",
+   "line": 590
+  },
+  "000002202": {
+   "text": "\u001b<3mAUTO BRK MED",
+   "line": 591
+  },
+  "000002203": {
+   "text": "\u001b<3mAUTO BRK MAX",
+   "line": 592
+  },
+  "000002204": {
+   "text": "\u001b<3mAUTO BRK OFF",
+   "line": 593
+  },
+  "000023001": {
+   "text": "\u001b<3mMAN LDG ELEV",
+   "line": 594
+  },
+  "000025001": {
+   "text": "\u001b<3mFUEL X FEED",
+   "line": 595
+  },
+  "000025002": {
+   "text": "\u001b<4mFUEL X FEED",
+   "line": 596
+  },
+  "000068001": {
+   "text": "\u001b<3mADIRS SWTG",
+   "line": 597
+  }
+ },
+ "groups": {
+  "AUTO FLT$1": "\u001b<2m\u001b4mAUTO FLT\u001bm",
+  "F/CTL$1": "\u001b<2m\u001b4mF/CTL\u001bm",
+  "OVER SPEED$1": "\u001b<2m\u001b4mOVER SPEED\u001bm",
+  "OVER SPEED$3": "\u001b<2m\u001b4mOVER SPEED\u001bm",
+  "OVER SPEED$5": "\u001b<2m\u001b4mOVER SPEED\u001bm",
+  "OVER SPEED$6": "\u001b<2m\u001b4mOVER SPEED\u001bm",
+  "OVER SPEED$8": "\u001b<2m\u001b4mOVER SPEED\u001bm",
+  "OVER SPEED$11": "\u001b<2m\u001b4mOVER SPEED\u001bm",
+  "ENG$1": "\u001b<2m\u001b4mENG\u001bm",
+  "ENG 1 FIRE$1": "\u001b<2m\u001b4mENG 1 FIRE\u001bm",
+  "ENG 2 FIRE$1": "\u001b<2m\u001b4mENG 2 FIRE\u001bm",
+  "APU FIRE$1": "\u001b<2m\u001b4mAPU FIRE\u001bm",
+  "CONFIG$1": "\u001b<2m\u001b4mCONFIG\u001bm",
+  "CONFIG$2": "\u001b<2m\u001b4mCONFIG\u001bm",
+  "CONFIG$3": "\u001b<2m\u001b4mCONFIG\u001bm",
+  "CONFIG$4": "\u001b<2m\u001b4mCONFIG\u001bm",
+  "CONFIG$5": "\u001b<2m\u001b4mCONFIG\u001bm",
+  "CONFIG$6": "\u001b<2m\u001b4mCONFIG\u001bm",
+  "CAB PR$1": "\u001b<2m\u001b4mCAB PR\u001bm",
+  "F/CTL$2": "\u001b<2m\u001b4mF/CTL\u001bm",
+  "L/G$1": "\u001b<2m\u001b4mL/G\u001bm",
+  "L/G$2": "\u001b<2m\u001b4mL/G\u001bm",
+  "L/G$3": "\u001b<2m\u001b4mL/G\u001bm",
+  "SMOKE$2": "\u001b<2m\u001b4mSMOKE\u001bm",
+  "CAB PR$2": "\u001b<2m\u001b4mCAB PR\u001bm",
+  "ELEC$1": "\u001b<2m\u001b4mELEC\u001bm",
+  "ENG$2": "\u001b<4m\u001b4mENG\u001bm",
+  "ENG$3": "\u001b<4m\u001b4mENG\u001bm",
+  "HYD$2": "\u001b<4m\u001b4mHYD\u001bm",
+  "ELEC$3": "\u001b<4m\u001b4mELEC\u001bm",
+  "NAV$9": "\u001b<4m\u001b4mNAV\u001bm",
+  "F/CTL$4": "\u001b<4m\u001b4mF/CTL\u001bm",
+  "F/CTL$5": "\u001b<4m\u001b4mF/CTL\u001bm",
+  "C/B$1": "\u001b<4m\u001b4mC/B\u001bm",
+  "AUTO FLT$2": "\u001b<4m\u001b4mAUTO FLT\u001bm",
+  "AUTO FLT$3": "\u001b<4m\u001b4mAUTO FLT\u001bm",
+  "T.O$2": "\u001b<4m\u001b4mT.O\u001bm",
+  "L/G$4": "\u001b<4m\u001b4mL/G\u001bm",
+  "BRAKES$1": "\u001b<4m\u001b4mBRAKES\u001bm",
+  "FUEL$1": "\u001b<4m\u001b4mFUEL\u001bm",
+  "FUEL$3": "\u001b<4m\u001b4mFUEL\u001bm",
+  "AIR$4": "\u001b<4m\u001b4mAIR\u001bm",
+  "COND$2": "\u001b<4m\u001b4mCOND\u001bm",
+  "CAB PR$3": "\u001b<4m\u001b4mCAB PR\u001bm",
+  "SEVERE ICE$1": "\u001b<4m\u001b4mSEVERE ICE\u001bm",
+  "ANTI ICE$2": "\u001b<4m\u001b4mANTI ICE\u001bm",
+  "ELEC$4": "\u001b<4m\u001b4mELEC\u001bm",
+  "F/CTL$6": "\u001b<4m\u001b4mF/CTL\u001bm",
+  "AUTO FLT$4": "\u001b<4m\u001b4mAUTO FLT\u001bm",
+  "L/G$6": "\u001b<4m\u001b4mL/G\u001bm",
+  "AIR$7": "\u001b<4m\u001b4mAIR\u001bm",
+  "COND$4": "\u001b<4m\u001b4mCOND\u001bm",
+  "CAB PR$4": "\u001b<4m\u001b4mCAB PR\u001bm"
+ }
+}

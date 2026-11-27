@@ -15,6 +15,7 @@ const tap = async (id) => { const b = page.locator(`[data-control="${id}"] butto
 const sel = async (id, label) => { const b = page.locator(`[data-control="${id}"] button:has-text("${label}")`); await b.dispatchEvent('pointerdown', { button: 0, pointerId: 1 }); await page.waitForTimeout(60); await b.dispatchEvent('pointerup', { button: 0, pointerId: 1 }); };
 const check = (name, v) => { console.log(`${v ? 'PASS' : 'FAIL'} ${name}`); if (!v) process.exitCode = 1; };
 await page.waitForTimeout(800);
+check('no memos with no power', (await page.locator('figure[aria-label="Engine and warning display"] svg').getAttribute('aria-label')) === 'E/WD not powered');
 check('cold & dark: BAT 1 OFF light dark (no DC BAT)', (await lit('elec.bat1', 'lower')) === '0');
 await page.screenshot({ path: `${out}/01-cold-dark.png` });
 await tap('elec.bat1'); await tap('elec.bat2');
@@ -29,6 +30,12 @@ check('EXT PWR AVAIL lit with GPU', (await lit('elec.extpwr', 'upper')) === '1')
 await page.click('.instructor .close');
 await tap('elec.extpwr');
 await page.waitForTimeout(1500);
+const ewd = () => page.locator('figure[aria-label="Engine and warning display"] svg').getAttribute('aria-label');
+const sdLabel = () => page.locator('figure[aria-label="System display"] svg').getAttribute('aria-label');
+check('SD shows DOOR page in phase 1 on AC power', (await sdLabel()) === 'SD DOOR page');
+await sel('signs.seatbelts', 'ON');
+await page.waitForTimeout(500);
+check('SEAT BELTS memo on E/WD', (await ewd()).includes('0000080'));
 check('EXT PWR ON lit, AVAIL out', (await lit('elec.extpwr', 'lower')) === '1' && (await lit('elec.extpwr', 'upper')) === '0');
 check('ELAC 1 FAULT out with DC power', (await lit('fltctl.elac1', 'upper')) === '0');
 // ANN LT TEST
@@ -44,11 +51,24 @@ await page.click('text=Instructor');
 await page.click('text=8×');
 await page.click('.instructor .close');
 await page.waitForTimeout(4000);
+check('SD calls APU page with MASTER ON', (await sdLabel()) === 'SD APU page');
 await tap('apu.start');
 await page.waitForTimeout(500);
 check('APU START ON lit', (await lit('apu.start', 'lower')) === '1');
 await page.waitForFunction(() => document.querySelector('[data-control="apu.start"] .seg-upper')?.getAttribute('data-lit') === '1', null, { timeout: 30000 }).catch(() => {});
 check('APU AVAIL lit', (await lit('apu.start', 'upper')) === '1');
+await page.waitForTimeout(300);
+check('APU AVAIL memo on E/WD', (await ewd()).includes('0000170'));
+await page.screenshot({ path: `${out}/05-apu-avail-ecam.png` });
+await page.waitForFunction(() => document.querySelector('figure[aria-label="System display"] svg')?.getAttribute('aria-label') === 'SD DOOR page', null, { timeout: 15000 }).catch(() => {});
+check('SD returns to DOOR once APU N > 95 % confirmed', (await sdLabel()) === 'SD DOOR page');
+await tap('cond.apubleed');
+await page.waitForTimeout(1500);
+check('APU BLEED memo replaces APU AVAIL', (await ewd()).includes('0000180') && !(await ewd()).includes('0000170'));
+await page.click('.ecp-key:has-text("ELEC")');
+await page.waitForTimeout(300);
+check('ECP ELEC key calls ELEC page and lights', (await sdLabel()) === 'SD ELEC page' && (await page.locator('.ecp-key.lit:has-text("ELEC")').count()) === 1);
+await page.screenshot({ path: `${out}/06-elec-page.png` });
 // Guard: IDG needs guard lifted
 await tap('elec.idg1');
 check('IDG 1 guard lifts on first tap (no disconnect)', (await page.locator('[data-control="elec.idg1"] .guard.open').count()) === 1);

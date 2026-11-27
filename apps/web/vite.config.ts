@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 
 export default defineConfig({
+  base: './',
   plugins: [react()],
   server: { fs: { allow: [repoRoot] }, port: 5173 },
   worker: { format: 'es' },

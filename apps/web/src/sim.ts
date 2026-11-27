@@ -24,6 +24,9 @@ export const EXTRA_VARS = [
   'ELEC_DC_ESS_BUS_IS_POWERED', 'ELEC_DC_BAT_BUS_IS_POWERED', 'ELEC_DC_HOT_1_BUS_IS_POWERED', 'ELEC_DC_HOT_2_BUS_IS_POWERED', 'EXT_PWR_AVAIL:1',
   'APU_N', 'APU_EGT', 'APU_FLAP_OPEN_PERCENTAGE', 'ADIRS_REMAINING_IR_ALIGNMENT_TIME', 'HYD_GREEN_SYSTEM_1_SECTION_PRESSURE',
   'HYD_BLUE_SYSTEM_1_SECTION_PRESSURE', 'HYD_YELLOW_SYSTEM_1_SECTION_PRESSURE', 'OVHD_INTLT_ANN',
+  // ECAM inputs owned by the trainer (FBW Rust variables are all subscribed)
+  'CABIN SEATBELTS ALERT SWITCH', 'XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION', 'XMLVAR_ENG_MODE_SEL', 'ENGINE_STATE:1', 'ENGINE_STATE:2',
+  'LIGHTING_LANDING_2', 'LIGHTING_LANDING_3', 'BUTTON_OVHD_ANTI_ICE_ENG_1_POSITION', 'BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION', 'BRAKE_FAN_BTN_PRESSED',
 ];
 
 function allVars(): string[] {
@@ -44,7 +47,7 @@ export async function coldAndDark() {
 
 export const ready = client.ready.then(async () => {
   client.variableNames.forEach((n) => fbwNames.add(n));
-  client.subscribe(allVars());
+  client.subscribe([...new Set([...client.variableNames, ...allVars()])]);
   await coldAndDark();
 });
 
@@ -60,8 +63,16 @@ export function useSim<T>(fn: () => T): T {
   return useSyncExternalStore((cb) => client.onFrame(cb), get, get);
 }
 
-export function useReady() {
+export function useReady(): { ready: boolean; error: string | null } {
   const [r, setR] = useState(false);
-  useEffect(() => { ready.then(() => setR(true)); }, []);
-  return r;
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    ready.then(() => setR(true));
+    worker.addEventListener('error', (e) => setError(e.message || 'The simulator worker failed to load.'));
+    worker.addEventListener('message', (e: MessageEvent) => { if (e.data?.t === 'error') setError(String(e.data.message)); });
+    const t = window.setTimeout(() => setError((x) => x ?? 'The simulator did not start within 20 s. This browser may block WebAssembly in this page.'), 20000);
+    ready.then(() => window.clearTimeout(t));
+    return () => window.clearTimeout(t);
+  }, []);
+  return { ready: r, error: r ? null : error };
 }

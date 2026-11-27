@@ -149,6 +149,8 @@ impl SimCore {
         }
         core.set("OVHD_ELEC_BAT_1_PB_IS_AUTO", 0.);
         core.set("OVHD_ELEC_BAT_2_PB_IS_AUTO", 0.);
+        // FBW seeds APU BLEED ON; a cold & dark aircraft has it OFF (normal before APU start).
+        core.set("OVHD_PNEU_APU_BLEED_PB_IS_ON", 0.);
         core.step(100.);
         core.sim_time_s = 0.;
         core.recording = true;

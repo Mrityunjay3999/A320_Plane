@@ -10,6 +10,9 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | Default fuel load (2 × 1200 gal inner, 2 × 228 gal outer, centre empty) | MSFS normally provides tank quantities; trainer default, will be adjustable in the instructor station | Scenario value |
 | Fuel pump power buses (L1/R1 on AC 1, L2/R2 on AC 2) and pump pressure logic | MSFS circuit config replaced by trainer aux logic (`packages/sim-core/src/aux_systems.rs`) | Replace when FBW fuel pumps are modelled in Rust |
 | ELAC/SEC/FAC health (FAULT lights) | FBW computes this in C++ (`fbw-a32nx/src/wasm/fbw_a320`), not compiled yet. Stand-in: healthy when pb ON and supply DC bus powered (ELAC1/SEC1/FAC1 DC ESS, others DC 2) | Phase 7 compiles the FBW computers |
+| Cold & dark: APU BLEED pb OFF | FBW Rust seeds the pb ON; trainer cold & dark sets it OFF (normal configuration before APU start) | Seed choice |
+| FWC flight phase | Simplified to phase 1 (engines stopped) / 2 (an engine running) until the FBW flight-phase logic (FwsLegacyFlightPhases.ts) is ported in Phase 7 | Simplification |
+| IR IN ALIGN memo time | FBW reads align minutes from the IR discrete word; trainer derives them from ADIRS_REMAINING_IR_ALIGNMENT_TIME | Equivalent source |
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
 
 <!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->

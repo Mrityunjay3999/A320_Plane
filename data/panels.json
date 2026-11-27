@@ -5371,20 +5371,35 @@
    "simVar": "OVHD_COND_CKPT_SELECTOR_KNOB",
    "positions": [
     {
-     "label": "COLD",
-     "value": 0
+     "label": "COLD 18",
+     "value": 18
     },
     {
-     "label": "NORM",
-     "value": 150
+     "label": "20",
+     "value": 20
     },
     {
-     "label": "HOT",
-     "value": 300
+     "label": "22",
+     "value": 22
+    },
+    {
+     "label": "24",
+     "value": 24
+    },
+    {
+     "label": "26",
+     "value": 26
+    },
+    {
+     "label": "28",
+     "value": 28
+    },
+    {
+     "label": "HOT 30",
+     "value": 30
     }
    ],
-   "initial": 150,
-   "description": "Zone temperature selector (about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT).",
+   "description": "Zone temperature selector: about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT. FBW reads the selected temperature in °C.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/",
    "docHeading": "COCKPIT, FWD CABIN, AFT CABIN",
    "impl": "fbw-rust",
@@ -5414,20 +5429,35 @@
    "simVar": "OVHD_COND_FWD_SELECTOR_KNOB",
    "positions": [
     {
-     "label": "COLD",
-     "value": 0
+     "label": "COLD 18",
+     "value": 18
     },
     {
-     "label": "NORM",
-     "value": 150
+     "label": "20",
+     "value": 20
     },
     {
-     "label": "HOT",
-     "value": 300
+     "label": "22",
+     "value": 22
+    },
+    {
+     "label": "24",
+     "value": 24
+    },
+    {
+     "label": "26",
+     "value": 26
+    },
+    {
+     "label": "28",
+     "value": 28
+    },
+    {
+     "label": "HOT 30",
+     "value": 30
     }
    ],
-   "initial": 150,
-   "description": "Zone temperature selector (about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT).",
+   "description": "Zone temperature selector: about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT. FBW reads the selected temperature in °C.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/",
    "docHeading": "COCKPIT, FWD CABIN, AFT CABIN",
    "impl": "fbw-rust",
@@ -5457,20 +5487,35 @@
    "simVar": "OVHD_COND_AFT_SELECTOR_KNOB",
    "positions": [
     {
-     "label": "COLD",
-     "value": 0
+     "label": "COLD 18",
+     "value": 18
     },
     {
-     "label": "NORM",
-     "value": 150
+     "label": "20",
+     "value": 20
     },
     {
-     "label": "HOT",
-     "value": 300
+     "label": "22",
+     "value": 22
+    },
+    {
+     "label": "24",
+     "value": 24
+    },
+    {
+     "label": "26",
+     "value": 26
+    },
+    {
+     "label": "28",
+     "value": 28
+    },
+    {
+     "label": "HOT 30",
+     "value": 30
     }
    ],
-   "initial": 150,
-   "description": "Zone temperature selector (about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT).",
+   "description": "Zone temperature selector: about 18 °C at COLD, 24 °C at 12 o'clock, 30 °C at HOT. FBW reads the selected temperature in °C.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ac/",
    "docHeading": "COCKPIT, FWD CABIN, AFT CABIN",
    "impl": "fbw-rust",
@@ -6253,7 +6298,7 @@
    "positions": [
     {
      "label": "AUTO",
-     "value": -3000
+     "value": -4000
     },
     {
      "label": "-2",
@@ -6292,7 +6337,6 @@
      "value": 14000
     }
    ],
-   "initial": -3000,
    "description": "AUTO: landing elevation comes from the FMGS. Out of AUTO the selected elevation (−2000 to 14 000 ft) is used for cabin pressure scheduling.",
    "docPage": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/cab-press/",
    "docHeading": "LDG ELEV sel",

@@ -17,7 +17,7 @@
     "typecheck": "tsc -p .",
     "dev": "npm run build:data && npm --workspace @a320pt/web run dev",
     "build": "npm run build:wasm && npm run build:data && npm --workspace @a320pt/web run build",
-    "build:data": "tsx tools/build-panels.ts && tsx tools/gen-failures.ts",
+    "build:data": "tsx tools/build-panels.ts && tsx tools/gen-failures.ts && tsx tools/extract-ecam.ts",
     "extract:panels": "tsx tools/extract-panels.ts ovhd",
     "audit:coverage": "tsx tools/audit-coverage.ts",
     "e2e": "node tests/e2e/cold-dark-to-extpwr.mjs"

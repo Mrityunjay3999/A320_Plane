@@ -3,9 +3,13 @@
   "panel": "ovhd.aircond",
   "label": "FWD CABIN",
   "positions": [
-    "COLD",
-    "NORM",
-    "HOT"
+    "COLD 18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28",
+    "HOT 30"
   ],
   "mechanics": {
     "kind": "knob",
@@ -18,14 +22,26 @@
   "controlPower": "Modelled inside FBW Rust (the system ignores commands when its computer is unpowered).",
   "lightPower": "n/a",
   "simWrites": {
-    "COLD": {
-      "OVHD_COND_FWD_SELECTOR_KNOB": 0
+    "20": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 20
     },
-    "NORM": {
-      "OVHD_COND_FWD_SELECTOR_KNOB": 150
+    "22": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 22
     },
-    "HOT": {
-      "OVHD_COND_FWD_SELECTOR_KNOB": 300
+    "24": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 24
+    },
+    "26": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 26
+    },
+    "28": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 28
+    },
+    "COLD 18": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 18
+    },
+    "HOT 30": {
+      "OVHD_COND_FWD_SELECTOR_KNOB": 30
     }
   },
   "systemEffects": "FBW Rust system model (see source).",
