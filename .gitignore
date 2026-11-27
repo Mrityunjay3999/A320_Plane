@@ -1,0 +1,6 @@
+node_modules/
+target/
+dist/
+packages/sim-core/pkg/
+*.log
+.DS_Store

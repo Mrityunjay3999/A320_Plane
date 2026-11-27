@@ -1,0 +1,24 @@
+{
+  "name": "a320-procedure-trainer",
+  "private": true,
+  "version": "0.0.1",
+  "description": "A320 Procedure Trainer (unofficial). Not for real-world operational use.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:wasm": "cd packages/sim-core && cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target web --out-dir pkg target/wasm32-unknown-unknown/release/sim_core.wasm",
+    "test:rust": "cd packages/sim-core && cargo test --release",
+    "test": "vitest run",
+    "test:all": "npm run test:rust && npm run build:wasm && vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
