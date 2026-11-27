@@ -4,13 +4,13 @@ import { currentPosition } from '../../../../packages/panel-model/src';
 import { CONTROLS, DATA, io, useSim } from '../sim';
 
 interface ExploreCtx { mode: boolean; setMode(m: boolean): void; open(id: string): void; close(): void; openId: string | null }
-const Ctx = createContext<ExploreCtx>({ mode: false, setMode: () => {}, open: () => {}, close: () => {}, openId: null });
-export const useExplore = () => useContext(Ctx);
+export const ExploreContext = createContext<ExploreCtx>({ mode: false, setMode: () => {}, open: () => {}, close: () => {}, openId: null });
+export const useExplore = () => useContext(ExploreContext);
 
 export function ExploreProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
-  return <Ctx.Provider value={{ mode, setMode, open: setOpenId, close: () => setOpenId(null), openId }}>{children}{openId && <ExploreCard id={openId} onClose={() => setOpenId(null)} />}</Ctx.Provider>;
+  return <ExploreContext.Provider value={{ mode, setMode, open: setOpenId, close: () => setOpenId(null), openId }}>{children}{openId && <ExploreCard id={openId} onClose={() => setOpenId(null)} />}</ExploreContext.Provider>;
 }
 
 const IMPL: Record<string, string> = {

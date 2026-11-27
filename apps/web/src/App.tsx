@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Manual } from './components/Manual';
+const Cockpit3D = lazy(() => import('./three/Cockpit3D'));
 import { client } from './sim';
 import { ExploreProvider, useExplore } from './components/Explore';
 import { Instructor } from './components/Instructor';
@@ -19,6 +20,7 @@ const VIEWS = [
   { id: 'ecam', label: 'ECAM' },
   { id: 'glare', label: 'Glareshield + Main', phase: 5 },
   { id: 'ped', label: 'Pedestal' },
+  { id: '3d', label: '3D flight deck' },
 ] as const;
 
 function Shell() {
@@ -75,6 +77,7 @@ function Shell() {
         {error && <div className="loading error" role="alert">The simulator could not start: {error}</div>}
         {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="main" label="Main panel: gear, autobrake, brakes" /><OverheadView area="pedestal" label="Pedestal" /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
+        {ready && view === '3d' && <Suspense fallback={<div className="loading">Loading 3D flight deck…</div>}><Cockpit3D /></Suspense>}
         {ready && view === 'aft' && <OverheadView area="ovhd-aft" label="Overhead panel, aft" />}
         {ready && view === 'ecam' && <EcamView />}
         {ready && view === 'ped' && <><div className="pedestal-mcdus"><Mcdu side={1} /><Mcdu side={2} /></div><OverheadView area="pedestal" label="Pedestal" /></>}

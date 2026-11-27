@@ -26,8 +26,8 @@ export function titleText(t: { code?: string; group?: string; text?: string }): 
 
 // ----------------------------------------------------------------- shared SD state
 interface EcamCtx { sd: SdLogic; fwc: Fwc; out: FwcOutput | null; page: SdPage; manual: boolean; status: boolean; setStatus(v: boolean): void; refresh(): void }
-const Ctx = createContext<EcamCtx | null>(null);
-const useEcam = () => useContext(Ctx)!;
+export const EcamContext = createContext<EcamCtx | null>(null);
+const useEcam = () => useContext(EcamContext)!;
 
 export function EcamProvider({ children }: { children: ReactNode }) {
   const sd = useMemo(() => new SdLogic(), []);
@@ -54,7 +54,7 @@ export function EcamProvider({ children }: { children: ReactNode }) {
     setPg((prev) => (prev.page === page && prev.manual === p.manual ? prev : { page, manual: p.manual }));
   }), [sd, fwc]);
   const page = status ? 'STS' : pg.page;
-  return <Ctx.Provider value={{ sd, fwc, out, page, manual: pg.manual || status, status, setStatus, refresh: () => force((x) => x + 1) }}>{children}</Ctx.Provider>;
+  return <EcamContext.Provider value={{ sd, fwc, out, page, manual: pg.manual || status, status, setStatus, refresh: () => force((x) => x + 1) }}>{children}</EcamContext.Provider>;
 }
 
 function summary(o: FwcOutput) {

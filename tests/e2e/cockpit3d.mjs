@@ -1,0 +1,85 @@
+// E2E (Phase 10): 3D flight deck. Quick views, raycast lever interaction with animation, live panels
+// operable in 3D, every control reachable in 3D, non-blank render per view, fps report.
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const url = process.argv[2] ?? 'http://localhost:4173';
+const out = process.argv[3] ?? '.';
+const panels = JSON.parse(readFileSync(new URL('../../data/panels.json', import.meta.url), 'utf8'));
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+const check = (name, v, extra = '') => { console.log(`${v ? 'PASS' : 'FAIL'} ${name}${extra ? ` (${extra})` : ''}`); if (!v) process.exitCode = 1; };
+await page.addInitScript(() => localStorage.setItem('a320pt.seenStart', '1'));
+await page.goto(url);
+await page.waitForSelector('[data-control="elec.bat1"]', { timeout: 20000 });
+await page.keyboard.press('7');
+await page.waitForFunction(() => !!window.__a320_3d, null, { timeout: 30000 });
+check('3D view opens with key 7 and WebGL renders', (await page.locator('.cockpit3d canvas').count()) === 1);
+
+// every control is reachable in 3D: as a live panel control or as a 3D mesh
+const meshes = await page.evaluate(() => window.__a320_3d_meshes());
+const in3d = new Set(await page.evaluate(() => [...document.querySelectorAll('[data-panel3d] [data-control]')].map((e) => e.getAttribute('data-control'))));
+const missing = panels.controls.map((c) => c.id).filter((id) => !in3d.has(id) && !meshes.includes(id));
+check(`all ${panels.controls.length} controls present in 3D`, missing.length === 0, missing.slice(0, 10).join(', '));
+
+// quick views
+const views = { c: 'Captain seat', f: 'First officer seat', o: 'Overhead (forward)', a: 'Overhead (aft)', g: 'Glareshield / FCU', m: 'Main panel / ECAM', d: 'Pedestal', x: 'Outside (windshield)' };
+for (const [k, name] of Object.entries(views)) {
+  await page.keyboard.press(k);
+  await page.waitForTimeout(1600);
+  const s = await page.evaluate(() => window.__a320_3d);
+  const shot = await page.locator('.cockpit3d').screenshot({ path: `${out}/3d-view-${k}.png` });
+  // non-blank: count distinct byte values in the PNG payload as a cheap variance proxy
+  const distinct = new Set(shot.subarray(200, 20000)).size;
+  check(`quick view ${k.toUpperCase()}: ${name}`, s.view === name && distinct > 100, `pitch ${s.pitch.toFixed(2)}`);
+}
+
+// raycast lever interaction (pedestal view): click ahead of the thrust lever → one detent forward
+await page.keyboard.press('d');
+await page.waitForTimeout(1800);
+const box = await page.locator('.cockpit3d canvas').boundingBox();
+const at = async (name) => { const q = await page.evaluate((n) => window.__a320_3d_project(n), name); const x = box.x + q[0], y = box.y + q[1]; const top = await page.evaluate(([px, py]) => document.elementFromPoint(px, py)?.tagName, [x, y]); return { x, y, top }; };
+const a0 = await page.evaluate(() => window.__a320_3d_angle('thr.lever1'));
+const p = await at('lever3d-fwd:thr.lever1');
+check('thrust lever is not covered by a panel in the pedestal view', p.top === 'CANVAS', p.top);
+await page.mouse.click(p.x, p.y);
+await page.waitForTimeout(600);
+let tla = (await page.evaluate(() => window.__a320_3d)).tla;
+check('3D click moves thrust lever 1 from IDLE to CL', tla[0] === 25 && tla[1] === 0, `TLA ${tla}`);
+const a1 = await page.evaluate(() => window.__a320_3d_angle('thr.lever1'));
+check('thrust lever mesh animates to the new detent', Math.abs(a1 - a0) > 0.3, `${a0.toFixed(2)} → ${a1.toFixed(2)}`);
+const pb = await at('lever3d-aft:thr.lever1');
+await page.mouse.click(pb.x, pb.y);
+await page.waitForTimeout(400);
+tla = (await page.evaluate(() => window.__a320_3d)).tla;
+check('3D click behind the lever moves it back to IDLE', tla[0] === 0, `TLA ${tla}`);
+const f0 = await page.evaluate(() => window.__a320_3d_angle('flaps.lever'));
+const fl = await at('lever3d-aft:flaps.lever');
+await page.mouse.click(fl.x, fl.y);
+await page.waitForTimeout(800);
+const f1 = await page.evaluate(() => window.__a320_3d_angle('flaps.lever'));
+check('flaps lever: a 3D click moves it one detent (0 → 1) and it animates', Math.abs(f1 - f0) > 0.2, `${f0.toFixed(2)} → ${f1.toFixed(2)}`);
+
+// live panel in 3D: BAT 1 on the overhead (view O), same behaviour as 2D
+await page.keyboard.press('o');
+await page.waitForTimeout(1800);
+const bat = page.locator('[data-panel3d="ovhd"] [data-control="elec.bat1"] button.pb');
+const pressed = () => page.locator('[data-panel3d="ovhd"] [data-control="elec.bat1"] button.pb').getAttribute('aria-pressed');
+const litBefore = await pressed();
+await bat.dispatchEvent('pointerdown', { button: 0, pointerId: 1 }); await page.waitForTimeout(60); await bat.dispatchEvent('pointerup', { button: 0, pointerId: 1 });
+await page.waitForTimeout(800);
+const litAfter = await pressed();
+check('BAT 1 pushbutton operates inside the 3D overhead', litBefore !== litAfter, `aria-pressed ${litBefore} → ${litAfter}`);
+await page.screenshot({ path: `${out}/3d-overhead-bat.png` });
+
+await page.click('.v3d-bar button:has-text("Night")');
+await page.waitForTimeout(800);
+await page.screenshot({ path: `${out}/3d-night.png` });
+check('night lighting toggle', (await page.locator('.v3d-bar button:has-text("Day")').count()) === 1);
+const fps = (await page.evaluate(() => window.__a320_3d)).fps;
+console.log(`INFO fps in this headless software renderer: ${fps} (not representative of a GPU)`);
+check('no page errors', errors.length === 0);
+if (errors.length) console.log(errors);
+await browser.close();

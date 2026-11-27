@@ -291,3 +291,22 @@ footer { padding: 8px 16px; font-size: 12px; color: var(--muted); background: va
 .glossary dt { font-weight: 700; color: var(--accent); } .glossary dd { margin: 0 0 4px; }
 .tutorial li { margin-bottom: 10px; }
 kbd { background: #0005; border: 1px solid #0009; border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+
+/* ---- 3D flight deck (Phase 10) ---- */
+.cockpit3d { position: relative; height: calc(100vh - 120px); min-height: 480px; background: #000; }
+.cockpit3d canvas { touch-action: none; }
+.v3d-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; z-index: 20; pointer-events: none; }
+.v3d-bar > * { pointer-events: auto; }
+.v3d-bar button { min-height: 40px; padding: 0 10px; border-radius: 6px; border: 1px solid #000; background: #2b3036e6; color: var(--text); cursor: pointer; }
+.v3d-bar button.on { background: #1f4f7ae6; border-color: var(--accent); }
+.v3d-bar .hint { background: #000a; padding: 4px 8px; border-radius: 6px; font-size: 12px; }
+.p3d { background: var(--panel, #4a5560); }
+.p3d-main { display: grid; grid-template-columns: repeat(5, 380px); gap: 16px; padding: 20px; align-items: start; }
+.p3d-lower { display: grid; grid-template-columns: 380px 380px 380px 784px; gap: 16px; padding: 12px 20px; align-items: start; }
+.p3d-lower > :nth-child(2) { grid-column: 3; }
+.p3d-isis { display: flex; flex-direction: column; gap: 8px; }
+.p3d-flow { display: flex !important; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.p3d-glare { display: flex; flex-direction: column; gap: 8px; }
+.p3d-ped { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+.p3d-ped .pedestal-mcdus { display: flex; flex-wrap: nowrap; gap: 8px; }
+.p3d-ped .pedestal-mcdus > * { flex: 1 1 0; min-width: 0; }

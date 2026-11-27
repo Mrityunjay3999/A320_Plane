@@ -47,3 +47,7 @@ npm run e2e                    # Playwright flow against a running dev server
 ## Offline / install
 
 The production build is a PWA: after the first visit it works offline and can be installed (browser menu → Install app). Press **H** in the app for the manual and keyboard shortcuts.
+
+## 3D flight deck
+
+Press **7** (or open the "3D flight deck" tab). Quick views: C captain, F first officer, O overhead, A overhead aft, G glareshield/FCU, M main panel/ECAM, D pedestal, X outside. Drag to look around, wheel to zoom.

@@ -2,7 +2,20 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
-Next: **Phase 10**: 3D flight deck.
+Next: **Phase 11**: completeness items (7B), VR and walk-around status.
+
+## Phase 10: 3D flight deck — DONE WITH GAPS (2026-11-28)
+
+Launch: `npm install && npm run dev`, open http://localhost:5173, then press **7** (or the "3D flight deck" tab). Live site: same tab.
+
+- **Technology**: Three.js 0.170 + React Three Fiber 8 + drei 9 (all MIT), loaded on demand (separate 840 kB chunk) so the 2D trainer stays light.
+- **Model**: procedural, built in code (`apps/web/src/three/Cockpit3D.tsx`): floor, roof, side walls and consoles, windshield with frames and side windows, glareshield hood, main panel and knee panel, pedestal, overhead housing, two seats, two sidesticks. Original geometry with approximate A320 proportions; no Blender (not available in the build environment), no MSFS or Airbus assets.
+- **Live panels**: the real 2D panels are placed in 3D with CSS3D transforms at real-world scale (overhead fwd 0.95 m wide, pedestal 0.5 m, DU row 1.4 m...): overhead forward and aft, glareshield (EFIS, FCU, MASTER WARN/CAUT), PFD/ND/E-WD row, ISIS/clock/SD/gear row, ECP and both MCDUs, pedestal rear panels. Every control works exactly as in 2D (same `operate()`), including guards, knobs, MCDU keys and explain cards.
+- **3D levers** (raycast meshes, click ahead/behind to move one detent, animated from the sim variables): both thrust levers, speed brake, flaps, parking brake, gear lever. Sidesticks are visual only (no flight model).
+- **Views and camera**: quick views (keys) **C** captain seat, **F** first officer seat, **O** overhead forward, **A** overhead aft, **G** glareshield/FCU, **M** main panel/ECAM, **D** pedestal, **X** outside through the windshield. Drag the background to look around, mouse wheel to zoom. View bar at the bottom.
+- **Environment**: sky and ground with a runway that scrolls with ground speed and drops away with height (follows the Phase 7 flight profile); day/night toggle; dome light follows the DOME switch (OFF/DIM/BRT).
+- **Tests** (`tests/e2e/cockpit3d.mjs`, 19 checks): all 324 controls present in 3D (panel or mesh), 8 quick views reach their pose and render non-blank images, a raycast click moves thrust lever 1 IDLE→CL and back and the mesh animates, flaps lever moves one detent from a 3D click, the BAT 1 pb works inside the 3D overhead, night toggle, no page errors.
+- Gaps: fps target not measurable in the container (headless software renderer gives about 3 fps; the scene is small: ~60 meshes plus the CSS3D panels). Panels are always drawn above the 3D geometry (CSS3D layer), so a mesh cannot hide a panel. Sidestick, tiller, rudder pedals, pitch trim wheels and ENG MASTER levers are not 3D meshes (the trim and ENG MASTER controls work on the 3D pedestal panel). No positional audio yet (clicks are not panned). VR (10A.7) and walk-around (10A.8) belong to Phase 11.
 
 ## Phase 9: Polish — DONE WITH GAPS (2026-11-28)
 
