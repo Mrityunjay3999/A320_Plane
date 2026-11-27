@@ -2,7 +2,23 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
-Next: **Phase 7**: scripted flight profiles, FWC flight phases, T.O/LDG memos.
+Next: **Phase 9**: polish (overhead aft, PWA, docs pages). Phase 8 (JSBSim flight model, optional) is deferred, see below.
+
+## Phase 8: JSBSim flight model — DEFERRED (optional phase)
+
+Not started. The scripted flight profile of Phase 7 provides the world inputs the systems and the FWC need. A JSBSim WASM build, sidestick flying and FBW's ELAC/SEC/FAC/FMGC (C++, needs Emscripten) remain open items.
+
+## Phase 7: Flight phases via scripted profiles — DONE (2026-11-28)
+
+- **FWC flight phases 1–10** ported line by line from FBW `FwsLegacyFlightPhases.ts`, with FBW's NXLogic confirm, memory and monostable nodes (`packages/ecam/src/phases.ts`). The old ground-only stand-in is gone from the UI.
+- **T.O MEMO and LDG MEMO** (PseudoFWC 2995-3022, 7052, 7084), **T.O INHIBIT / LDG INHIBIT** (2377-2382), memo inhibition of the left memos while T.O/LDG memo shows, PARK BRK memo in phases 1, 2, 9, 10.
+- **ECP T.O CONFIG** key works: T.O memo forced in phase 2/9, "T.O CONFIG NORMAL" when the configuration is good, CONFIG warnings (red, CRC): FLAPS, SLATS, SPD BRK, PITCH TRIM, RUD TRIM, PARK BRK ON (phase 3), with FBW's memory-node behaviour on the take-off roll.
+- **Flight-phase inhibition** now real: e.g. GEN 1 FAULT during the take-off roll stays hidden in phases 3–5 and appears in phase 6.
+- **Scripted flight profile** (`packages/flight`): a kinematic world (not a flight model) that responds to thrust levers, parking brake, flaps and gear: taxi, take-off roll (rejected take-off when levers go to idle), rotation at VR, climb, cruise, descent, 3° approach with flare, rollout, taxi in. It writes FBW's world inputs through a new WASM call `setWorld` (one input-log event per update, so snapshots replay it). Instructor station: start/stop, taxi, descend, skip to runway/cruise/final, live FWC phase readout.
+- **Cold & dark audit**: a new test checks every FBW-owned control starts at its documented position. It found five values MSFS normally seeds: parking brake was released, gear lever UP, A/SKID OFF (so autobrake could never arm), ND not in ARC. All fixed in the Rust cold & dark state.
+- **Fixes**: SD WHEEL brake temperatures are ARINC words (showed garbage numbers), MCDU flex temperature now feeds the FWC.
+- Tests: Vitest 309 files / 739 tests incl. `tests/flight.spec.ts` (a full flight through phases 2→3→4→5→6→7→8→9→10→1 with memos, inhibits and CONFIG warnings; rejected take-off 4→8→9; CONFIG PARK BRK; CONFIG trims/speed brake on the T.O CONFIG test). New E2E `tests/e2e/flight.mjs` (taps only: T.O CONFIG memo, take-off to phase 5).
+- Gaps: no radio altimeter model (the profile provides the height); trims and speed brake come from stand-ins because FBW's FCDC/FAC are C++; the FWC "RCL overrides inhibit" path is not modelled; a restored snapshot keeps the world state but stops the profile.
 
 ## Phase 6: Training engine — DONE (2026-11-28)
 

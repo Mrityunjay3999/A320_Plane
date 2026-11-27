@@ -68,6 +68,12 @@ impl Sim {
             latitude_deg: lat_deg,
         });
     }
+    /// Scripted flight profile world state, see `SimCore::apply_world`.
+    #[wasm_bindgen(js_name = setWorld)]
+    #[allow(clippy::too_many_arguments)]
+    pub fn set_world(&mut self, on_ground: bool, ias_kt: f64, tas_kt: f64, gs_kt: f64, pressure_alt_ft: f64, agl_ft: f64, vs_fpm: f64, heading_deg: f64, mach: f64) {
+        self.core.apply_world([on_ground as u8 as f64, ias_kt, tas_kt, gs_kt, pressure_alt_ft, agl_ft, vs_fpm, heading_deg, mach]);
+    }
     /// Input log (save format), see `SimCore::log_to_text`.
     #[wasm_bindgen(js_name = inputLog)]
     pub fn input_log(&self) -> String {

@@ -228,7 +228,31 @@ function fltCtl(comp: 'ELAC' | 'SEC', n: number, code: string, line: number): Al
   };
 }
 
+// ------------------------------------------------------------------ T.O CONFIG warnings
+/**
+ * CONFIG warnings (PseudoFWC.ts 5818-6004, 6207): activation comes from the ported memory nodes
+ * in phases.ts (Fws), exposed as FWS_CONFIG_* virtual variables. Title: red underlined CONFIG.
+ */
+function config(key: string, v: string, title: string, codes: [string, string], line: number, sysPage: SysPage, inhib = [5, 6, 7, 8]): AlertDef {
+  return {
+    key, title: { text: `\x1b<2m\x1b4mCONFIG\x1bm\x1b<2m${title}` }, level: 3, phaseInhib: inhib, sysPage,
+    active: (c) => on(c, v),
+    lines: [{ code: codes[1], show: always }],
+    source: `${FWC}:${line}`, status_: 'verified', activation: 'fbw',
+    note: 'Inputs: SFCC words (FBW Rust); trims and speed brake from trainer stand-ins (FCDC/FAC not compiled)',
+  };
+}
+const CONFIG_ALERTS: AlertDef[] = [
+  config('CONFIG SLATS', 'FWS_CONFIG_SLATS', '', ['270008501', '270008502'], 5818, null),
+  config('CONFIG FLAPS', 'FWS_CONFIG_FLAPS', '', ['270009001', '270009002'], 5830, null),
+  config('CONFIG SPD BRK', 'FWS_CONFIG_SPD_BRK', '', ['270034001', '270034002'], 5939, 'FCTL'),
+  config('CONFIG PITCH TRIM', 'FWS_CONFIG_PITCH_TRIM', ' PITCH TRIM', ['270024001', '270024002'], 5927, 'FCTL'),
+  config('CONFIG RUD TRIM', 'FWS_CONFIG_RUD_TRIM', ' RUD TRIM', ['270037301', '270037302'], 5993, 'FCTL'),
+  { ...config('CONFIG PARK BRK', 'FWS_CONFIG_PARK_BRK', ' PARK BRK ON', ['320005001', ''], 6207, null, [1, 4, 5, 6, 7, 8, 9, 10]), lines: [] },
+];
+
 export const ALERTS: AlertDef[] = [
+  ...CONFIG_ALERTS,
   engFire(1), engFire(2), apuFire, emerConfig,
   hydLoPr('G'), hydLoPr('B'), hydLoPr('Y'),
   genFault(1), genFault(2), apuGenFault, genOff(1), genOff(2),

@@ -89,6 +89,8 @@ pub enum InputEvent {
     Fail(u64),
     Unfail(u64),
     Env(bool, f64, f64, f64, f64),
+    /// Scripted flight profile world state (see `apply_world`).
+    World([f64; 9]),
 }
 
 pub const DEFAULT_FUEL_GAL: &[(&str, f64)] = &[
@@ -160,6 +162,11 @@ impl SimCore {
         core.set("OVHD_ELEC_BAT_2_PB_IS_AUTO", 0.);
         // FBW seeds APU BLEED ON; a cold & dark aircraft has it OFF (normal before APU start).
         core.set("OVHD_PNEU_APU_BLEED_PB_IS_ON", 0.);
+        // Values MSFS (not FBW Rust) seeds in a parked aircraft: parking brake set, gear lever
+        // down, A/SKID & N/W STRG ON, ND in ARC. Found by the initial-value audit (Phase 7).
+        for (n, v) in [("PARK_BRAKE_LEVER_POS", 1.), ("GEAR_LEVER_POSITION_REQUEST", 1.), ("ANTISKID BRAKES ACTIVE", 1.), ("EFIS_L_ND_MODE", 3.), ("EFIS_R_ND_MODE", 3.)] {
+            core.set(n, v);
+        }
         // ENG MODE SEL rests in NORM (MSFS would seed the ignition switch).
         core.set("TURB ENG IGNITION SWITCH EX1:1", 1.);
         core.step(100.);
@@ -206,6 +213,7 @@ impl SimCore {
             InputEvent::Unfail(id) => {
                 self.unfail(id);
             }
+            InputEvent::World(w) => self.apply_world(w),
             InputEvent::Env(g, t, p, ias, lat) => self.apply_environment(&Environment {
                 on_ground: g,
                 ambient_temperature_c: t,
@@ -225,6 +233,7 @@ impl SimCore {
                 InputEvent::Fail(id) => format!("{t}\tfail\t{id}"),
                 InputEvent::Unfail(id) => format!("{t}\tunfail\t{id}"),
                 InputEvent::Env(g, a, b, c, d) => format!("{t}\tenv\t{}\t{a}\t{b}\t{c}\t{d}", *g as u8),
+                InputEvent::World(w) => format!("{t}\tworld\t{}", w.iter().map(|x| x.to_string()).collect::<Vec<_>>().join("\t")),
             };
             out.push_str(&line);
             out.push('\n');
@@ -241,6 +250,11 @@ impl SimCore {
                     "set" => InputEvent::Set(p.get(2)?.to_string(), p.get(3)?.parse().ok()?),
                     "fail" => InputEvent::Fail(p.get(2)?.parse().ok()?),
                     "unfail" => InputEvent::Unfail(p.get(2)?.parse().ok()?),
+                    "world" => {
+                        let mut w = [0.; 9];
+                        for (i, x) in w.iter_mut().enumerate() { *x = p.get(2 + i)?.parse().ok()?; }
+                        InputEvent::World(w)
+                    }
                     "env" => InputEvent::Env(
                         *p.get(2)? == "1",
                         p.get(3)?.parse().ok()?,
@@ -334,6 +348,28 @@ impl SimCore {
             let v = self.get(from);
             self.set_raw(to, v);
         }
+    }
+
+    /// World state for scripted flight profiles (trainer kinematics, not a flight model):
+    /// [on_ground, ias_kt, tas_kt, gs_kt, pressure_alt_ft, agl_ft, vs_fpm, heading_deg, mach].
+    /// Writes the same simulator variables MSFS provides to FBW's systems (UpdateContext keys),
+    /// with an ISA atmosphere at the given pressure altitude.
+    pub fn apply_world(&mut self, w: [f64; 9]) {
+        self.record(InputEvent::World(w));
+        let [g, ias, tas, gs, alt, agl, vs, hdg, mach] = w;
+        self.bed.set_on_ground(g > 0.5);
+        let isa_t = if alt < 36089. { 15. - 1.98 * alt / 1000. } else { -56.5 };
+        let p_inhg = 29.92126 * (1. - 6.8756e-6 * alt.min(36089.)).powf(5.2559)
+            * if alt > 36089. { (-(alt - 36089.) / 20806.).exp() } else { 1. };
+        for (n, v) in [
+            ("AIRSPEED INDICATED", ias), ("AIRSPEED TRUE", tas), ("GPS GROUND SPEED", gs),
+            ("PRESSURE ALTITUDE", alt), ("PLANE ALT ABOVE GROUND", if g > 0.5 { 0. } else { agl }),
+            ("VELOCITY WORLD Y", vs), ("VELOCITY BODY Z", tas * 1.68781), ("PLANE HEADING DEGREES TRUE", hdg),
+            ("AIRSPEED MACH", mach), ("AMBIENT TEMPERATURE", isa_t), ("AMBIENT PRESSURE", p_inhg),
+        ] {
+            self.set_raw(n, v);
+        }
+        self.aux.vars.insert("TRAINER_RADIO_HEIGHT".into(), if g > 0.5 { 0. } else { agl });
     }
 
     pub fn apply_environment(&mut self, env: &Environment) {

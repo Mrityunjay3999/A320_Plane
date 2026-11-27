@@ -2,6 +2,7 @@
 // Flight Warning Computer: memo logic ported from FlyByWire PseudoFWC.ts
 // (fbw-a32nx/src/systems/systems-host/systems/FWC/PseudoFWC.ts @ a8682e49, GPL-3.0).
 // Each memo cites the FBW line of its definition. Inputs read from the sim.
+import type { FwsOutput } from './phases';
 const FWC = 'fbw-a32nx/src/systems/systems-host/systems/FWC/PseudoFWC.ts';
 
 export type Get = (name: string) => number;
@@ -31,10 +32,11 @@ export interface FwcState {
  * 1 = electrical power, engines stopped; 2 = first engine started.
  * FBW computes this in FwsLegacyFlightPhases.ts from many inputs. UNVERIFIED simplification.
  */
-export function computeState(get: Get): FwcState {
+export function computeState(get: Get, fws?: FwsOutput): FwcState {
   // FBW: engine running = FADEC state ON (EngineControlA32NX.cpp states)
   const engineRunning = get('ENGINE_STATE:1') === 1 || get('ENGINE_STATE:2') === 1;
-  const flightPhase = engineRunning ? 2 : 1;
+  // Ported FWC flight phase when the stateful FWS runs (phases.ts); legacy ground-only fallback otherwise.
+  const flightPhase = fws ? fws.phase : engineRunning ? 2 : 1;
   // FBW: alignTime = minutes remaining encoded in the IR discrete word (PseudoFWC.ts ~3049).
   // Trainer: derived from ADIRS_REMAINING_IR_ALIGNMENT_TIME (seconds) written by FBW Rust ADIRS.
   const remaining = get('ADIRS_REMAINING_IR_ALIGNMENT_TIME');
@@ -52,27 +54,50 @@ export function computeState(get: Get): FwcState {
 
 const IR1_CODES: Record<number, string> = { 7: '000003001', 6: '000003004', 5: '000003007', 4: '000003010' };
 
-export function computeMemos(get: Get, s = computeState(get)): MemoLine[] {
+export function computeMemos(get: Get, s = computeState(get), fws?: FwsOutput): MemoLine[] {
   const out: MemoLine[] = [];
   const add = (key: string, code: string, side: 'LEFT' | 'RIGHT', line: number, status: MemoLine['status'] = 'verified', note?: string) =>
     out.push({ key, code, side, source: `${FWC}:${line}`, status, note });
 
-  // ---- LEFT memos (inhibited by T.O / LDG memo, not yet implemented) ----
-  if (s.irsInAlignMemo1) {
+  const spoilersArmed = get('SPOILERS_HANDLE_POSITION') < -0.05;
+  const belts = get('CABIN SEATBELTS ALERT SWITCH') > 0.5;
+  // FBW L:A32NX_NO_SMOKING_MEMO comes from model XML; trainer: switch ON or AUTO. UNVERIFIED.
+  const noSmoking = get('XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION') <= 1;
+  const cabinReady = get('CABIN_READY') > 0.5;
+  const flaps = get('FLAPS_HANDLE_INDEX');
+  // T.O MEMO (PseudoFWC 7052): one line per item, code index from whichCodeToReturn
+  if (fws?.toMemo) {
+    const idx = [get('AUTOBRAKES_ARMED_MODE') === 3 ? 1 : 0, noSmoking && belts ? 3 : 2, cabinReady ? 5 : 4, spoilersArmed ? 7 : 6, flaps >= 1 && flaps <= 3 ? 9 : 8, fws.toConfigNormal ? 11 : 10];
+    for (const i of idx) add('0000010', `0000010${String(i + 1).padStart(2, '0')}`, 'LEFT', 7052);
+  }
+  // LDG MEMO (PseudoFWC 7084). GPWS FLAP 3 pb selects the CONF 3 lines.
+  if (fws?.ldgMemo) {
+    const gearDn = ['LEFT', 'RIGHT', 'NOSE'].every((g) => get(`LGCIU_1_${g}_GEAR_DOWNLOCKED`) > 0.5);
+    const f3 = get('GPWS_FLAPS3') > 0.5;
+    const idx = [gearDn ? 1 : 0, belts ? 3 : 2, cabinReady ? 5 : 4, spoilersArmed ? 7 : 6, !f3 ? (flaps === 4 ? 9 : 8) : flaps === 3 ? 11 : 10];
+    for (const i of idx) add('0000020', `0000020${String(i + 1).padStart(2, '0')}`, 'LEFT', 7084);
+  }
+  // Left memos below carry memoInhibit = T.O or LDG memo shown (PseudoFWC 7139-7335)
+  const memoInhibit = !!fws && (fws.toMemo || fws.ldgMemo);
+  if (fws?.toInhibit) add('0000140', '000014001', 'RIGHT', 7341);
+  if (fws?.ldgInhibit) add('0000150', '000015001', 'RIGHT', 7350);
+
+  // ---- LEFT memos ----
+  if (s.irsInAlignMemo1 && !memoInhibit) {
     // greenSteady when no engine running; amberSteady with an engine running (codes +2)
     const base = IR1_CODES[s.alignTimeMin];
     if (base) add('0000030', s.engineRunning ? String(+base + 2).padStart(9, '0') : base, 'LEFT', 7143);
   }
-  if (s.irsInAlignMemo2) {
+  if (s.irsInAlignMemo2 && !memoInhibit) {
     const t = s.alignTimeMin;
     const code = t === 3 ? '000003101' : t === 2 ? '000003104' : '000003107';
     add('0000031', s.engineRunning ? String(+code + 2).padStart(9, '0') : code, 'LEFT', 7185, 'unverified', 'IR IN ALIGN 1-3 MN code selection follows the >= 4 MN pattern');
   }
   // GND SPLRS ARMED (PseudoFWC 0000055): spoilers armed = speed brake lever in ARM (trainer handle value -0.1)
-  if (get('SPOILERS_HANDLE_POSITION') < -0.05) add('0000055', '000005501', 'LEFT', 7260);
-  if (get('CABIN SEATBELTS ALERT SWITCH') > 0.5) add('0000080', '000008001', 'LEFT', 7269);
+  if (spoilersArmed && !memoInhibit) add('0000055', '000005501', 'LEFT', 7260);
+  if (belts && !memoInhibit) add('0000080', '000008001', 'LEFT', 7269);
   // FBW reads L:A32NX_NO_SMOKING_MEMO (set by model XML). Trainer: switch ON (0). UNVERIFIED for AUTO.
-  if (get('XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION') === 0) add('0000090', '000009001', 'LEFT', 7278, 'unverified', 'NO_SMOKING_MEMO derived from switch ON; AUTO with gear down not modelled');
+  if (get('XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_POSITION') === 0 && !memoInhibit) add('0000090', '000009001', 'LEFT', 7278, 'unverified', 'NO_SMOKING_MEMO derived from switch ON; AUTO with gear down not modelled');
 
   // ---- RIGHT memos ----
   if (get('TURB ENG IGNITION SWITCH EX1:1') === 2) add('0000070', '000007001', 'RIGHT', 7450);
@@ -92,6 +117,6 @@ export function computeMemos(get: Get, s = computeState(get)): MemoLine[] {
   if (ldg(2) || ldg(3)) add('0000190', '000019001', 'RIGHT', 7573, 'unverified', 'Extended as soon as the switch leaves RETRACT');
   if (get('BRAKE_FAN_BTN_PRESSED') > 0.5) add('0000220', '000022001', 'RIGHT', 7587);
   // PARK BRK (PseudoFWC 0000200): parking brake set, flight phases 1, 2, 9, 10 (trainer: lever position, phases 1-2)
-  if (get('PARK_BRAKE_LEVER_POS') > 0.5 && (s.flightPhase === 1 || s.flightPhase === 2)) add('0000200', '000020001', 'RIGHT', 7395);
+  if (get('PARK_BRAKE_LEVER_POS') > 0.5 && [1, 2, 9, 10].includes(s.flightPhase)) add('0000200', '000020001', 'RIGHT', 7395);
   return s.powered ? out : [];
 }

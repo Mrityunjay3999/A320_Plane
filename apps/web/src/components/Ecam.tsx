@@ -3,7 +3,11 @@
 // selection are ports of FlyByWire PseudoFWC.ts / DmcSdPageLogic.ts (packages/ecam).
 // Display drawings are original, laid out after the real displays.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { arinc, computeMemos, parseEcamText, SdLogic, computeState, Fwc, type FwcOutput, type SdPage } from '../../../../packages/ecam/src';
+import { arinc, computeMemos, parseEcamText, SdLogic, computeState, Fwc, Fws, type FwcOutput, type SdPage } from '../../../../packages/ecam/src';
+
+/** FWS logic (flight phases, T.O/LDG memo, CONFIG): one instance for the whole cockpit. */
+export const fws = new Fws();
+const fwsGet = (n: string) => fws.withVars(io.get)(n);
 import messagesJson from '../../../../data/ecam-messages.json';
 import { client, io, useSim } from '../sim';
 import { BleedPage, CondPage, EngPage, FctlPage, FuelPage, HydPage, PressPage, WheelPage } from './SdPages';
@@ -36,9 +40,10 @@ export function EcamProvider({ children }: { children: ReactNode }) {
   useEffect(() => client.onFrame(() => {
     const dt = Math.max(0, client.simTime - last.current);
     last.current = client.simTime;
-    const fp = computeState(io.get).flightPhase;
+    fws.update(io.get, dt);
+    const fp = fws.out.phase;
     const powered = io.get('ELEC_AC_ESS_BUS_IS_POWERED') > 0.5 || io.get('ELEC_DC_ESS_BUS_IS_POWERED') > 0.5;
-    const o = fwc.update(io.get, io.get('SIM ON GROUND') > 0.5, fp, dt);
+    const o = fwc.update(fwsGet, io.get('SIM ON GROUND') > 0.5, fp, dt);
     const fo = powered ? o : { ...o, shown: [], masterWarning: false, masterCaution: false, aural: null, sysPage: null, clrAvailable: false };
     setCrc(fo.aural === 'crc');
     if (fo.aural === 'single') singleChime();
@@ -101,7 +106,7 @@ function EngineBlock({ e, x }: { e: EngInd; x: number }) {
 export function Ewd() {
   const d = useSim(() => ({
     powered: io.get('ELEC_AC_ESS_BUS_IS_POWERED') > 0.5,
-    memos: computeMemos(io.get).map((m) => ({ ...m, text: MESSAGES[m.code]?.text ?? m.code })),
+    memos: computeMemos(fwsGet, computeState(fwsGet, fws.out), fws.out).map((m) => ({ ...m, text: MESSAGES[m.code]?.text ?? m.code })),
     eng: [1, 2].map((n) => {
       const st = io.get(`ENGINE_STATE:${n}`);
       // FADEC powered: engine master ON or engine not OFF (FBW FADEC_POWERED_ENGn also has a 5 min power-up period; UNVERIFIED simplification)
@@ -120,6 +125,7 @@ export function Ewd() {
   return (
     <figure className="du" aria-label="Engine and warning display">
       <svg viewBox="0 0 768 768" className={`du-screen ${d.powered ? '' : 'du-off'}`} role="img" aria-label={d.powered ? `E/WD memos: ${d.memos.map((m) => m.key).join(', ') || 'none'}; alerts: ${(out?.shown ?? []).map((a) => a.def.key).join(', ') || 'none'}` : 'E/WD not powered'}
+        data-memos={d.memos.map((m) => parseEcamText(m.text).map((x) => x.text).join('').trim()).join('|')}
         data-lines={alertLines.map((t) => parseEcamText(t).map((x) => x.text).join('').trim()).join('|')}>
         <rect width="768" height="768" fill="#000" />
         {d.powered && <>
@@ -337,7 +343,7 @@ export function Ecp() {
   return (
     <div className="ecp" aria-label="ECAM control panel">
       <div className="ecp-row">
-        <button className="ecp-key" onClick={() => say('T.O CONFIG test: needs the FWC config logic (Phase 7). No warning generated.')}>T.O<br />CONFIG</button>
+        <button className="ecp-key" onClick={() => { click('pb'); fws.toConfigPressed(); }}>T.O<br />CONFIG</button>
         <button className="ecp-key" onClick={() => { click('pb'); if (!e.out?.shown.length) say('EMER CANC: no aural or caution active.'); e.fwc.emerCanc(); }}>EMER<br />CANC</button>
         <button className={`ecp-key ecp-clr ${clrLit ? 'lit-clr' : ''}`} aria-label={clrLit ? 'CLR (lit)' : 'CLR (not lit: nothing to clear)'} onClick={clr}>CLR</button>
       </div>

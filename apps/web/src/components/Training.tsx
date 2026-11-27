@@ -5,6 +5,7 @@ import { setOperateListener } from '../../../../packages/panel-model/src';
 import { ALL_TRAINING, best, emptyProgress, exportProgress, importProgress, record, setupOps, Session, type Flow, type Mode, type Progress, type Score } from '../../../../packages/training/src';
 import { client, coldAndDark, io } from '../sim';
 import { mcdu1 } from '../fmgs';
+import { fws } from './Ecam';
 
 const KEY = 'a320pt.progress';
 const loadProgress = (): Progress => { try { return importProgress(localStorage.getItem(KEY) ?? ''); } catch { return emptyProgress(); } };
@@ -18,6 +19,7 @@ const fmgsProbe = () => {
 async function runSetup(flow: Flow) {
   await client.reset();
   await coldAndDark();
+  fws.reset();
   for (const op of setupOps(flow)) {
     if ('set' in op) client.set(op.set[0], op.set[1]);
     else if ('run' in op) client.step(op.run);

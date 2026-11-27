@@ -220,7 +220,8 @@ export function PressPage() {
 export function WheelPage() {
   const s = useSim(() => ({
     gear: (['LEFT', 'NOSE', 'RIGHT'] as const).map((g) => ({ down: on(`LGCIU_1_${g}_GEAR_DOWNLOCKED`), unlk: on(`LGCIU_1_${g}_GEAR_UNLOCKED`) })),
-    temps: [1, 2, 3, 4].map((n) => io.get(`REPORTED_BRAKE_TEMPERATURE_${n}`)),
+    // FBW writes the reported brake temperatures as ARINC 429 words (NCD/FW → XX)
+    temps: [1, 2, 3, 4].map((n) => { const a = arinc(io.get(`REPORTED_BRAKE_TEMPERATURE_${n}`)); return a.ssm === 3 ? a.value : null; }),
     hot: on('BRAKES_HOT'), park: on('PARK_BRAKE_LEVER_POS'), askid: on('ANTISKID BRAKES ACTIVE'), abrk: io.get('AUTOBRAKES_ARMED_MODE'),
     nw: on('HYD_NW_STRG_DISC_ECAM_MEMO'),
     spl: [1, 2, 3, 4, 5].map((n) => [io.get(`HYD_SPOILER_${n}_LEFT_DEFLECTION`), io.get(`HYD_SPOILER_${n}_RIGHT_DEFLECTION`)]),
@@ -237,7 +238,7 @@ export function WheelPage() {
       ))}
       {s.temps.map((t, i) => (
         <g key={i}>
-          <text x={[110, 250, 518, 658][i]} y={380} textAnchor="middle" className={t > 300 ? 'e-amber' : 'e-green'}>{t.toFixed(0)}</text>
+          <text x={[110, 250, 518, 658][i]} y={380} textAnchor="middle" className={t === null ? 'e-amber' : t > 300 ? 'e-amber' : 'e-green'}>{t === null ? 'XX' : (Math.round(t / 5) * 5).toFixed(0)}</text>
           <text x={[110, 250, 518, 658][i]} y={410} textAnchor="middle" className="e-dim">{i + 1}</text>
         </g>
       ))}

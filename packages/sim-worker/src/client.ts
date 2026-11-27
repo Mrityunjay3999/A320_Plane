@@ -14,6 +14,7 @@ export class SimClient {
   variableNames: string[] = [];
   failureIds: number[] = [];
   simTime = 0;
+  profile: { mode: string; active: boolean } | undefined;
   readonly ready: Promise<void>;
 
   constructor(worker: Worker, wasmUrl: string) {
@@ -27,6 +28,7 @@ export class SimClient {
           resolve();
         } else if (m.t === 'frame') {
           this.simTime = m.simTime;
+          this.profile = m.profile;
           m.names.forEach((n, i) => this.values.set(n, m.values[i]));
           this.listeners.forEach((l) => l());
         } else if (m.t === 'snapshot' || m.t === 'ack') {
@@ -55,5 +57,6 @@ export class SimClient {
   step(ms: number) { this.send({ t: 'step', ms }); }
   async snapshot(): Promise<SimSnapshot> { const m = await this.request({ t: 'snapshot', reqId: ++this.reqId }); if (m.t !== 'snapshot') throw new Error('bad reply'); return m.snapshot; }
   async restore(snapshot: SimSnapshot, untilS?: number) { await this.request({ t: 'restore', snapshot, untilS, reqId: ++this.reqId }); }
+  profileCmd(cmd: 'start' | 'stop' | 'taxi' | 'descend' | 'place', where?: 'runway' | 'cruise' | 'final') { this.send({ t: 'profile', cmd, where }); }
   async reset() { await this.request({ t: 'reset', reqId: ++this.reqId }); }
 }

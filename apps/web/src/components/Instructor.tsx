@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { client, coldAndDark, io, useSim } from '../sim';
 import { decodeArinc } from '../arinc';
+import { fws } from './Ecam';
 import type { SimSnapshot } from '../../../../packages/sim-worker/src/client';
 import failuresJson from '../../../../data/failures.json';
 
@@ -36,12 +37,13 @@ export function Instructor({ onClose }: { onClose(): void }) {
       <section>
         <h3>State</h3>
         <div className="seg-btns">
-          <button onClick={async () => { await client.reset(); await coldAndDark(); }}>Reset cold & dark</button>
+          <button onClick={async () => { await client.reset(); await coldAndDark(); fws.reset(); }}>Reset cold & dark</button>
           <button onClick={save}>Save snapshot</button>
         </div>
         <ul className="snaps">{Object.entries(snaps).map(([k, s]) => <li key={k}><button onClick={() => client.restore(s)}>Restore {k}</button> <small>{s.simTime.toFixed(0)} s</small></li>)}</ul>
         <p className="hint">Snapshots replay your inputs from cold & dark (FBW internal state cannot be copied directly).</p>
       </section>
+      <FlightProfileSection />
       <Failures />
       <section>
         <h3>System readout</h3>
@@ -119,5 +121,27 @@ export function Readout() {
       <div>{r.hyd.map(([h, p]) => <span key={h} className={`hyd hyd-${h.toLowerCase()}`}>{h[0]} {p} psi </span>)}</div>
       <p className="hint">Temporary readout until the ECAM SD pages (Phase 2–3).</p>
     </div>
+  );
+}
+
+/** Scripted flight profile (Phase 7): a kinematic world so the FWC sees real flight phases. */
+function FlightProfileSection() {
+  const st = useSim(() => ({ mode: client.profile?.mode ?? null, phase: fws.out.phase, ias: Math.round(io.get('AIRSPEED INDICATED')), alt: Math.round(io.get('PRESSURE ALTITUDE') / 10) * 10, rh: Math.round(io.get('TRAINER_RADIO_HEIGHT')) }));
+  return (
+    <section>
+      <h3>Flight profile</h3>
+      <p className="hint">Not a flight model: the aircraft follows a scripted path (KPHX 1135 ft → KLAX 125 ft) and reacts to your thrust levers, flaps, gear and brakes. Set FLX/MCT or TOGA with the parking brake off to take off; idle on the runway rejects; use Descend for the approach.</p>
+      <div className="seg-btns">
+        {!st.mode ? <button onClick={() => client.profileCmd('start')}>Start profile</button> : <button onClick={() => client.profileCmd('stop')}>Stop profile</button>}
+        <button disabled={!st.mode} onClick={() => client.profileCmd('taxi')}>Taxi</button>
+        <button disabled={!st.mode} onClick={() => client.profileCmd('descend')}>Descend</button>
+      </div>
+      <div className="seg-btns" style={{ marginTop: 6 }}>
+        <button disabled={!st.mode} onClick={() => client.profileCmd('place', 'runway')}>Skip to runway</button>
+        <button disabled={!st.mode} onClick={() => client.profileCmd('place', 'cruise')}>Skip to cruise</button>
+        <button disabled={!st.mode} onClick={() => client.profileCmd('place', 'final')}>Skip to final</button>
+      </div>
+      <p className="hint" data-profile={st.mode ?? 'off'} data-phase={st.phase}>Profile: {st.mode ?? 'off'} · FWC phase {st.phase} · IAS {st.ias} kt · ALT {st.alt} ft · RA {st.rh} ft</p>
+    </section>
   );
 }

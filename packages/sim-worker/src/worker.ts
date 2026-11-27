@@ -2,6 +2,7 @@
 /// <reference lib="webworker" />
 import init, { Sim } from '../../sim-core/pkg/sim_core.js';
 import { SimEngine } from './engine';
+import { FlightProfile } from '../../flight/src';
 import type { FromWorker, ToWorker } from './protocol';
 
 let engine: SimEngine | null = null;
@@ -34,7 +35,17 @@ self.onmessage = async (ev: MessageEvent<ToWorker>) => {
       case 'fail': engine.sim.fail(m.id); break;
       case 'unfail': engine.sim.unfail(m.id); break;
       case 'speed': engine.speed = m.factor; break;
-      case 'step': engine.sim.step(m.ms); break;
+      case 'step': engine.run(m.ms); break;
+      case 'profile': {
+        if (m.cmd === 'start') engine.profile = new FlightProfile(m.plan);
+        else if (m.cmd === 'stop') engine.profile = null;
+        else if (engine.profile) {
+          if (m.cmd === 'taxi') engine.profile.taxi();
+          if (m.cmd === 'descend') engine.profile.descend();
+          if (m.cmd === 'place' && m.where) engine.profile.placeAt(m.where);
+        }
+        break;
+      }
       case 'env': engine.sim.setEnvironment(m.onGround, m.oatC, m.pressureInHg, m.iasKt, m.latDeg); break;
       case 'snapshot': post({ t: 'snapshot', reqId: m.reqId, snapshot: engine.snapshot() }); break;
       case 'restore': engine.restore(m.snapshot, m.untilS); post({ t: 'ack', reqId: m.reqId }); break;
