@@ -4,3 +4,4 @@ dist/
 packages/sim-core/pkg/
 *.log
 .DS_Store
+vendor/interior-xml/

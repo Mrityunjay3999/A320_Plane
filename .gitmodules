@@ -1,3 +1,6 @@
 [submodule "vendor/aircraft"]
 	path = vendor/aircraft
 	url = https://github.com/flybywiresim/aircraft.git
+[submodule "vendor/fbw-docs"]
+	path = vendor/fbw-docs
+	url = https://github.com/flybywiresim/docs.git

@@ -6,9 +6,11 @@ Not affiliated with or endorsed by Airbus or FlyByWire Simulations.
 | Source | Pinned commit | License | How it is used |
 |---|---|---|---|
 | [flybywiresim/aircraft](https://github.com/flybywiresim/aircraft) | `a8682e497b95c254b9df9fb3dfcaed547bc4fd23` | GPL-3.0 | Git submodule at `vendor/aircraft`. Rust crates `systems` (fbw-common) and `a320_systems` (fbw-a32nx) compiled unmodified into `packages/sim-core`. Failure id map copied into `packages/sim-core/src/failures.rs` with attribution |
-| [flybywiresim/docs](https://github.com/flybywiresim/docs) | not yet vendored | no LICENSE file | Link and paraphrase only |
+| [flybywiresim/docs](https://github.com/flybywiresim/docs) | `c479dbdf0e93f7d4ff635f5190b8a990e6e4af59` | no LICENSE file | Submodule at `vendor/fbw-docs`. Used for the control inventory (panel/control names, which are facts), variable names from the flight deck API page, and as the linked reference for every control. All descriptions in the trainer are written in our own words; no text is copied |
 | [legoboyvdlp/A320-family](https://github.com/legoboyvdlp/A320-family) | `26555dec7e55f09c1f9cff0a8f4cde503baa105a` (not yet vendored) | GPL-2.0-only | Cross-check only, no code copied |
 | [Santisoutoo/a320-cli](https://github.com/Santisoutoo/a320-cli) | `1be1adb914e139f418c5842f2f2e290081cf289b` (not yet vendored) | unconfirmed | Approach studied only, no code copied |
 | [B612 font](https://github.com/polarsys/b612) | - | SIL OFL 1.1 | Display font (from Phase 1) |
+
+FBW model-behaviour XML (`fbw-a32nx/src/behavior/src/*.xml` and `A320_NEO_INTERIOR.xml`, GPL-3.0) is parsed by `tools/xml-lights.py` into `data/fbw-xml-*.json`; light condition and light power expressions are evaluated verbatim. No MSFS 3D models, textures or other assets are used.
 
 FlyByWire copyright headers in vendored and copied files are preserved.
