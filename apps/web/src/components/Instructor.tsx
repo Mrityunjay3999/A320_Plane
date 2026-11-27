@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { client, coldAndDark, io, useSim } from '../sim';
 import { decodeArinc } from '../arinc';
 import type { SimSnapshot } from '../../../../packages/sim-worker/src/client';
@@ -42,12 +42,7 @@ export function Instructor({ onClose }: { onClose(): void }) {
         <ul className="snaps">{Object.entries(snaps).map(([k, s]) => <li key={k}><button onClick={() => client.restore(s)}>Restore {k}</button> <small>{s.simTime.toFixed(0)} s</small></li>)}</ul>
         <p className="hint">Snapshots replay your inputs from cold & dark (FBW internal state cannot be copied directly).</p>
       </section>
-      <section>
-        <h3>Failures (FlyByWire list)</h3>
-        <input className="search" placeholder="Search name or ATA (e.g. 24, GEN, HYD)" value={failFilter} onChange={(e) => setFailFilter(e.target.value)} />
-        <div className="fails">{FAILURES.filter((f) => `${f.ata} ${f.id} ${f.name}`.toLowerCase().includes(failFilter.toLowerCase())).map((f) => <FailBtn key={f.id} id={f.id} name={`ATA ${f.ata} · ${f.name}`} disabled={!f.injectable} />)}</div>
-        <p className="hint">Greyed items are handled by FBW C++/TS code not yet compiled into the trainer. Timed, phase and altitude triggers arrive in Phase 4.</p>
-      </section>
+      <Failures />
       <section>
         <h3>System readout</h3>
         <Readout />
@@ -56,10 +51,57 @@ export function Instructor({ onClose }: { onClose(): void }) {
   );
 }
 
-function FailBtn({ id, name, disabled }: { id: number; name: string; disabled: boolean }) {
-  const [on, setOn] = useState(false);
-  return <button className={`fail ${on ? 'on' : ''}`} disabled={disabled} title={disabled ? 'Not injectable yet' : `FBW failure ${id}`} onClick={() => { on ? client.unfail(id) : client.fail(id); setOn(!on); }}>{name}</button>;
+const ATA: Record<number, string> = { 21: 'Air conditioning / pressurisation', 22: 'Auto flight', 24: 'Electrical', 26: 'Fire protection', 27: 'Flight controls', 28: 'Fuel', 29: 'Hydraulics', 31: 'Indicating', 32: 'Landing gear', 34: 'Navigation', 36: 'Pneumatic', 70: 'Engines' };
+
+function Failures() {
+  const [q, setQ] = useState('');
+  const [delay, setDelay] = useState(0);
+  const [active, setActive] = useState<Map<number, string>>(new Map());
+  const [pending, setPending] = useState<{ id: number; at: number }[]>([]);
+  useEffect(() => client.onFrame(() => {
+    setPending((p) => {
+      const due = p.filter((x) => client.simTime >= x.at);
+      if (!due.length) return p;
+      due.forEach((x) => client.fail(x.id));
+      setActive((a) => { const n = new Map(a); due.forEach((x) => n.set(x.id, FAILURES.find((f) => f.id === x.id)?.name ?? String(x.id))); return n; });
+      return p.filter((x) => client.simTime < x.at);
+    });
+  }), []);
+  const inject = (f: { id: number; name: string }) => {
+    if (active.has(f.id)) { client.unfail(f.id); setActive((a) => { const n = new Map(a); n.delete(f.id); return n; }); return; }
+    if (delay > 0) setPending((p) => [...p, { id: f.id, at: client.simTime + delay }]);
+    else { client.fail(f.id); setActive((a) => new Map(a).set(f.id, f.name)); }
+  };
+  const list = FAILURES.filter((f) => `${f.ata} ${f.id} ${f.name} ${ATA[f.ata] ?? ''}`.toLowerCase().includes(q.toLowerCase()));
+  const groups = [...new Set(list.map((f) => f.ata))].sort((a, b) => a - b);
+  return (
+    <section>
+      <h3>Failures</h3>
+      <input id="fail-search" className="search" placeholder="Search name or ATA (e.g. GEN, HYD, fire, 29)" value={q} onChange={(e) => setQ(e.target.value)} />
+      <label className="sw" htmlFor="fail-delay">Inject after
+        <select id="fail-delay" value={delay} onChange={(e) => setDelay(+e.target.value)}>
+          {[0, 10, 30, 60, 120, 300].map((d) => <option key={d} value={d}>{d === 0 ? 'immediately' : `${d} s sim time`}</option>)}
+        </select>
+      </label>
+      {active.size > 0 && <div className="active-fails"><b>Active:</b> {[...active.values()].join(', ')} <button className="fail" onClick={() => { active.forEach((_, id) => client.unfail(id)); setActive(new Map()); setPending([]); }}>Clear all</button></div>}
+      {pending.length > 0 && <div className="hint">Armed: {pending.map((p) => `${FAILURES.find((f) => f.id === p.id)?.name} in ${Math.max(0, p.at - client.simTime).toFixed(0)} s`).join(', ')}</div>}
+      <div className="fails">
+        {groups.map((g) => (
+          <div key={g} className="fail-group">
+            <div className="fail-ata">ATA {g} · {ATA[g] ?? ''}</div>
+            {list.filter((f) => f.ata === g).map((f) => <FailBtn key={f.id} id={f.id} name={f.name} disabled={!f.injectable} on={active.has(f.id)} onClick={() => inject(f)} />)}
+          </div>
+        ))}
+      </div>
+      <p className="hint">Greyed items are handled by FBW C++/TS code not yet in the trainer. Fire failures are trainer scenarios (FBW takes fire state from MSFS).</p>
+    </section>
+  );
 }
+
+function FailBtn({ id, name, disabled, on, onClick }: { id: number; name: string; disabled: boolean; on: boolean; onClick(): void }) {
+  return <button className={`fail ${on ? 'on' : ''}`} disabled={disabled} aria-pressed={on} title={disabled ? 'Not injectable yet' : `Failure ${id}`} onClick={onClick}>{name}</button>;
+}
+
 
 const BUSES = ['AC_1', 'AC_2', 'AC_ESS', 'DC_1', 'DC_2', 'DC_ESS', 'DC_BAT', 'DC_HOT_1', 'DC_HOT_2'];
 export function Readout() {

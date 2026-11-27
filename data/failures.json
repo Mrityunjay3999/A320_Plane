@@ -1,5 +1,5 @@
 {
- "source": "fbw-a32nx/src/systems/failures/src/a320.ts @ vendor/aircraft",
+ "source": "fbw-a32nx/src/systems/failures/src/a320.ts @ vendor/aircraft + trainer",
  "failures": [
   {
    "ata": 21,
@@ -936,6 +936,51 @@
    "injectable": true,
    "handledBy": "fbw-rust (sim-core)",
    "source": "fbw-a32nx/src/systems/failures/src/a320.ts"
+  },
+  {
+   "ata": 26,
+   "key": "TRAINER_FIRE_ENG1",
+   "id": 90001,
+   "name": "ENG 1 fire (trainer scenario)",
+   "injectable": true,
+   "handledBy": "trainer aux (unverified)",
+   "source": "packages/sim-core/src/aux_systems.rs"
+  },
+  {
+   "ata": 26,
+   "key": "TRAINER_FIRE_ENG2",
+   "id": 90002,
+   "name": "ENG 2 fire (trainer scenario)",
+   "injectable": true,
+   "handledBy": "trainer aux (unverified)",
+   "source": "packages/sim-core/src/aux_systems.rs"
+  },
+  {
+   "ata": 26,
+   "key": "TRAINER_FIRE_APU",
+   "id": 90003,
+   "name": "APU fire (trainer scenario)",
+   "injectable": true,
+   "handledBy": "trainer aux (unverified)",
+   "source": "packages/sim-core/src/aux_systems.rs"
+  },
+  {
+   "ata": 26,
+   "key": "TRAINER_FIRE_ENG1_PERSIST",
+   "id": 90011,
+   "name": "ENG 1 fire, persists after agent 1 (trainer scenario)",
+   "injectable": true,
+   "handledBy": "trainer aux (unverified)",
+   "source": "packages/sim-core/src/aux_systems.rs"
+  },
+  {
+   "ata": 26,
+   "key": "TRAINER_FIRE_ENG2_PERSIST",
+   "id": 90012,
+   "name": "ENG 2 fire, persists after agent 1 (trainer scenario)",
+   "injectable": true,
+   "handledBy": "trainer aux (unverified)",
+   "source": "packages/sim-core/src/aux_systems.rs"
   }
  ]
 }

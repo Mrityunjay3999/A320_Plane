@@ -1,6 +1,33 @@
 # Progress
 
-Next: **Phase 4** — FWC warnings and cautions port, failure injection UI (named, timed), STATUS page content, aural alerts, start faults.
+Next: **Phase 5** — glareshield (FCU, EFIS), main panel (PFD/ND, ISIS, clock, gear/autobrake), pedestal (MCDU basic FMGS, RMP/ACP, thrust levers, flaps, speed brake, parking brake, ATC/TCAS).
+
+## Phase 4: FWC warnings/cautions, failure injection UI, STATUS page, aurals — PARTLY DONE (2026-11-28)
+
+Acceptance (SPEC section 11): all curated scenarios in section 8.3 trigger the right ECAM and actions auto-clear. **Met for the ground-testable scenarios below; the rest need flight (Phase 7), thrust levers/landing gear (Phase 5) or failures FBW does not model yet.**
+
+What works:
+- **Alert engine** `packages/ecam/src/alerts.ts`: 26 alerts. FBW-defined alerts keep FBW's level, phase inhibits, SD page, message codes and line logic order (each cites its PseudoFWC.ts line); activation is derived from system state (documented). Priority ordering (level, then time), level 3 MASTER WARN + continuous repetitive chime, level 2 MASTER CAUT + single chime, level 1 no aural, procedure lines that disappear when the action is done, agent 10 s timers, cycle memories (OFF THEN ON / IF UNSUCCESSFUL), STATUS page (limitations, INOP SYS, cleared, cancelled), STS reminder, CLR (lit when clearable), RCL, EMER CANC, failure SD page overriding the flight-phase page.
+- **Glareshield warning panel**: MASTER WARN (flashing red) and MASTER CAUT (amber), press to reset and silence.
+- **Failure injection UI**: FBW named failures grouped by ATA, search, inject now or after 10 s – 5 min of sim time, active list, clear all; trainer fire scenarios (ENG 1/2 fire, APU fire, ENG fire persisting after agent 1).
+- **Tests**: Rust 12 (incl. fire scenarios), Vitest 169 files / 420 tests incl. 9 golden scenarios (`tests/scenarios.spec.ts`), E2E 45 checks incl. `tests/e2e/fire-drill.mjs` (ENG 1 FIRE drill with taps).
+
+Curated scenarios (SPEC 8.3):
+| Scenario | Status |
+|---|---|
+| ENG 1(2) FIRE on ground | Done (golden test + E2E) |
+| ENG FIRE in flight, persists after agent 1 | Done (golden test, environment set to flight) |
+| APU FIRE | Done (golden test). APU auto-extinguish on ground not modelled |
+| ELEC GEN 1(2) FAULT, APU GEN FAULT, GEN OFF, BAT OFF | Done (golden test for GEN 1 FAULT incl. OFF THEN ON / IF UNSUCCESSFUL) |
+| ELEC EMER CONFIG | Done (AC BUS 1+2 failures) |
+| AC BUS / DC BUS / IDG / BAT FAULT cautions | Pending: not in FBW PseudoFWC; trainer wording to be added |
+| HYD G/B/Y SYS LO PR, RSVR OVHT | Done (G SYS LO PR golden test; RSVR OVHT from FBW) |
+| HYD dual failures, PTU fault | Pending (single-system alerts combine; dual-failure procedures not yet written) |
+| AIR PACK 1/2 FAULT, PACK 1+2 FAULT | Done (ACSC failures, golden test) |
+| CAB PR SYS 1+2 FAULT | Done (golden test). EXCESS CAB ALT needs flight (Phase 7) |
+| F/CTL ELAC/SEC FAULT | Alerts present; depend on the computer stand-in until FBW computers are compiled (Phase 7) |
+| FUEL, BLEED FAULT/LEAK, ENG FAIL/OIL/STALL/EGT, start faults | Pending: no FBW failure or FWC alert yet; FADEC start faults to be added |
+| L/G, NAV IR/ADR, UNRELIABLE SPEED, SMOKE, windshear, TCAS, EGPWS, stall, RTO, evacuation, ditching | Pending: need Phase 5 (gear, flight instruments) or Phase 7 (flight) |
 
 ## Phase 3: Bleed, packs, fuel, hydraulics, engine start, SD pages — DONE (2026-11-28)
 

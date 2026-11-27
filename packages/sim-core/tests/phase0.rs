@@ -187,3 +187,25 @@ fn automatic_engine_start_both_engines() {
     assert_eq!(sim.get("ENGINE_STATE:1"), 4.);
     assert!(sim.get("ENGINE_N2:1") < 30.);
 }
+
+#[test]
+fn trainer_engine_fire_goes_out_after_agent() {
+    let mut sim = SimCore::new_cold_and_dark();
+    assert!(sim.fail(90_001));
+    sim.step(200.);
+    assert_eq!(sim.get("ENG ON FIRE:1"), 1.);
+    sim.set("FIRE_BUTTON_ENG1", 1.);
+    sim.set("FIRE_ENG1_AGENT1_PB_PRESSED", 1.);
+    sim.step(200.);
+    assert_eq!(sim.get("ENG ON FIRE:1"), 0.);
+    // persistent variant needs agent 2
+    let mut sim = SimCore::new_cold_and_dark();
+    sim.fail(90_011);
+    sim.set("FIRE_BUTTON_ENG1", 1.);
+    sim.set("FIRE_ENG1_AGENT1_PB_PRESSED", 1.);
+    sim.step(200.);
+    assert_eq!(sim.get("ENG ON FIRE:1"), 1.);
+    sim.set("FIRE_ENG1_AGENT2_PB_PRESSED", 1.);
+    sim.step(200.);
+    assert_eq!(sim.get("ENG ON FIRE:1"), 0.);
+}

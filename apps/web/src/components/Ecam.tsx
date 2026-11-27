@@ -3,21 +3,32 @@
 // selection are ports of FlyByWire PseudoFWC.ts / DmcSdPageLogic.ts (packages/ecam).
 // Display drawings are original, laid out after the real displays.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { arinc, computeMemos, parseEcamText, SdLogic, computeState, type SdPage } from '../../../../packages/ecam/src';
+import { arinc, computeMemos, parseEcamText, SdLogic, computeState, Fwc, type FwcOutput, type SdPage } from '../../../../packages/ecam/src';
 import messagesJson from '../../../../data/ecam-messages.json';
 import { client, io, useSim } from '../sim';
 import { BleedPage, CondPage, EngPage, FuelPage, HydPage, PressPage } from './SdPages';
-import { click } from '../sound';
+import { click, setCrc, singleChime } from '../sound';
 
 const MESSAGES = (messagesJson as { messages: Record<string, { text: string }> }).messages;
+const GROUPS = (messagesJson as { groups: Record<string, string> }).groups;
+export const lineText = (l: { code?: string; text?: string }) => l.text ?? MESSAGES[l.code ?? '']?.text ?? l.code ?? '';
+/** E/WD title: FBW group text (system, underlined) followed by the title message. */
+export function titleText(t: { code?: string; group?: string; text?: string }): string {
+  if (t.text) return t.text;
+  const g = t.group ? GROUPS[t.group] ?? '' : '';
+  const m = t.code ? MESSAGES[t.code]?.text ?? '' : '';
+  return g && m ? `${g}${m.startsWith(' ') ? '' : ' '}${m}` : g || m;
+}
 
 // ----------------------------------------------------------------- shared SD state
-interface EcamCtx { sd: SdLogic; page: SdPage; manual: boolean; status: boolean; setStatus(v: boolean): void; refresh(): void }
+interface EcamCtx { sd: SdLogic; fwc: Fwc; out: FwcOutput | null; page: SdPage; manual: boolean; status: boolean; setStatus(v: boolean): void; refresh(): void }
 const Ctx = createContext<EcamCtx | null>(null);
 const useEcam = () => useContext(Ctx)!;
 
 export function EcamProvider({ children }: { children: ReactNode }) {
   const sd = useMemo(() => new SdLogic(), []);
+  const fwc = useMemo(() => new Fwc(), []);
+  const [out, setOut] = useState<FwcOutput | null>(null);
   const [, force] = useState(0);
   const [status, setStatus] = useState(false);
   const last = useRef(client.simTime);
@@ -26,12 +37,25 @@ export function EcamProvider({ children }: { children: ReactNode }) {
     const dt = Math.max(0, client.simTime - last.current);
     last.current = client.simTime;
     const fp = computeState(io.get).flightPhase;
+    const powered = io.get('ELEC_AC_ESS_BUS_IS_POWERED') > 0.5 || io.get('ELEC_DC_ESS_BUS_IS_POWERED') > 0.5;
+    const o = fwc.update(io.get, io.get('SIM ON GROUND') > 0.5, fp, dt);
+    const fo = powered ? o : { ...o, shown: [], masterWarning: false, masterCaution: false, aural: null, sysPage: null, clrAvailable: false };
+    setCrc(fo.aural === 'crc');
+    if (fo.aural === 'single') singleChime();
+    setOut((prev) => (JSON.stringify(prev && summary(prev)) === JSON.stringify(summary(fo)) ? prev : fo));
     const p = sd.page(io.get, fp, dt);
-    setPg((o) => (o.page === p.page && o.manual === p.manual ? o : p));
-  }), [sd]);
+    // Failure page overrides the flight-phase page (DmcSdPageLogic: FWC requested page), not a manual selection.
+    const page = !p.manual && fo.sysPage ? (fo.sysPage as SdPage) : p.page;
+    setPg((prev) => (prev.page === page && prev.manual === p.manual ? prev : { page, manual: p.manual }));
+  }), [sd, fwc]);
   const page = status ? 'STS' : pg.page;
-  return <Ctx.Provider value={{ sd, page, manual: pg.manual || status, status, setStatus, refresh: () => force((x) => x + 1) }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ sd, fwc, out, page, manual: pg.manual || status, status, setStatus, refresh: () => force((x) => x + 1) }}>{children}</Ctx.Provider>;
 }
+
+function summary(o: FwcOutput) {
+  return { s: o.shown.map((a) => [a.def.key, a.lines.map((l) => l.code ?? l.text)]), w: o.masterWarning, c: o.masterCaution, p: o.sysPage, clr: o.clrAvailable, st: o.status, cl: o.cleared.map((d) => d.key) };
+}
+export const useFwc = () => useEcam().out;
 
 const dec = (name: string) => { const a = arinc(io.get(name)); return a.ssm === 3 ? a.value : null; };
 const fmt = (v: number | null, d = 0) => (v === null ? 'XX' : v.toFixed(d));
@@ -87,10 +111,14 @@ export function Ewd() {
     fobKg: ['FUEL TANK LEFT MAIN QUANTITY', 'FUEL TANK RIGHT MAIN QUANTITY', 'FUEL TANK LEFT AUX QUANTITY', 'FUEL TANK RIGHT AUX QUANTITY', 'FUEL TANK CENTER QUANTITY'].reduce((a, n) => a + io.get(n), 0) * 6.7 * 0.45359237,
   }));
   const left = d.memos.filter((m) => m.side === 'LEFT');
+  const out = useFwc();
+  const alertLines = (d.powered && out ? out.shown : []).flatMap((a) => [titleText(a.def.title), ...a.lines.map(lineText)]);
+  const stsReminder = !!out && out.shown.length === 0 && (out.status.inop.length > 0 || out.cleared.length > 0);
   const right = d.memos.filter((m) => m.side === 'RIGHT');
   return (
     <figure className="du" aria-label="Engine and warning display">
-      <svg viewBox="0 0 768 768" className={`du-screen ${d.powered ? '' : 'du-off'}`} role="img" aria-label={d.powered ? `E/WD memos: ${d.memos.map((m) => m.key).join(', ') || 'none'}` : 'E/WD not powered'}>
+      <svg viewBox="0 0 768 768" className={`du-screen ${d.powered ? '' : 'du-off'}`} role="img" aria-label={d.powered ? `E/WD memos: ${d.memos.map((m) => m.key).join(', ') || 'none'}; alerts: ${(out?.shown ?? []).map((a) => a.def.key).join(', ') || 'none'}` : 'E/WD not powered'}
+        data-lines={alertLines.map((t) => parseEcamText(t).map((x) => x.text).join('').trim()).join('|')}>
         <rect width="768" height="768" fill="#000" />
         {d.powered && <>
           {d.eng.map((e, i) => <EngineBlock key={i} e={e} x={i ? 470 : 90} />)}
@@ -102,7 +130,11 @@ export function Ewd() {
           <text x="560" y="460" className="e-white" textAnchor="middle">S</text><text x="690" y="460" className="e-white" textAnchor="middle">F</text>
           <line x1="0" y1="490" x2="768" y2="490" className="sep" />
           <line x1="460" y1="500" x2="460" y2="760" className="sep" />
-          {left.map((m, i) => <text key={m.key} x="20" y={530 + i * 34}><EcamText text={m.text} /></text>)}
+          {alertLines.length > 0
+            ? alertLines.slice(0, 7).map((t, i) => <text key={i} x="20" y={530 + i * 30} className="sm-ewd"><EcamText text={t} /></text>)
+            : left.map((m, i) => <text key={m.key} x="20" y={530 + i * 34}><EcamText text={m.text} /></text>)}
+          {alertLines.length > 7 && <text x="440" y="750" className="e-green" textAnchor="end">↓</text>}
+          {stsReminder && <text x="384" y="745" className="e-white" textAnchor="middle">STS</text>}
           {right.map((m, i) => <text key={m.key} x="480" y={530 + i * 34}><EcamText text={m.text} /></text>)}
           <text x="380" y="755" className="e-dim" textAnchor="middle">Thrust limit / FLX / TOGA marks: Phase 5 (thrust levers)</text>
         </>}
@@ -231,7 +263,22 @@ function DoorPage() {
 }
 
 function StatusPage() {
-  return <g><text x="384" y="34" textAnchor="middle" className="e-white e-ul title">STATUS</text><text x="384" y="200" textAnchor="middle" className="e-green big">NORMAL</text></g>;
+  const out = useFwc();
+  const st = out?.status;
+  const empty = !st || (st.inop.length === 0 && st.limitations.length === 0 && st.cancelled.length === 0 && (out?.cleared.length ?? 0) === 0);
+  return (
+    <g>
+      <text x="384" y="34" textAnchor="middle" className="e-white e-ul title">STATUS</text>
+      {empty && <text x="384" y="200" textAnchor="middle" className="e-green big">NORMAL</text>}
+      {!empty && st && <>
+        {st.limitations.map((l, i) => <text key={l} x="30" y={90 + i * 30} className="e-cyan">{l}</text>)}
+        <text x="560" y="90" className="e-white e-ul">INOP SYS</text>
+        {st.inop.map((l, i) => <text key={l} x="560" y={125 + i * 30} className="e-amber">{l}</text>)}
+        {(out?.cleared.length ?? 0) > 0 && <><text x="30" y="420" className="e-white e-ul">CLEARED</text>{out!.cleared.map((d, i) => <text key={d.key} x="30" y={455 + i * 28} className="e-amber sm">{d.key}</text>)}</>}
+        {st.cancelled.length > 0 && <><text x="30" y="600" className="e-white e-ul">CANCELLED CAUTION</text>{st.cancelled.map((k, i) => <text key={k} x="30" y={632 + i * 26} className="e-white sm">{k}</text>)}</>}
+      </>}
+    </g>
+  );
 }
 
 function PendingPage({ page }: { page: SdPage }) {
@@ -282,20 +329,22 @@ export function Ecp() {
     e.refresh();
   };
   const lit = (k: string) => !e.status && e.sd.manual === k;
+  const clrLit = !!e.out?.clrAvailable || e.status;
+  const clr = () => { click('pb'); if (e.status) { e.setStatus(false); return; } e.fwc.clr(); };
   return (
     <div className="ecp" aria-label="ECAM control panel">
       <div className="ecp-row">
         <button className="ecp-key" onClick={() => say('T.O CONFIG test: needs the FWC config logic (Phase 7). No warning generated.')}>T.O<br />CONFIG</button>
-        <button className="ecp-key" onClick={() => say('EMER CANC: no aural or caution active.')}>EMER<br />CANC</button>
-        <button className="ecp-key ecp-clr" aria-label="CLR (not lit: nothing to clear)">CLR</button>
+        <button className="ecp-key" onClick={() => { click('pb'); if (!e.out?.shown.length) say('EMER CANC: no aural or caution active.'); e.fwc.emerCanc(); }}>EMER<br />CANC</button>
+        <button className={`ecp-key ecp-clr ${clrLit ? 'lit-clr' : ''}`} aria-label={clrLit ? 'CLR (lit)' : 'CLR (not lit: nothing to clear)'} onClick={clr}>CLR</button>
       </div>
       <div className="ecp-grid">
         {KEYS.map((k) => <button key={k.k} className={`ecp-key ${lit(k.k) ? 'lit' : ''}`} aria-pressed={lit(k.k)} onClick={() => press(k.k)}>{k.label}</button>)}
       </div>
       <div className="ecp-row">
         <button className={`ecp-key ${e.status ? 'lit' : ''}`} aria-pressed={e.status} onClick={() => { click('pb'); e.setStatus(!e.status); }}>STS</button>
-        <button className="ecp-key" onClick={() => say('RCL: no cleared alerts to recall (NORMAL).')}>RCL</button>
-        <button className="ecp-key ecp-clr" aria-label="CLR (not lit: nothing to clear)">CLR</button>
+        <button className="ecp-key" onClick={() => { click('pb'); if (!e.out?.cleared.length) say('RCL: no cleared alerts to recall (NORMAL).'); e.fwc.rcl(); }}>RCL</button>
+        <button className={`ecp-key ecp-clr ${clrLit ? 'lit-clr' : ''}`} aria-label={clrLit ? 'CLR (lit)' : 'CLR (not lit: nothing to clear)'} onClick={clr}>CLR</button>
       </div>
       {note && <div className="ecp-note" role="status">{note}</div>}
       <div className="ecp-mode">SD: {e.manual ? 'manual selection (press the lit key to return to automatic)' : 'automatic (flight phase)'}</div>
@@ -306,9 +355,22 @@ export function Ecp() {
 export function EcamView({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`ecam ${compact ? 'compact' : ''}`}>
+      <WarningPanel />
       <Ewd />
       <Sd />
       <Ecp />
+    </div>
+  );
+}
+
+/** Glareshield warning lights (both sides behave the same). */
+export function WarningPanel() {
+  const e = useEcam();
+  const w = !!e.out?.masterWarning, c = !!e.out?.masterCaution;
+  return (
+    <div className="warnpanel" aria-label="Glareshield warning panel">
+      <button className={`mw ${w ? 'on' : ''}`} aria-label={`MASTER WARN${w ? ' (lit)' : ''}`} onClick={() => { click('pb'); e.fwc.masterWarnPressed(); }}>MASTER<br />WARN</button>
+      <button className={`mc ${c ? 'on' : ''}`} aria-label={`MASTER CAUT${c ? ' (lit)' : ''}`} onClick={() => { click('pb'); e.fwc.masterCautPressed(); }}>MASTER<br />CAUT</button>
     </div>
   );
 }

@@ -4,6 +4,20 @@
 //! flagged `UNVERIFIED` here and in docs/UNVERIFIED.md.
 use rustc_hash::FxHashMap;
 
+/// Trainer-owned failures (FBW has no fire failures: MSFS provides fire state).
+/// (id, variable set while active, name). UNVERIFIED scenario logic.
+pub const TRAINER_FAILURES: &[(u64, &str, &str)] = &[
+    (90_001, "TRAINER_FIRE_ENG1", "ENG 1 fire"),
+    (90_002, "TRAINER_FIRE_ENG2", "ENG 2 fire"),
+    (90_003, "TRAINER_FIRE_APU", "APU fire"),
+    (90_011, "TRAINER_FIRE_ENG1_PERSIST", "ENG 1 fire, persists after agent 1"),
+    (90_012, "TRAINER_FIRE_ENG2_PERSIST", "ENG 2 fire, persists after agent 1"),
+];
+
+pub fn trainer_failure_var(id: u64) -> Option<&'static str> {
+    TRAINER_FAILURES.iter().find(|(i, _, _)| *i == id).map(|(_, v, _)| *v)
+}
+
 pub struct AuxSystems {
     pub vars: FxHashMap<String, f64>,
 }
@@ -57,6 +71,23 @@ impl AuxSystems {
                 "FAC" => self.put(&format!("FAC_{n}_HEALTHY"), healthy),
                 _ => self.put(&format!("SEC_{n}_FAULT_LIGHT_ON"), if pressed && !powered { 1. } else { 0. }),
             }
+        }
+
+        // --- Trainer fire scenarios (UNVERIFIED) ------------------------------
+        // A fire failure sets the detection variable FBW reads from MSFS (ENG ON FIRE:n,
+        // APU fire). The fire goes out once an agent is discharged into it; the
+        // "persists" variant needs agent 2. Clearing the failure removes the fire.
+        for n in [1, 2] {
+            let normal = self.g(&format!("TRAINER_FIRE_ENG{n}")) > 0.5;
+            let persist = self.g(&format!("TRAINER_FIRE_ENG{n}_PERSIST")) > 0.5;
+            let a1 = self.g(&format!("FIRE_ENG{n}_AGENT1_Discharge")) > 0.5;
+            let a2 = self.g(&format!("FIRE_ENG{n}_AGENT2_Discharge")) > 0.5;
+            let burning = (normal && !(a1 || a2)) || (persist && !a2);
+            self.put(&format!("ENG ON FIRE:{n}"), if burning { 1. } else { 0. });
+        }
+        {
+            let fire = self.g("TRAINER_FIRE_APU") > 0.5 && self.g("FIRE_APU_AGENT1_Discharge") < 0.5;
+            self.put("APU_ON_FIRE", if fire { 1. } else { 0. });
         }
 
         // --- Fuel pumps ------------------------------------------------------

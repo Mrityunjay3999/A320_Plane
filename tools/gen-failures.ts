@@ -13,5 +13,11 @@ const defs = [...ts.matchAll(/\[(\d+), A320Failure\.(\w+), '([^']+)'\]/g)].map((
 const rust = readFileSync(join(root, 'packages/sim-core/src/failures.rs'), 'utf8');
 const injectable = new Set([...rust.matchAll(/\b(\d{2})_(\d{3})\b/g)].map((m) => +(m[1] + m[2])));
 const failures = defs.map((d) => ({ ...d, injectable: injectable.has(d.id), handledBy: injectable.has(d.id) ? 'fbw-rust (sim-core)' : 'FBW C++/TS (not yet compiled) — pending', source: src }));
-writeFileSync(join(root, 'data/failures.json'), JSON.stringify({ source: `${src} @ vendor/aircraft`, failures }, null, 1));
+// Trainer-owned failures (FBW has no fire failures; MSFS provides fire state).
+const aux = readFileSync(join(root, 'packages/sim-core/src/aux_systems.rs'), 'utf8');
+const trainer = [...aux.matchAll(/\((\d{2})_(\d{3}), "([A-Z0-9_]+)", "([^"]+)"\)/g)].map((m) => ({
+  ata: 26, key: m[3], id: +(m[1] + m[2]), name: `${m[4]} (trainer scenario)`, injectable: true, handledBy: 'trainer aux (unverified)', source: 'packages/sim-core/src/aux_systems.rs',
+}));
+writeFileSync(join(root, 'data/failures.json'), JSON.stringify({ source: `${src} @ vendor/aircraft + trainer`, failures: [...failures, ...trainer] }, null, 1));
+console.log(`trainer failures: ${trainer.length}`);
 console.log(`failures: ${failures.length} in FBW list, ${failures.filter((f) => f.injectable).length} injectable now`);

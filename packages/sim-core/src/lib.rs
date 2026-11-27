@@ -406,12 +406,18 @@ impl SimCore {
 
     pub fn failure_ids(&self) -> Vec<u64> {
         let mut v: Vec<u64> = self.failure_map.keys().copied().collect();
+        v.extend(aux_systems::TRAINER_FAILURES.iter().map(|(id, _, _)| *id));
         v.sort_unstable();
         v
     }
 
     pub fn fail(&mut self, id: u64) -> bool {
         self.record(InputEvent::Fail(id));
+        if let Some(v) = aux_systems::trainer_failure_var(id) {
+            self.aux.vars.insert(v.to_string(), 1.);
+            self.active_failures.insert(id);
+            return true;
+        }
         match self.failure_map.get(&id).copied() {
             Some(f) => {
                 self.bed.fail(f);
@@ -424,6 +430,11 @@ impl SimCore {
 
     pub fn unfail(&mut self, id: u64) -> bool {
         self.record(InputEvent::Unfail(id));
+        if let Some(v) = aux_systems::trainer_failure_var(id) {
+            self.aux.vars.insert(v.to_string(), 0.);
+            self.active_failures.remove(&id);
+            return true;
+        }
         match self.failure_map.get(&id).copied() {
             Some(f) => {
                 self.bed.unfail(f);

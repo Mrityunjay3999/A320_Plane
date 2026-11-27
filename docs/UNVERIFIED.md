@@ -20,6 +20,13 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | Fuel burn from tanks | FBW `updateFuel` (tank depletion) not ported yet; fuel used per engine is counted, tank quantities do not drop | Phase 4 |
 | ENG MODE SEL CRANK / MAN START, start faults (hot, hung, no light-off), FAULT light | Not modelled yet (FBW drives these through MSFS starter events and FADEC checks) | Phase 4 |
 | E/WD FADEC power | FBW `FADEC_POWERED_ENGn` includes a 5 min power-up period; trainer shows engine values when ENG MASTER is ON or the engine is not OFF | Simplification |
+| FWC alert activation | For alerts FBW defines, the trainer keeps FBW's level, flight-phase inhibits, SD page, message codes and line order, but derives activation and line completion from system state (FBW uses SDAC words and memory/confirm nodes that are not available). Each alert carries `activation: 'simplified'` and its PseudoFWC line in `packages/ecam/src/alerts.ts` | Simplified |
+| ENG/APU FIRE detection | FBW's FWC raises ENG/APU FIRE only from TEST or the FIRE pb (MSFS fire is not wired to it). The trainer adds detection from its fire failures (90001–90012) so the warning precedes the crew action | Trainer extension |
+| Fire extinguishing | Trainer scenario logic: fire out when an agent is discharged; "persists" variants need agent 2 | Trainer scenario |
+| Agent 10 s timer | FBW NXLogicClockNode(10, 0) semantics assumed: counting while < 10 s after FIRE pb, then elapsed | Assumed |
+| HYD G/B/Y SYS LO PR | Not in FBW PseudoFWC at the pinned commit. Trainer wording and conditions (pressure < 1450 psi with the system's source running; pump/PTU OFF once reservoir low) | Trainer-authored |
+| MASTER WARN/CAUT, CRC, single chime, CLR/RCL/EMER CANC | Behaviour written from the FBW docs ECAM pages and FWC structure; aurals are synthesised tones, not recordings | Trainer implementation |
+| STATUS page content | INOP SYS and limitations per alert are trainer-authored from public descriptions | Trainer-authored |
 | Environment inputs (OAT, pressure, IAS, gear compression, latitude) | Provided by the trainer's static ground ISA model instead of MSFS | By design (SPEC section 3.2) |
 
 <!-- BEGIN GENERATED CONTROLS (tools/build-panels.ts) -->
