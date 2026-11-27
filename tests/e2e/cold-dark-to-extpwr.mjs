@@ -8,6 +8,7 @@ const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, de
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+await page.addInitScript(() => localStorage.setItem('a320pt.seenStart', '1'));
 await page.goto(url);
 await page.waitForSelector('[data-control="elec.bat1"]', { timeout: 20000 });
 const lit = (id, slot) => page.locator(`[data-control="${id}"] .seg-${slot}`).getAttribute('data-lit');

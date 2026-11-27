@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Manual } from './components/Manual';
+import { client } from './sim';
 import { ExploreProvider, useExplore } from './components/Explore';
 import { Instructor } from './components/Instructor';
 import { OverheadView } from './components/OverheadView';
@@ -28,6 +30,31 @@ function Shell() {
   const explore = useExplore();
   const training = useTraining();
   const [train, setTrain] = useState(false);
+  const firstRun = (() => { try { return !localStorage.getItem('a320pt.seenStart'); } catch { return false; } })();
+  const [help, setHelp] = useState(firstRun);
+  const closeHelp = () => { setHelp(false); try { localStorage.setItem('a320pt.seenStart', '1'); } catch { /* storage blocked */ } };
+  useEffect(() => {
+    const speeds = [1, 2, 4, 8];
+    let speed = 1, paused = false;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
+      const k = e.key;
+      if (k >= '1' && k <= String(VIEWS.length)) setView(VIEWS[+k - 1].id);
+      else if (k === 't' || k === 'T') { setTrain((x) => !x); setInstr(false); }
+      else if (k === 'i' || k === 'I') { setInstr((x) => !x); setTrain(false); }
+      else if (k === 'e' || k === 'E') explore.setMode(!explore.mode);
+      else if (k === 'h' || k === 'H' || k === '?') setHelp((x) => !x);
+      else if (k === 'p' || k === 'P') { paused = !paused; client.setSpeed(paused ? 0 : speed); }
+      else if (k === '+' || k === '=') { speed = speeds[Math.min(3, speeds.indexOf(speed) + 1)]; paused = false; client.setSpeed(speed); }
+      else if (k === '-' || k === '_') { speed = speeds[Math.max(0, speeds.indexOf(speed) - 1)]; paused = false; client.setSpeed(speed); }
+      else if (k === 'Escape') { setTrain(false); setInstr(false); setHelp(false); }
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [explore]);
   return (
     <div className="app">
       <header className="top">
@@ -37,6 +64,7 @@ function Shell() {
           <button className={explore.mode ? 'on' : ''} onClick={() => explore.setMode(!explore.mode)} aria-pressed={explore.mode} title="Explore mode: tap any control to learn about it">Explore</button>
           <label className="zoom">Zoom <input type="range" min={0.75} max={1.5} step={0.05} value={zoom} onChange={(e) => setZoom(+e.target.value)} aria-label="Zoom" /></label>
           <button onClick={() => { setSound(!sound); setS(!sound); }} aria-pressed={sound}>{sound ? 'Sound on' : 'Sound off'}</button>
+          <button onClick={() => setHelp(true)} aria-label="Manual (H)">Help</button>
           <button className={train ? 'on' : ''} onClick={() => { setTrain(!train); setInstr(false); }}>Training</button>
           <button className={instr ? 'on' : ''} onClick={() => { setInstr(!instr); setTrain(false); }}>Instructor</button>
         </div>
@@ -66,6 +94,7 @@ function Shell() {
       {instr && <Instructor onClose={() => setInstr(false)} />}
       {train && <TrainingDrawer t={training} onClose={() => setTrain(false)} />}
       <Debrief t={training} />
+      {help && <Manual onClose={closeHelp} firstRun={firstRun} />}
       <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>
     </div>
   );

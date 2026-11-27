@@ -18,4 +18,8 @@ FADEC: `packages/sim-core/src/fadec.rs` ports the engine state machine and start
 
 ECAM: E/WD message text is extracted from `fbw-a32nx/src/systems/shared/src/EwdMessages.ts` into `data/ecam-messages.json`; memo conditions and SD page selection are ported from `PseudoFWC.ts` and `DmcSdPageLogic.ts` into `packages/ecam` (GPL-3.0, with line references). Display drawings are original.
 
+FWC flight phases and T.O CONFIG logic: `packages/ecam/src/phases.ts` ports `FwsLegacyFlightPhases.ts`, parts of `PseudoFWC.ts` and the NXLogic nodes (`fbw-common/src/systems/instruments/src/NXLogic.ts`), GPL-3.0, with line references.
+
+Icons (`apps/web/public/icon-*.png`) are original, drawn by `tools` script in Phase 9; no Airbus logo is used.
+
 FlyByWire copyright headers in vendored and copied files are preserved.

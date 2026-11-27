@@ -7,6 +7,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
+await page.addInitScript(() => localStorage.setItem('a320pt.seenStart', '1'));
 await page.goto(url);
 await page.waitForSelector('[data-control="eng.master1"]', { timeout: 20000 });
 const ev = async (loc) => { await loc.dispatchEvent('pointerdown', { button: 0, pointerId: 1 }); await page.waitForTimeout(60); await loc.dispatchEvent('pointerup', { button: 0, pointerId: 1 }); };

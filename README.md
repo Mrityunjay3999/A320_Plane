@@ -43,3 +43,7 @@ npm run e2e                    # Playwright flow against a running dev server
 - `tools/panels/*.ts`: authored control definitions → `tools/build-panels.ts` → `data/`
 - `data/`: panels.json, behaviour specs, FBW variable registry, failures
 - `vendor/aircraft`: FlyByWire aircraft repo @ `a8682e49`; `vendor/fbw-docs`: FlyByWire docs @ `c479dbdf`
+
+## Offline / install
+
+The production build is a PWA: after the first visit it works offline and can be installed (browser menu → Install app). Press **H** in the app for the manual and keyboard shortcuts.

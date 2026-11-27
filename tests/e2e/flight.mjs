@@ -7,6 +7,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
+await page.addInitScript(() => localStorage.setItem('a320pt.seenStart', '1'));
 await page.goto(url);
 await page.waitForSelector('[data-control="elec.bat1"]', { timeout: 20000 });
 const check = (name, v) => { console.log(`${v ? 'PASS' : 'FAIL'} ${name}`); if (!v) process.exitCode = 1; };

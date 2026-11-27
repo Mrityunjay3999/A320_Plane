@@ -2,7 +2,16 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
-Next: **Phase 9**: polish (overhead aft, PWA, docs pages). Phase 8 (JSBSim flight model, optional) is deferred, see below.
+Next: **Phase 10**: 3D flight deck.
+
+## Phase 9: Polish — DONE WITH GAPS (2026-11-28)
+
+- **Overhead aft panel** (new view, key 3): emergency C/B panel (ESS TR, STAT INV, AC/DC ESS SHED, TR 1/2, RA 1/2, EGPWS). FBW has no C/B model, so a pulled C/B fails the FBW element it feeds (trainer mapping, unverified; tests prove AC/DC ESS SHED lose power and recover). Maintenance panel: BLUE PUMP OVRD and HYD LEAK MEASUREMENT G/B/Y valves are FBW Rust; APU AUTO EXTING TEST/RESET, FADEC GND PWR, SVCE INT OVRD, AVIONICS COMPT LT, OXY TMR RESET are stored only (INOP in FBW too). Cockpit door control, ELT, FMS load and jump-seat reading light are stored only. 316 controls in total.
+- **PWA**: web manifest, original icons, a build-generated service worker that precaches the app, the WASM and fonts. Verified by E2E: the app reloads and runs offline.
+- **In-app manual** (Help, key H): first-run start screen with the unofficial-trainer disclaimer and quick start, tutorial (how to operate each control type), controls by area, keyboard shortcuts, glossary (60+ abbreviations), "What is simulated" (live coverage numbers plus the whole UNVERIFIED list) and Sources & credits (CREDITS.md).
+- **Keyboard**: 1–7 views, T training, I instructor, E explore, H/? manual, P pause, +/− sim speed, Esc closes drawers; controls stay reachable with Tab.
+- Tests: Vitest 333 files / 795 tests; E2E `tests/e2e/manual-pwa.mjs` (17 checks incl. offline reload). All E2E scripts green.
+- Gaps: Lighthouse was not run in the container (no Lighthouse install; the PWA criteria it checks are covered by the E2E: manifest, icons, service worker, offline start). Per-system animated schematics (SPEC 9.5) are not done; the per-control cards and the manual cover the text part. C/B TRIPPED ECAM caution not modelled.
 
 ## Phase 8: JSBSim flight model — DEFERRED (optional phase)
 
