@@ -28,6 +28,13 @@ npm run audit:coverage         # SPEC 5A.5 coverage report
 npm run e2e                    # Playwright flow against a running dev server
 ```
 
+## Live site and deployment
+
+- Live: https://mrityunjay3999.github.io/A320_Plane/ (GitHub Pages, branch `gh-pages`, folder `/`).
+- Every push to `main` runs `.github/workflows/pages.yml`: FBW sources → WASM → all tests → build → publish to `gh-pages`.
+- Manual deploy: `tools/deploy-pages.sh`.
+- GitHub Pages setting: Settings → Pages → Build and deployment → Source: *Deploy from a branch* → `gh-pages` / `(root)`.
+
 ## Layout
 - `packages/sim-core`: Rust crate wrapping FBW `systems` + `a320_systems` (unmodified) → WASM
 - `packages/sim-worker`: Web Worker tick loop (20 Hz) + UI client

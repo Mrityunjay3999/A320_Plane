@@ -1,13 +1,12 @@
-# Builds the trainer (FBW Rust systems -> WASM, data, web app) and deploys to GitHub Pages.
-name: Deploy to GitHub Pages
+# Quality gates + deploy: builds FBW Rust systems to WASM, runs all tests, publishes
+# apps/web/dist to the gh-pages branch (GitHub Pages: Deploy from branch gh-pages / root).
+name: Build, test and deploy
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -31,17 +30,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run test:all
       - run: npm --workspace @a320pt/web run build
-      - uses: actions/upload-pages-artifact@v3
+      - run: touch apps/web/dist/.nojekyll
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: apps/web/dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: apps/web/dist
+          publish_branch: gh-pages
