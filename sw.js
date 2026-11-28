@@ -1,6 +1,6 @@
 // Generated at build time. Cache-first for the app shell and assets; network fallback.
-const CACHE = 'a320pt-986ee98d2874';
-const FILES = ["./","./assets/Cockpit3D-BGMXzEzt.js","./assets/Html-DrGg6axY.js","./assets/WalkAround-2ft6gUZS.js","./assets/b612-latin-400-normal-CC98FVm_.woff2","./assets/b612-latin-400-normal-JbZ7xwUX.woff","./assets/b612-latin-700-normal-B_Snq1wd.woff","./assets/b612-latin-700-normal-BinQrnoB.woff2","./assets/index-D6VWAfcN.css","./assets/index-DVfOi_RS.js","./assets/sim_core_bg-Ddceql0o.wasm","./assets/worker-CP9aaRXN.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const CACHE = 'a320pt-7e65b6968b00';
+const FILES = ["./","./assets/Cockpit3D-CsqjbpyX.js","./assets/WalkAround-DILxWD4m.js","./assets/b612-latin-400-normal-CC98FVm_.woff2","./assets/b612-latin-400-normal-JbZ7xwUX.woff","./assets/b612-latin-700-normal-B_Snq1wd.woff","./assets/b612-latin-700-normal-BinQrnoB.woff2","./assets/index-CIUQqsM1.css","./assets/index-p5fhiima.js","./assets/react-three-fiber.esm-DcXjAAqW.js","./assets/sim_core_bg-Ddceql0o.wasm","./assets/worker-CP9aaRXN.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('a320pt-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
