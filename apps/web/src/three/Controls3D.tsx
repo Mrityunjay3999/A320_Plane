@@ -2,11 +2,11 @@
 // Modelled 3D controls. Each one is driven by the same panel-model code as the 2D panels:
 // operate() for every action, legendState() for every light, fcuText() for FCU windows.
 // Interaction is game-like: hover outline + tooltip, click, drag to turn knobs / move levers.
-import { RoundedBox } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { Select } from '@react-three/postprocessing';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
+import { geo } from './geo';
 import { currentPosition, guardIsOpen, legendState, operate, type ControlDef, type Legend } from '../../../../packages/panel-model/src';
 import { io, useSim } from '../sim';
 import { useExplore } from '../components/Explore';
@@ -73,7 +73,7 @@ export function Hl({ id, hover, r, children }: { id: string; hover: boolean; r: 
   return (
     <>
       <Select enabled={hover}>{children}</Select>
-      <mesh ref={ref} position={[0, 0, 0.003]} material={ring}><ringGeometry args={[r * 0.95, r * 1.12, 40]} /></mesh>
+      <mesh geometry={geo.ring(r * 0.95, r * 1.12, 40)} dispose={null} ref={ref} position={[0, 0, 0.003]} material={ring}></mesh>
     </>
   );
 }
@@ -129,19 +129,17 @@ function Pb3D({ c, s }: { c: ControlDef; s: number }) {
   faceMat.color.setScalar(lit ? 2.4 : 1); // lit legends exceed 1.0 so the bloom pass makes them glow
   return (
     <group>
-      <RoundedBox args={[size * 1.16, size * 1.16, 0.02 * s]} radius={0.04 * s} smoothness={2} position={[0, 0, 0.01 * s]} material={M.bezel} />
+      <mesh geometry={geo.rbox(size * 1.16, size * 1.16, 0.02 * s, 0.04 * s)} dispose={null} position={[0, 0, 0.01 * s]} material={M.bezel} />
       <Hl id={c.id} hover={hover} r={size * 0.74}>
         <group ref={capRef} {...bind} onPointerDown={act} onPointerUp={release}>
-          <RoundedBox args={[size, size, depth]} radius={0.06 * s} smoothness={2} position={[0, 0, depth / 2]} material={M.body} />
-          <mesh position={[0, 0, depth + 0.0004]} material={faceMat}><planeGeometry args={[size * 0.9, size * 0.9]} /></mesh>
+          <mesh geometry={geo.rbox(size, size, depth, 0.06 * s)} dispose={null} position={[0, 0, depth / 2]} material={M.body} />
+          <mesh geometry={geo.plane(size * 0.9, size * 0.9)} dispose={null} position={[0, 0, depth + 0.0004]} material={faceMat}></mesh>
         </group>
       </Hl>
       {c.guard && (
         <group ref={guardRef} position={[0, size * 0.64, depth + 0.012 * s]}>
-          <mesh position={[0, -size * 0.64, 0.01 * s]} material={M.guard} onPointerDown={(e) => { e.stopPropagation(); operate(c, io, { type: 'guard', open: !guardIsOpen(c, io) }); click('guard'); }}>
-            <boxGeometry args={[size * 1.28, size * 1.28, 0.035 * s]} />
-          </mesh>
-          <mesh position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={M.metal}><cylinderGeometry args={[0.02 * s, 0.02 * s, size * 1.3, 10]} /></mesh>
+          <mesh position={[0, -size * 0.64, 0.01 * s]} material={M.guard} geometry={geo.box(size * 1.28, size * 1.28, 0.035 * s)} dispose={null} onPointerDown={(e) => { e.stopPropagation(); operate(c, io, { type: 'guard', open: !guardIsOpen(c, io) }); click('guard'); }} />
+          <mesh geometry={geo.cylinder(0.02 * s, 0.02 * s, size * 1.3, 10)} dispose={null} position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={M.metal}></mesh>
         </group>
       )}
     </group>
@@ -152,8 +150,8 @@ function Pb3D({ c, s }: { c: ControlDef; s: number }) {
 function KnobBody({ R }: { R: number }) {
   return (
     <>
-      <mesh position={[0, 0, 0.012]} rotation={[Math.PI / 2, 0, 0]} material={M.knurl} castShadow><cylinderGeometry args={[R, R * 1.04, 0.02, 28]} /></mesh>
-      <mesh position={[0, 0, 0.024]} rotation={[Math.PI / 2, 0, 0]} material={M.knob}><cylinderGeometry args={[R * 0.78, R * 0.95, 0.008, 32]} /></mesh>
+      <mesh geometry={geo.cylinder(R, R * 1.04, 0.02, 28)} dispose={null} position={[0, 0, 0.012]} rotation={[Math.PI / 2, 0, 0]} material={M.knurl} castShadow></mesh>
+      <mesh geometry={geo.cylinder(R * 0.78, R * 0.95, 0.008, 32)} dispose={null} position={[0, 0, 0.024]} rotation={[Math.PI / 2, 0, 0]} material={M.knob}></mesh>
     </>
   );
 }
@@ -182,14 +180,14 @@ function Knob3D({ c, s }: { c: ControlDef; s: number }) {
   const R = 0.24 * s;
   return (
     <group>
-      <mesh position={[0, 0, 0.003]} rotation={[Math.PI / 2, 0, 0]} material={M.skirt}><cylinderGeometry args={[R * 1.18, R * 1.24, 0.006, 32]} /></mesh>
+      <mesh geometry={geo.cylinder(R * 1.18, R * 1.24, 0.006, 32)} dispose={null} position={[0, 0, 0.003]} rotation={[Math.PI / 2, 0, 0]} material={M.skirt}></mesh>
       <Hl id={c.id} hover={hover} r={R * 1.3}>
         <group ref={ref} position={[0, 0, 0.004]}>
           <KnobBody R={R} />
-          <mesh position={[0, R * 0.42, 0.0285]} material={M.pointer}><boxGeometry args={[R * 0.16, R * 0.85, 0.001]} /></mesh>
+          <mesh geometry={geo.box(R * 0.16, R * 0.85, 0.001)} dispose={null} position={[0, R * 0.42, 0.0285]} material={M.pointer}></mesh>
         </group>
       </Hl>
-      <mesh {...bind} onPointerDown={down} onWheel={(e) => { e.stopPropagation(); turn(e.deltaY < 0 ? 1 : -1); }} position={[0, 0, 0.032]} material={M.hit}><circleGeometry args={[R * 1.6, 24]} /></mesh>
+      <mesh {...bind} onPointerDown={down} onWheel={(e) => { e.stopPropagation(); turn(e.deltaY < 0 ? 1 : -1); }} position={[0, 0, 0.032]} material={M.hit} geometry={geo.circle(R * 1.6, 24)} dispose={null} />
     </group>
   );
 }
@@ -232,14 +230,14 @@ function Toggle3D({ c, s }: { c: ControlDef; s: number }) {
   const L = 0.34 * s;
   return (
     <group position={[-0.12 * s, 0, 0]}>
-      <mesh position={[0, 0, 0.003]} rotation={[Math.PI / 2, 0, 0]} material={M.metal}><cylinderGeometry args={[0.1 * s, 0.13 * s, 0.006, 24]} /></mesh>
+      <mesh geometry={geo.cylinder(0.1 * s, 0.13 * s, 0.006, 24)} dispose={null} position={[0, 0, 0.003]} rotation={[Math.PI / 2, 0, 0]} material={M.metal}></mesh>
       <Hl id={c.id} hover={hover} r={0.3 * s}>
         <group ref={ref} position={[0, 0, 0.006]}>
-          <mesh position={[0, 0, L / 2]} rotation={[Math.PI / 2, 0, 0]} material={M.metal} castShadow><cylinderGeometry args={[0.035 * s, 0.055 * s, L, 14]} /></mesh>
-          <mesh position={[0, 0, L]} material={M.metal}><sphereGeometry args={[0.065 * s, 14, 12]} /></mesh>
+          <mesh geometry={geo.cylinder(0.035 * s, 0.055 * s, L, 14)} dispose={null} position={[0, 0, L / 2]} rotation={[Math.PI / 2, 0, 0]} material={M.metal} castShadow></mesh>
+          <mesh geometry={geo.sphere(0.065 * s, 14, 12)} dispose={null} position={[0, 0, L]} material={M.metal}></mesh>
         </group>
       </Hl>
-      <mesh {...bind} onPointerDown={down} position={[0, 0, 0.025]} material={M.hit}><planeGeometry args={[0.5 * s, 1.0 * s]} /></mesh>
+      <mesh geometry={geo.plane(0.5 * s, 1.0 * s)} dispose={null} {...bind} onPointerDown={down} position={[0, 0, 0.025]} material={M.hit}></mesh>
     </group>
   );
 }
@@ -257,8 +255,8 @@ function Display3D({ c, s }: { c: ControlDef; s: number }) {
   const tex = textTexture(v, { w: 192, h: 64, color: '#ffb84a', bg: '#100a03', size: 30, glow: true });
   return (
     <group>
-      <RoundedBox args={[1.34 * s, 0.5 * s, 0.012]} radius={0.004} smoothness={2} position={[0, 0, 0.003]} material={M.lcd} />
-      <mesh {...bind} position={[0, 0, 0.0095]}><planeGeometry args={[1.25 * s, 0.42 * s]} /><meshBasicMaterial map={tex} toneMapped={false} color={v ? [1.6, 1.6, 1.6] : [1, 1, 1]} /></mesh>
+      <mesh geometry={geo.rbox(1.34 * s, 0.5 * s, 0.012, 0.004)} dispose={null} position={[0, 0, 0.003]} material={M.lcd} />
+      <mesh geometry={geo.plane(1.25 * s, 0.42 * s)} dispose={null} {...bind} position={[0, 0, 0.0095]}><meshBasicMaterial map={tex} toneMapped={false} color={v ? [1.6, 1.6, 1.6] : [1, 1, 1]} /></mesh>
     </group>
   );
 }
@@ -267,7 +265,7 @@ function Ann3D({ c, s }: { c: ControlDef; s: number }) {
   const { bind } = useCommon(c);
   const u = useSim(() => seg(c.upper));
   const tex = legendTexture(u, undefined);
-  return <mesh {...bind} position={[0, 0, 0.006]}><planeGeometry args={[0.7 * s, 0.7 * s]} /><meshBasicMaterial map={tex} toneMapped={false} color={u?.state ? [2.4, 2.4, 2.4] : [1, 1, 1]} /></mesh>;
+  return <mesh geometry={geo.plane(0.7 * s, 0.7 * s)} dispose={null} {...bind} position={[0, 0, 0.006]}><meshBasicMaterial map={tex} toneMapped={false} color={u?.state ? [2.4, 2.4, 2.4] : [1, 1, 1]} /></mesh>;
 }
 
 // ------------------------------------------------------------------ FCU / EFIS knob with window
@@ -297,19 +295,18 @@ function Fcu3D({ c, s }: { c: ControlDef; s: number }) {
   };
   return (
     <group>
-      <RoundedBox args={[1.44 * s, 0.5 * s, 0.012]} radius={0.004} smoothness={2} position={[0, 0.36 * s, 0.003]} material={M.lcd} />
-      <mesh position={[0, 0.36 * s, 0.0095]}><planeGeometry args={[1.3 * s, 0.38 * s]} /><meshBasicMaterial map={tex} toneMapped={false} color={t.text ? [1.6, 1.6, 1.6] : [1, 1, 1]} /></mesh>
+      <mesh geometry={geo.rbox(1.44 * s, 0.5 * s, 0.012, 0.004)} dispose={null} position={[0, 0.36 * s, 0.003]} material={M.lcd} />
+      <mesh geometry={geo.plane(1.3 * s, 0.38 * s)} dispose={null} position={[0, 0.36 * s, 0.0095]}><meshBasicMaterial map={tex} toneMapped={false} color={t.text ? [1.6, 1.6, 1.6] : [1, 1, 1]} /></mesh>
       <group position={[0, -0.18 * s, 0]}>
-        <mesh position={[0, 0, 0.003]} rotation={[Math.PI / 2, 0, 0]} material={M.skirt}><cylinderGeometry args={[R * 1.12, R * 1.18, 0.006, 36]} /></mesh>
+        <mesh geometry={geo.cylinder(R * 1.12, R * 1.18, 0.006, 36)} dispose={null} position={[0, 0, 0.003]} rotation={[Math.PI / 2, 0, 0]} material={M.skirt}></mesh>
         <Hl id={c.id} hover={hover} r={R * 1.2}>
           <group ref={knob} position={[0, 0, 0.004]}>
             <KnobBody R={R} />
-            <mesh position={[0, R * 0.55, 0.0285]} material={M.pointer}><boxGeometry args={[R * 0.1, R * 0.4, 0.001]} /></mesh>
+            <mesh geometry={geo.box(R * 0.1, R * 0.4, 0.001)} dispose={null} position={[0, R * 0.55, 0.0285]} material={M.pointer}></mesh>
           </group>
         </Hl>
-        <mesh {...bind} position={[0, 0, 0.032]} material={M.hit} onPointerDown={down}
+        <mesh {...bind} position={[0, 0, 0.032]} material={M.hit} geometry={geo.circle(R * 1.3, 24)} dispose={null} onPointerDown={down}
           onWheel={(e) => { e.stopPropagation(); act({ type: 'turn', steps: e.deltaY < 0 ? 1 : -1 }); }}>
-          <circleGeometry args={[R * 1.3, 24]} />
         </mesh>
       </group>
     </group>
@@ -342,13 +339,13 @@ function Lever3D({ c, s, h }: { c: ControlDef; s: number; h: number }) {
   };
   return (
     <group>
-      <mesh position={[0, 0, 0.002]} material={M.track}><boxGeometry args={[0.12 * s, travel + 0.2 * s, 0.004]} /></mesh>
+      <mesh geometry={geo.box(0.12 * s, travel + 0.2 * s, 0.004)} dispose={null} position={[0, 0, 0.002]} material={M.track}></mesh>
       <Hl id={c.id} hover={hover} r={0.3 * s}>
         <group ref={ref} position={[0, y, 0]}>
-          <RoundedBox args={[0.55 * s, 0.24 * s, 0.05]} radius={0.008} smoothness={2} position={[0, 0, 0.03]} material={M.metal} castShadow />
+          <mesh geometry={geo.rbox(0.55 * s, 0.24 * s, 0.05, 0.008)} dispose={null} position={[0, 0, 0.03]} material={M.metal} castShadow />
         </group>
       </Hl>
-      <mesh {...bind} onPointerDown={down} position={[0, 0, 0.06]} material={M.hit}><planeGeometry args={[0.9 * s, travel + 0.4 * s]} /></mesh>
+      <mesh geometry={geo.plane(0.9 * s, travel + 0.4 * s)} dispose={null} {...bind} onPointerDown={down} position={[0, 0, 0.06]} material={M.hit}></mesh>
     </group>
   );
 }
@@ -385,10 +382,10 @@ export function Board({ panels, widthM, position, rotation, compact, name, glowV
   const W = layout.w * s, H = layout.h * s;
   return (
     <group position={position} rotation={rotation} name={`board:${name}`}>
-      <RoundedBox args={[W + 0.024, H + 0.024, 0.024]} radius={0.008} smoothness={3} position={[0, 0, -0.013]} receiveShadow>
+      <mesh geometry={geo.rbox(W + 0.024, H + 0.024, 0.024, 0.008)} dispose={null} position={[0, 0, -0.013]} receiveShadow>
         <meshStandardMaterial color="#2c3238" roughness={0.6} metalness={0.3} />
-      </RoundedBox>
-      <mesh material={mat} receiveShadow><planeGeometry args={[W, H]} /></mesh>
+      </mesh>
+      <mesh geometry={geo.plane(W, H)} dispose={null} material={mat} receiveShadow></mesh>
       {layout.boxes.flatMap((b) => b.controls.map((pc) => (
         <group key={pc.c.id} position={[(b.x + pc.x - layout.w / 2) * s, -(b.y + pc.y - layout.h / 2) * s, 0]}>
           <Control3D c={pc.c} s={s} h={pc.size.h} />

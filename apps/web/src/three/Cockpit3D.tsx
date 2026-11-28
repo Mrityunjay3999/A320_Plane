@@ -5,12 +5,13 @@
 // - every panel control as a 3D pushbutton / selector / toggle / knob / lever (Controls3D.tsx),
 //   driven by the same operate() and FBW light logic as the 2D panels
 // - PFD, ND, E/WD, SD, ISIS and MCDU screens as live textures of the real displays (Devices3D.tsx)
-import { RoundedBox, Stars, useContextBridge } from '@react-three/drei';
+import { Stars, useContextBridge } from '@react-three/drei';
 import { Bloom, EffectComposer, N8AO, Outline, Selection, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
+import { geo } from './geo';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { operate } from '../../../../packages/panel-model/src';
 import { CONTROLS, DATA, io, useSim } from '../sim';
@@ -133,7 +134,7 @@ const mat = {
 /** Rounded box (every shell part has softened edges, like moulded cockpit trim). */
 function Box({ p, s, r = [0, 0, 0], m = mat.panel, round = 0.012 }: { p: [number, number, number]; s: [number, number, number]; r?: [number, number, number]; m?: THREE.Material; round?: number }) {
   const rad = Math.min(round, Math.min(...s) / 2.2);
-  return <RoundedBox args={s} radius={rad} smoothness={3} position={p} rotation={r} material={m} castShadow receiveShadow />;
+  return <mesh geometry={geo.rbox(s[0], s[1], s[2], rad, 3)} dispose={null} position={p} rotation={r} material={m} castShadow receiveShadow />;
 }
 
 /** Procedural noise texture (carpet, lining, seat fabric). */
@@ -175,12 +176,12 @@ function Sidestick({ x }: { x: number }) {
   const s = Math.sign(x);
   return (
     <group position={[x, 0.7, -0.08]}>
-      <mesh material={mat.rubber}><cylinderGeometry args={[0.045, 0.05, 0.02, 20]} /></mesh>
-      <mesh position={[0, 0.01, 0]} material={mat.rubber}><sphereGeometry args={[0.035, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+      <mesh geometry={geo.cylinder(0.045, 0.05, 0.02, 20)} dispose={null} material={mat.rubber}></mesh>
+      <mesh geometry={geo.sphere(0.035, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2)} dispose={null} position={[0, 0.01, 0]} material={mat.rubber}></mesh>
       <group rotation={[0.2, 0, -s * 0.12]}>
-        <mesh position={[0, 0.1, 0]} material={mat.knob}><cylinderGeometry args={[0.018, 0.024, 0.16, 16]} /></mesh>
-        <mesh position={[0, 0.19, -0.01]} scale={[1, 1.4, 1.1]} material={mat.knob}><sphereGeometry args={[0.026, 16, 12]} /></mesh>
-        <mesh position={[-s * 0.012, 0.225, 0.004]} material={mat.red}><cylinderGeometry args={[0.007, 0.007, 0.006, 12]} /></mesh>
+        <mesh geometry={geo.cylinder(0.018, 0.024, 0.16, 16)} dispose={null} position={[0, 0.1, 0]} material={mat.knob}></mesh>
+        <mesh geometry={geo.sphere(0.026, 16, 12)} dispose={null} position={[0, 0.19, -0.01]} scale={[1, 1.4, 1.1]} material={mat.knob}></mesh>
+        <mesh geometry={geo.cylinder(0.007, 0.007, 0.006, 12)} dispose={null} position={[-s * 0.012, 0.225, 0.004]} material={mat.red}></mesh>
       </group>
     </group>
   );
@@ -189,8 +190,8 @@ function Sidestick({ x }: { x: number }) {
 function Tiller({ x }: { x: number }) {
   return (
     <group position={[x, 0.705, -0.34]} rotation={[-0.2, 0, 0]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]} material={mat.knob}><torusGeometry args={[0.05, 0.008, 8, 28]} /></mesh>
-      <mesh position={[0.03, 0.015, 0]} material={mat.knob}><cylinderGeometry args={[0.008, 0.008, 0.03, 8]} /></mesh>
+      <mesh geometry={geo.torus(0.05, 0.008, 8, 28)} dispose={null} rotation={[Math.PI / 2, 0, 0]} material={mat.knob}></mesh>
+      <mesh geometry={geo.cylinder(0.008, 0.008, 0.03, 8)} dispose={null} position={[0.03, 0.015, 0]} material={mat.knob}></mesh>
     </group>
   );
 }
@@ -241,9 +242,9 @@ function Shell() {
           {/* front windshield pane, side window, sliding window and frames */}
           <Quad pts={[[s * 0.8, yb, zb], [s * 0.02, yb, zb - 0.1], [s * 0.02, yt, zt - 0.08], [s * 0.8, yt, zt]]} m={mat.glass} />
           <Box p={[s * 0.85, 1.33, -0.62]} s={[0.07, 0.48, 0.07]} r={[0.35, s * 0.6, 0]} m={mat.frame} />
-          <mesh position={[s * 1.0, 1.3, -0.34]} rotation={[0, -s * 1.25, 0]} material={mat.glass}><planeGeometry args={[0.5, 0.42]} /></mesh>
+          <mesh geometry={geo.plane(0.5, 0.42)} dispose={null} position={[s * 1.0, 1.3, -0.34]} rotation={[0, -s * 1.25, 0]} material={mat.glass}></mesh>
           <Box p={[s * 1.08, 1.3, -0.08]} s={[0.07, 0.48, 0.07]} m={mat.frame} />
-          <mesh position={[s * 1.12, 1.28, 0.2]} rotation={[0, -s * Math.PI / 2, 0]} material={mat.glass}><planeGeometry args={[0.46, 0.4]} /></mesh>
+          <mesh geometry={geo.plane(0.46, 0.4)} dispose={null} position={[s * 1.12, 1.28, 0.2]} rotation={[0, -s * Math.PI / 2, 0]} material={mat.glass}></mesh>
           {/* lateral console with sidestick and tiller */}
           <Box p={[s * 0.93, 0.6, -0.05]} s={[0.3, 0.16, 0.85]} m={mat.dark} />
           <Box p={[s * 0.93, 0.685, -0.05]} s={[0.3, 0.01, 0.85]} m={mat.panel} />
@@ -297,14 +298,14 @@ function Lever({ id, position, angleOf, length = 0.13, handle = 'bar' }: { id: s
   return (
     <group position={position} name={`lever3d:${id}`} userData={{ control: id, angle: target }}>
       <group ref={ref} rotation={[target, 0, 0]}>
-        <mesh position={[0, length / 2, 0]} material={mat.lever}><boxGeometry args={[0.012, length, 0.018]} /></mesh>
+        <mesh geometry={geo.box(0.012, length, 0.018)} dispose={null} position={[0, length / 2, 0]} material={mat.lever}></mesh>
         <Hl id={id} hover={hover} r={0.0001}>
-          {handle === 'knob' ? <mesh position={[0, length, 0]} material={mat.knob} name={`lever3d-handle:${id}`} castShadow onPointerDown={grab} onPointerOver={over} onPointerOut={out}><sphereGeometry args={[0.022, 20, 14]} /></mesh>
-            : <RoundedBox args={handle === 'flap' ? [0.05, 0.03, 0.04] : [0.09, 0.03, 0.045]} radius={0.008} smoothness={3} position={[0, length, 0]} material={handle === 'flap' ? mat.flapHandle : mat.lever} name={`lever3d-handle:${id}`} castShadow onPointerDown={grab} onPointerOver={over} onPointerOut={out} />}
+          {handle === 'knob' ? <mesh geometry={geo.sphere(0.022, 20, 14)} dispose={null} position={[0, length, 0]} material={mat.knob} name={`lever3d-handle:${id}`} castShadow onPointerDown={grab} onPointerOver={over} onPointerOut={out}></mesh>
+            : <mesh geometry={geo.rbox(...(handle === 'flap' ? [0.05, 0.03, 0.04] : [0.09, 0.03, 0.045]) as [number, number, number], 0.008)} dispose={null} position={[0, length, 0]} material={handle === 'flap' ? mat.flapHandle : mat.lever} name={`lever3d-handle:${id}`} castShadow onPointerDown={grab} onPointerOver={over} onPointerOut={out} />}
         </Hl>
       </group>
-      <mesh position={[0, length * 0.7, -0.035]} material={mat.hit} userData={{ xrStep: () => l.step(1) }} onPointerDown={(e) => { e.stopPropagation(); if (e.button === 0) l.step(1); }} onPointerOver={over} onPointerOut={out} name={`lever3d-fwd:${id}`}><boxGeometry args={[0.045, length * 0.6, 0.035]} /></mesh>
-      <mesh position={[0, length * 0.7, 0.035]} material={mat.hit} userData={{ xrStep: () => l.step(-1) }} onPointerDown={(e) => { e.stopPropagation(); if (e.button === 0) l.step(-1); }} onPointerOver={over} onPointerOut={out} name={`lever3d-aft:${id}`}><boxGeometry args={[0.045, length * 0.6, 0.035]} /></mesh>
+      <mesh position={[0, length * 0.7, -0.035]} material={mat.hit} userData={{ xrStep: () => l.step(1) }} onPointerDown={(e) => { e.stopPropagation(); if (e.button === 0) l.step(1); }} onPointerOver={over} onPointerOut={out} name={`lever3d-fwd:${id}`} geometry={geo.box(0.045, length * 0.6, 0.035)} dispose={null} />
+      <mesh position={[0, length * 0.7, 0.035]} material={mat.hit} userData={{ xrStep: () => l.step(-1) }} onPointerDown={(e) => { e.stopPropagation(); if (e.button === 0) l.step(-1); }} onPointerOver={over} onPointerOut={out} name={`lever3d-aft:${id}`} geometry={geo.box(0.045, length * 0.6, 0.035)} dispose={null} />
     </group>
   );
 }
@@ -381,7 +382,7 @@ function SkyDome() {
         c += vec3(1.0,0.92,0.75) * (pow(d, 900.0) * 6.0 + pow(d, 12.0) * 0.18);
         gl_FragColor = vec4(c, 1.0); }`,
   }), []);
-  return <mesh material={m}><sphereGeometry args={[4200, 32, 16]} /></mesh>;
+  return <mesh geometry={geo.sphere(4200, 32, 16)} dispose={null} material={m}></mesh>;
 }
 
 function Outside() {
@@ -400,15 +401,15 @@ function Outside() {
   const edgeLights = useMemo(() => Array.from({ length: 60 }, (_, i) => -40 - i * 50), []);
   return (
     <group>
-      {night ? (<><mesh><sphereGeometry args={[4000, 32, 16]} /><meshBasicMaterial color="#04070d" side={THREE.BackSide} /></mesh><Stars radius={1500} depth={300} count={3000} factor={6} fade /></>)
+      {night ? (<><mesh geometry={geo.sphere(4000, 32, 16)} dispose={null}><meshBasicMaterial color="#04070d" side={THREE.BackSide} /></mesh><Stars radius={1500} depth={300} count={3000} factor={6} fade /></>)
         : <SkyDome />}
       <group ref={ground}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[9000, 9000]} /><meshStandardMaterial map={grass} color={night ? '#1a221a' : '#ffffff'} roughness={1} /></mesh>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, -1500]}><planeGeometry args={[45, 3000]} /><meshStandardMaterial map={runway} roughness={0.9} /></mesh>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[110, 0.02, -900]}><planeGeometry args={[23, 1800]} /><meshStandardMaterial color="#3d4043" roughness={0.95} /></mesh>
-        {buildings.map((b, i) => <mesh key={i} position={[b.x, b.h / 2, b.z]}><boxGeometry args={[b.w, b.h, b.d]} /><meshStandardMaterial color={i % 3 ? '#b9b4a8' : '#8f9aa3'} roughness={0.9} /></mesh>)}
+        <mesh geometry={geo.plane(9000, 9000)} dispose={null} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><meshStandardMaterial map={grass} color={night ? '#1a221a' : '#ffffff'} roughness={1} /></mesh>
+        <mesh geometry={geo.plane(45, 3000)} dispose={null} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, -1500]}><meshStandardMaterial map={runway} roughness={0.9} /></mesh>
+        <mesh geometry={geo.plane(23, 1800)} dispose={null} rotation={[-Math.PI / 2, 0, 0]} position={[110, 0.02, -900]}><meshStandardMaterial color="#3d4043" roughness={0.95} /></mesh>
+        {buildings.map((b, i) => <mesh geometry={geo.box(b.w, b.h, b.d)} dispose={null} key={i} position={[b.x, b.h / 2, b.z]}><meshStandardMaterial color={i % 3 ? '#b9b4a8' : '#8f9aa3'} roughness={0.9} /></mesh>)}
         {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 2400, 120, -3200]}><coneGeometry args={[900, 380, 6]} /><meshStandardMaterial color="#5d6e5a" roughness={1} flatShading /></mesh>)}
-        {night && edgeLights.flatMap((z) => [-24, 24].map((x) => <mesh key={`${x}${z}`} position={[x, 0.4, z]}><sphereGeometry args={[0.35, 6, 6]} /><meshBasicMaterial color={[4, 3.6, 2.6]} toneMapped={false} /></mesh>))}
+        {night && edgeLights.flatMap((z) => [-24, 24].map((x) => <mesh geometry={geo.sphere(0.35, 6, 6)} dispose={null} key={`${x}${z}`} position={[x, 0.4, z]}><meshBasicMaterial color={[4, 3.6, 2.6]} toneMapped={false} /></mesh>))}
       </group>
     </group>
   );

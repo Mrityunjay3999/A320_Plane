@@ -2,7 +2,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Manual } from './components/Manual';
 import { PmPanel, useVirtualPm } from './components/Pm';
-const Cockpit3D = lazy(() => import('./three/Cockpit3D'));
+const load3d = () => import('./three/Cockpit3D');
+const Cockpit3D = lazy(load3d);
+// Preload the 3D flight deck code in the background once the trainer is idle, so opening it is quick.
+if (typeof window !== 'undefined') {
+  const idle = (window as Window & { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 3000));
+  window.addEventListener('load', () => idle(() => { void load3d(); }));
+}
 const WalkAround = lazy(() => import('./three/WalkAround'));
 import { client } from './sim';
 import { save } from './store';
@@ -84,7 +90,7 @@ function Shell() {
         {error && <div className="loading error" role="alert">The simulator could not start: {error}</div>}
         {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="main" label="Main panel: gear, autobrake, brakes" /><OverheadView area="pedestal" label="Pedestal" /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
-        {ready && view === '3d' && <Suspense fallback={<div className="loading">Loading 3D flight deck…</div>}><Cockpit3D /></Suspense>}
+        {ready && view === '3d' && <Suspense fallback={<div className="loading">Building the 3D flight deck… (first time only takes a few seconds)</div>}><Cockpit3D /></Suspense>}
         {ready && view === 'walk' && <Suspense fallback={<div className="loading">Loading walk-around…</div>}><WalkAround /></Suspense>}
         {ready && view === 'aft' && <OverheadView area="ovhd-aft" label="Overhead panel, aft" />}
         {ready && view === 'ecam' && <EcamView />}

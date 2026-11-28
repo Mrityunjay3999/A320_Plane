@@ -2,10 +2,10 @@
 // Display units and key-operated devices in 3D. The real 2D components run hidden (the "display
 // farm"); their SVG screens are copied into textures, and their buttons are rebuilt as 3D keys at
 // the same relative positions. A 3D key press clicks the hidden button, so behaviour is identical.
-import { RoundedBox } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { geo } from './geo';
 import { Ewd, Ecp, Sd, WarningPanel } from '../components/Ecam';
 import { Clock, Isis, Nd, Pfd } from '../components/Instruments';
 import { Mcdu } from '../components/Mcdu';
@@ -38,9 +38,9 @@ export function Screen3D({ dev, size, position, rotation = [0, 0, 0], selector =
   }, [dev, selector, screen]);
   return (
     <group position={position} rotation={rotation} name={`du3d:${dev}`}>
-      <mesh position={[0, 0, -0.012]} material={bezelMat}><boxGeometry args={[size * 1.18, size * 1.18, 0.024]} /></mesh>
-      <mesh position={[0, 0, 0.0005]}><planeGeometry args={[size, size]} /><meshBasicMaterial map={screen.tex} toneMapped={false} /></mesh>
-      <mesh position={[0, 0, 0.002]} material={glassMat}><planeGeometry args={[size, size]} /></mesh>
+      <mesh geometry={geo.box(size * 1.18, size * 1.18, 0.024)} dispose={null} position={[0, 0, -0.012]} material={bezelMat}></mesh>
+      <mesh geometry={geo.plane(size, size)} dispose={null} position={[0, 0, 0.0005]}><meshBasicMaterial map={screen.tex} toneMapped={false} /></mesh>
+      <mesh geometry={geo.plane(size, size)} dispose={null} position={[0, 0, 0.002]} material={glassMat}></mesh>
     </group>
   );
 }
@@ -83,12 +83,12 @@ export function Device3D({ dev, widthM, position, rotation = [0, 0, 0], keyColor
   const X = (x: number) => (x - m.w / 2) * k, Y = (y: number) => -(y - m.h / 2) * k;
   return (
     <group position={position} rotation={rotation} name={`dev3d:${dev}`}>
-      <mesh position={[0, 0, -0.01]} material={faceMat}><boxGeometry args={[m.w * k + 0.01, m.h * k + 0.01, 0.02]} /></mesh>
+      <mesh geometry={geo.box(m.w * k + 0.01, m.h * k + 0.01, 0.02)} dispose={null} position={[0, 0, -0.01]} material={faceMat}></mesh>
       {m.svgs.map((s, i) => <SvgPlane key={i} el={s.el} position={[X(s.x), Y(s.y), 0.001]} w={s.w * k} h={s.h * k} />)}
       {m.lcds.map((l, i) => {
         const txt = l.el.textContent ?? '';
         const tex = textTexture(txt, { w: 192, h: 48, color: '#ffb84a', bg: '#0a0806', size: 26, glow: true });
-        return <mesh key={i} position={[X(l.x), Y(l.y), 0.002]}><planeGeometry args={[l.w * k, l.h * k]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>;
+        return <mesh geometry={geo.plane(l.w * k, l.h * k)} dispose={null} key={i} position={[X(l.x), Y(l.y), 0.002]}><meshBasicMaterial map={tex} toneMapped={false} /></mesh>;
       })}
       {m.keys.map((key, i) => <Key3D key={i} info={key} k={k} pos={[X(key.x), Y(key.y)]} color={keyColor} name={`key3d:${dev}:${key.label.replace(/\s+/g, ' ')}`} />)}
     </group>
@@ -98,7 +98,7 @@ export function Device3D({ dev, widthM, position, rotation = [0, 0, 0], keyColor
 function SvgPlane({ el, position, w, h }: { el: SVGSVGElement; position: [number, number, number]; w: number; h: number }) {
   const screen = useMemo(() => svgScreen(512), []);
   useEffect(() => { const t = window.setInterval(() => screen.update(el), 150); return () => window.clearInterval(t); }, [el, screen]);
-  return <mesh position={position}><planeGeometry args={[w, h]} /><meshBasicMaterial map={screen.tex} toneMapped={false} /></mesh>;
+  return <mesh geometry={geo.plane(w, h)} dispose={null} position={position}><meshBasicMaterial map={screen.tex} toneMapped={false} /></mesh>;
 }
 
 function Key3D({ info, k, pos, color, name }: { info: KeyInfo; k: number; pos: [number, number]; color?: string; name: string }) {
@@ -111,14 +111,14 @@ function Key3D({ info, k, pos, color, name }: { info: KeyInfo; k: number; pos: [
   return (
     <group position={[pos[0], pos[1], down ? d * 0.25 : d * 0.6]}>
       <Hl id={name} hover={hover} r={0.0001}>
-        <RoundedBox args={[w, h, d]} radius={Math.min(w, h, d) * 0.3} smoothness={2} material={keyMat} />
+        <mesh geometry={geo.rbox(w, h, d, Math.min(w, h, d) * 0.3)} dispose={null} material={keyMat} />
       </Hl>
-      <mesh position={[0, 0, d / 2 + 0.0003]} name={name}
+      <mesh position={[0, 0, d / 2 + 0.0003]} name={name} geometry={geo.plane(w * 0.95, h * 0.92)} dispose={null}
         onPointerDown={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); if (e.button !== 0) return; setDown(true); info.el.click(); }}
         onPointerUp={() => setDown(false)}
         onPointerOut={() => { setDown(false); setHover(false); hover3d.label = null; hover3d.hint = null; document.body.style.cursor = ''; }}
         onPointerOver={(e) => { e.stopPropagation(); setHover(true); hover3d.label = info.label.replace(/\n/g, ' ') || 'key'; hover3d.id = null; hover3d.hint = 'Click to press'; document.body.style.cursor = 'pointer'; }}>
-        <planeGeometry args={[w * 0.95, h * 0.92]} /><meshBasicMaterial map={tex} toneMapped={false} color={lit ? [2.2, 2.2, 2.2] : [1, 1, 1]} />
+        <meshBasicMaterial map={tex} toneMapped={false} color={lit ? [2.2, 2.2, 2.2] : [1, 1, 1]} />
       </mesh>
     </group>
   );
@@ -127,7 +127,7 @@ function Key3D({ info, k, pos, color, name }: { info: KeyInfo; k: number; pos: [
 /** Night/day independent self-lit text label (placards). */
 export function Placard({ text, position, rotation = [0, 0, 0], w = 0.12, h = 0.03 }: { text: string; position: [number, number, number]; rotation?: [number, number, number]; w?: number; h?: number }) {
   const tex = useMemo(() => { const { ctx, tex } = canvasTexture(256, 64); ctx.fillStyle = '#56616b'; ctx.fillRect(0, 0, 256, 64); ctx.fillStyle = '#f2f2ee'; ctx.font = `bold 26px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 128, 32); tex.needsUpdate = true; return tex; }, [text]);
-  return <mesh position={position} rotation={rotation}><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} roughness={0.8} /></mesh>;
+  return <mesh geometry={geo.plane(w, h)} dispose={null} position={position} rotation={rotation}><meshStandardMaterial map={tex} roughness={0.8} /></mesh>;
 }
 
 /** Keeps a ref-able frame counter alive (forces texture uploads to be picked up). */
