@@ -39,7 +39,7 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | VR | WebXR session code untested on hardware; panels not shown in VR | Untested |
 | Walk-around geometry and points | Procedural shapes and approximate dimensions; inspection items in the trainer's own words | Approximation |
 | DOOR page oxygen pressure | Fixed 1850 PSI (no FBW oxygen model) | Stand-in |
-| 3D cockpit geometry | Procedural shapes with approximate proportions (eye point, panel sizes and angles from general knowledge of the A320 flight deck, not from drawings); for orientation only | Approximation |
+| 3D cockpit geometry | Panel positions follow the 2D panel grid scaled to approximate real sizes (overhead 0.92 m, glareshield 1.42 m, pedestal 0.46 m, DU 0.165 m); control shapes are generic per kind (not per-part CAD). Procedural shapes with approximate proportions (eye point, panel sizes and angles from general knowledge of the A320 flight deck, not from drawings); for orientation only | Approximation |
 | Emergency C/B mapping | FBW A32NX has no circuit breaker model (FBW docs: INOP). A pulled trainer C/B fails the FBW element it feeds (ESS TR, STAT INV, AC/DC ESS SHED, TR 1/2, RA 1/2, EGPWC); real C/Bs protect individual feeders and the C/B TRIPPED caution is not modelled | Trainer approximation |
 | Training flows, checklists and drills | Wording is the trainer's own, structured after general Airbus SOP philosophy and the FBW beginner guide; not an operator SOP. Step order, operator-variable items (◇) and acceptance values are trainer choices | Unverified content (by design) |
 | Training scoring weights | SPEC 9.4 gives the categories; the weights (−5/−3/−2, cap 40, pass 80) are trainer choices | Trainer choice |

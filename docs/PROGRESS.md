@@ -2,6 +2,15 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
+## Phase 10 rework: true 3D flight deck from the captain's seat (2026-11-28)
+
+The first 3D view placed the flat 2D panels in a 3D room. It is replaced by a modelled cockpit:
+- Every one of the 324 controls is a 3D object generated from `panels.json` (`apps/web/src/three/Controls3D.tsx`): pushbuttons with lit two-part legends (FBW light logic) that travel in when pushed, red fire pushbuttons, hinged guards, rotary selectors with pointer knobs and engraved position marks, bat-handle toggle switches, LCD readouts, FCU/EFIS knobs with their windows (sides turn, centre push, hold centre to pull), slider levers. Panel faces (titles, captions, screws) are drawn on the board textures. All actions go through the same `operate()` as the 2D panels.
+- Screens: PFD, ND, E/WD, SD, ISIS and both MCDU screens are live textures of the real display components (`Devices3D.tsx`, hidden "display farm" + SVG→texture at ~6 Hz). The MCDU keyboards, ECP keys, clock buttons and MASTER WARN/CAUT are 3D keys laid out like the real units; pressing one presses the same handler as in 2D.
+- Cockpit shell: windshield with centre post and side windows, glareshield hood, FCU/EFIS face, main panel with six DUs, ISIS, clock, gear panel, pedestal (ECP, MCDUs, thrust/speed brake/flaps levers, park brake, then ENG, RMP, ACP, ATC, weather radar, trims), overhead forward and aft, side consoles with sidesticks and tillers, rudder pedals, seats, floor, ceiling, reflections (RoomEnvironment).
+- Default view: the captain's eye point, seated; drag to turn the head, wheel to zoom; quick views C F O A G M D X.
+- E2E `tests/e2e/cockpit3d.mjs`: all 324 controls modelled, no flat DOM panels in the scene, 3D pushbutton/selector/FCU knob clicks from the seat, levers, quick views.
+
 All phases 0–11 have been worked through (Phase 8, the optional flight model, is deferred). Open items are listed per phase under "Gaps" and in UNVERIFIED.md.
 
 ## Phase 11: Completeness items, VR, walk-around — DONE WITH GAPS (2026-11-28)

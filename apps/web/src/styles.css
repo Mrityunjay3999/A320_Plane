@@ -322,3 +322,15 @@ kbd { background: #0005; border: 1px solid #0009; border-radius: 4px; padding: 1
 .pm-panel ol { margin: 6px 0; padding-left: 18px; font-size: 13px; }
 .pm-ecam { color: #ffb347; } .pm-confirm { color: #29d3ff; }
 .walk-tip { background: #0d1a26f2; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 10px; width: 260px; font-size: 13px; color: var(--text); }
+/* ---- 3D: hidden display farm (live instruments copied into 3D textures) ---- */
+.du-farm { position: fixed; left: -30000px; top: 0; visibility: hidden; pointer-events: none; display: flex; flex-wrap: wrap; width: 3000px; }
+.du-farm [data-dev] { flex: none; }
+.du-farm [data-dev^="pfd"], .du-farm [data-dev^="nd"], .du-farm [data-dev="ewd"], .du-farm [data-dev="sd"] { width: 512px; }
+.du-farm [data-dev="isis"] { width: 300px; }
+.du-farm [data-dev^="mcdu"] { width: 480px; }
+.du-farm [data-dev="ecp"] { width: 460px; }
+.du-farm [data-dev="warn"] { width: 200px; }
+.du-farm [data-dev="clock"] { width: 220px; }
+.du-farm .ecp-note, .du-farm .ecp-mode { display: none; }
+.v3d-hover { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 20; background: #000b; color: var(--text); padding: 4px 10px; border-radius: 6px; font-size: 13px; pointer-events: none; min-height: 0; }
+.v3d-hover:empty { display: none; }
