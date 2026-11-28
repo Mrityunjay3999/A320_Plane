@@ -40,6 +40,11 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | Walk-around geometry and points | Procedural shapes and approximate dimensions; inspection items in the trainer's own words | Approximation |
 | DOOR page oxygen pressure | Fixed 1850 PSI (no FBW oxygen model) | Stand-in |
 | 3D cockpit geometry | Panel positions follow the 2D panel grid scaled to approximate real sizes (overhead 0.92 m, glareshield 1.42 m, pedestal 0.46 m, DU 0.165 m); control shapes are generic per kind (not per-part CAD). Procedural shapes with approximate proportions (eye point, panel sizes and angles from general knowledge of the A320 flight deck, not from drawings); for orientation only | Approximation |
+| Phase 12 alert activation | FBW computes these from SDAC words and confirm nodes; the trainer derives them from system variables (thresholds and confirm times copied from FBW where visible, e.g. 30 s gear/fuel, 2 s park brake, 3 s XPDR, 60 s pack off) | Simplified |
+| AC/DC bus fault alerts | Not in FBW PseudoFWC at the pinned commit; trainer titles and STATUS INOP lists | Trainer-authored |
+| Secondary failures | Not in FBW at the pinned commit; trainer rule: shown while a primary failure is active and the system shows degradation in the sim | Trainer logic |
+| Cargo smoke | Raised from the cargo smoke TEST only (no cargo smoke model) | Gap |
+| CRUISE page OIL/VIB | No oil quantity / vibration model | Gap |
 | Emergency C/B mapping | FBW A32NX has no circuit breaker model (FBW docs: INOP). A pulled trainer C/B fails the FBW element it feeds (ESS TR, STAT INV, AC/DC ESS SHED, TR 1/2, RA 1/2, EGPWC); real C/Bs protect individual feeders and the C/B TRIPPED caution is not modelled | Trainer approximation |
 | Training flows, checklists and drills | Wording is the trainer's own, structured after general Airbus SOP philosophy and the FBW beginner guide; not an operator SOP. Step order, operator-variable items (◇) and acceptance values are trainer choices | Unverified content (by design) |
 | Training scoring weights | SPEC 9.4 gives the categories; the weights (−5/−3/−2, cap 40, pass 80) are trainer choices | Trainer choice |

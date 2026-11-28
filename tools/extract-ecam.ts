@@ -13,7 +13,7 @@ const decode = (s: string) => s.replace(/\\x1b/g, '\x1b').replace(/\\'/g, "'").r
 const messages: Record<string, { text: string; group?: string; line: number }> = {};
 const lineOf = (i: number) => ts.slice(0, i).split('\n').length;
 for (const m of ts.matchAll(/\['(\d{9})',\s*\{([^}]*)\}\]/g)) {
-  const text = m[2].match(/text:\s*'((?:[^'\\]|\\.)*)'/)?.[1];
+  const text = m[2].match(/text:\s*'((?:[^'\\]|\\.)*)'/)?.[1] ?? m[2].match(/text:\s*"((?:[^"\\]|\\.)*)"/)?.[1];
   const group = m[2].match(/group:\s*'((?:[^'\\]|\\.)*)'/)?.[1];
   if (text !== undefined) messages[m[1]] = { text: decode(text), group, line: lineOf(m.index!) };
 }

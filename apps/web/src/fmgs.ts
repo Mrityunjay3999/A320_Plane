@@ -16,6 +16,8 @@ export function fmgsChanged() {
   version++;
   // FBW FMGC publishes the PERF TAKE OFF flex temperature (L:A32NX_AIRLINER_TO_FLEX_TEMP), read by the FWC.
   io.set('AIRLINER_TO_FLEX_TEMP', mcdu1.state.flex ?? 0);
+  // V speeds for the FWC T.O speed checks (FBW reads them from the FMGC words)
+  io.set('TRAINER_FM_V1', mcdu1.state.v1 ?? 0); io.set('TRAINER_FM_VR', mcdu1.state.vr ?? 0); io.set('TRAINER_FM_V2', mcdu1.state.v2 ?? 0);
   listeners.forEach((l) => l());
 }
 export function useFmgsVersion() {

@@ -283,3 +283,37 @@ export function FctlPage() {
     </g>
   );
 }
+
+// ---------------------------------------------------------------- CRUISE
+/** Cruise page (shown automatically in flight phase 6): engine fuel used and cabin air data. */
+export function CruisePage() {
+  const s = useSim(() => {
+    const sys = val('PRESS_CPC_1_CABIN_ALTITUDE') !== null ? 1 : 2;
+    return {
+      used: [1, 2].map((n) => io.get(`ENGINE_FUEL_USED:${n}`)),
+      alt: val(`PRESS_CPC_${sys}_CABIN_ALTITUDE`), vs: val(`PRESS_CPC_${sys}_CABIN_VS`), dp: val(`PRESS_CPC_${sys}_CABIN_DELTA_PRESSURE`),
+      ldg: val(`PRESS_CPC_${sys}_LANDING_ELEVATION`), auto: io.get('OVHD_PRESS_LDG_ELEV_KNOB') < -2000,
+      temps: ['CKPT', 'FWD', 'AFT'].map((z) => val(`COND_${z}_TEMP`)),
+    };
+  });
+  return (
+    <g>
+      <Title t="CRUISE" />
+      <text x="70" y="90" className="e-green e-ul">ENG</text>
+      <text x="384" y="140" textAnchor="middle" className="e-white">F.USED</text>
+      <text x="384" y="168" textAnchor="middle" className="e-cyan sm">KG</text>
+      {s.used.map((u, i) => <Num key={i} x={i ? 560 : 260} y={150} v={(Math.round(u / 10) * 10).toFixed(0)} />)}
+      <text x="384" y="215" textAnchor="middle" className="e-white sm">OIL / VIB: not modelled</text>
+      <line x1="40" y1="250" x2="728" y2="250" className="line-white" />
+      <text x="70" y="290" className="e-green e-ul">AIR</text>
+      <text x="420" y="300" className="e-white sm">LDG ELEV</text><text x="520" y="300" className="e-green sm">{s.auto ? 'AUTO' : 'MAN'}</text><Num x={680} y={300} v={f0(s.ldg)} unit="FT" />
+      <text x="90" y="380" className="e-white">ΔP</text><Num x={250} y={380} v={f0(s.dp, 1)} unit="PSI" />
+      <text x="420" y="380" className="e-white">CAB V/S</text><Num x={680} y={380} v={f0(s.vs)} unit="FT/MIN" />
+      <text x="420" y="440" className="e-white">CAB ALT</text><Num x={680} y={440} v={f0(s.alt)} unit="FT" />
+      <path d="M80 560 C80 500 140 480 384 480 C628 480 688 500 688 560 Z" className="fuselage" />
+      {['CKPT', 'FWD', 'AFT'].map((z, i) => (
+        <g key={z}><text x={180 + i * 210} y={530} textAnchor="middle" className="e-white sm">{z}</text><Num x={210 + i * 210} y={565} v={f0(s.temps[i])} unit="°C" /></g>
+      ))}
+    </g>
+  );
+}

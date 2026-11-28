@@ -2,6 +2,17 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
+## ECAM completion, part 1 (2026-11-28)
+
+- **Alerts: 32 → 65.** Ported from FBW PseudoFWC.ts (codes, levels, flight-phase inhibits, SD page; activation from trainer state, line cited): IDG 1/2 DISCONNECTED, EMER GEN 1 LINE OFF, OVER SPEED VMO/MMO and per flap setting (1, 1+F, 2, 3, FULL), ATC/XPDR STBY, ENG DUAL FAILURE (with conditional lines), ENG REV SET, THR LEVERS NOT SET (FLX/TOGA lines), FWD CARGO SMOKE (test), A/SKID N/WS OFF, PARK BRK ON (in flight), PARK BRK LO PR, BRK Y ACCU LO PR, BRAKES HOT, GEAR NOT DOWNLOCKED, GEAR NOT DOWN, GEAR NOT UPLOCKED, RAT FAULT, L / R / L+R WING TK LO LVL, EXCESS CAB ALT, PACK 1/2 OFF, T.O SPEEDS NOT INSERTED, T.O V1/VR/V2 DISAGREE. Trainer-authored (not in FBW at the pinned commit): AC BUS 1/2, AC ESS BUS, DC BUS 1/2, DC ESS BUS FAULT.
+- **LAND ASAP** memo (red for engine fire / ELEC EMER CONFIG, in flight).
+- **Secondary failures** (*F/CTL, *FUEL, *AIR BLEED, *HYD, *NAV, *BRAKES) on the E/WD and STATUS page while a primary failure (bus fault, ELEC EMER CONFIG) is active; each is shown only when the simulation actually shows the degradation.
+- **STATUS page**: limitations, APPR PROC, INFO, INOP SYS, secondary failures, cleared and cancelled alerts.
+- **CRUISE SD page** (flight phase 6): engine fuel used, landing elevation, ΔP, cabin V/S and altitude, zone temperatures.
+- Fix: the ECAM message extractor skipped FBW entries written with double quotes, so the ELEC EMER CONFIG title was missing. A new test checks every alert code and group exists.
+- Tests: Vitest 336 files / 812 tests (`tests/alerts-more.spec.ts`: code coverage, scenarios on ground and in flight).
+- Still missing (next): bleed faults/leaks, engine fail/oil/stall (need FADEC fault models), ADR/IR faults, smoke (avionics, lavatory), windshear/stall/GPWS (need a flight model), APPR PROC content per alert, OIL/VIB on the CRUISE page.
+
 ## 3D flight deck, visual and interaction upgrade (2026-11-28)
 
 - **Look**: post-processing (ambient occlusion N8AO, bloom so lit legends/LCDs glow, outline on hover, ACES tone mapping, SMAA, vignette), soft sun shadows, image-based reflections, rounded/bevelled geometry everywhere (pushbutton caps, bezels, knurled knobs with metal skirts, moulded glareshield hood, consoles, seats), paint grain on light plates with screw heads, backlit captions that glow with the INTEG LT knobs (overhead/pedestal) or in night mode, carpet and fabric textures, gradient sky with sun, airport (runway with markings, taxiway, buildings, hills), night sky with stars and runway edge lights. Graphics quality High / Medium / Low (button in the 3D bar).

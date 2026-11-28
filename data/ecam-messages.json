@@ -564,6 +564,11 @@
    "text": "\u001b<5m -APU GEN............OFF",
    "line": 229
   },
+  "240003101": {
+   "text": " \u001b'mEMER CONFIG\u001bm",
+   "group": "ELEC$1",
+   "line": 184
+  },
   "240003102": {
    "text": "\u001b<5m MIN RAT SPEED.....140KT",
    "line": 185

@@ -73,6 +73,8 @@ export const INPUTS = {
 // ------------------------------------------------------------------ flight phases (FwsLegacyFlightPhases.ts)
 export class FlightPhases {
   phase: number | null = null;
+  /** Take-off power signal (eng1Or2TOPower), exposed for other FWC logic. */
+  toPower = false;
   private gndMemo = new ConfirmNode(1);
   private eng1OrTwoRunningConf = new ConfirmNode(30);
   private speedAbove80KtsMemo = new MemoryNode(true);
@@ -115,6 +117,7 @@ export class FlightPhases {
     const eng1AndEng2MCL = eng1TLA > 22.9 && eng2TLA > 22.9;
     const sig = (eng1TLAFTO && eng1MCT) || (eng1TLAFTO && eng2MCT) || eng1OrEng2SupMCT || eng1TLAFullPwr || eng2TLAFullPwr;
     const eng1Or2TOPower = sig || (this.mctMemo.write(sig, dtMs) && !hAbv1500 && eng1AndEng2MCL);
+    this.toPower = eng1Or2TOPower;
 
     const eng1FirePbOut = get('FIRE_BUTTON_ENG1') > 0.5;
     const eng1FirePbMemo = this.firePBOutMemo.write(this.firePBOutConf.write(eng1FirePbOut, dtMs), dtMs);
@@ -295,6 +298,7 @@ export class Fws {
       vars: {
         FWS_FLIGHT_PHASE: phase,
         FWS_CONFIG_FLAPS: +flapWarn, FWS_CONFIG_SLATS: +slatWarn, FWS_CONFIG_SPD_BRK: +sbWarn,
+        FWS_TO_CONFIG_TEST: +heldPulse, FWS_TO_POWER: +this.phases.toPower,
         FWS_CONFIG_PITCH_TRIM: +pitchWarn, FWS_CONFIG_RUD_TRIM: +rudderWarn, FWS_CONFIG_PARK_BRK: +parkWarn,
         FWS_TO_MEMO: +toMemo, FWS_LDG_MEMO: +ldgMemo, CABIN_READY: +this.cabinReady,
       },

@@ -36,11 +36,15 @@ export interface AlertDef {
   active: (c: Ctx) => boolean;
   lines: Line[];
   /** STATUS page content while active (or after being cleared). */
-  status?: { inop?: string[]; limitations?: string[] };
+  status?: { inop?: string[]; limitations?: string[]; appr?: string[]; info?: string[] };
   source: string;
   status_: 'verified' | 'unverified';
   activation: 'fbw' | 'simplified' | 'trainer';
   note?: string;
+  /** LAND ASAP memo shown while this alert is active (FBW memo 0000350 red / 0000360 amber). */
+  landAsap?: 'red' | 'amber';
+  /** Primary failure: other systems it degrades are listed as secondary failures (*SYS). */
+  primary?: boolean;
 }
 
 const on = (c: Ctx, n: string) => c.get(n) > 0.5;
@@ -55,7 +59,7 @@ function engFire(n: 1 | 2): AlertDef {
   // FBW agent timer: NXLogicClockNode(10, 0) on FIRE pb pushed. 1 = counting, 2 = elapsed (assumed semantics).
   const t = (c: Ctx) => { const s = c.since('agent', on(c, pb)); return !on(c, pb) ? 0 : s < 10 ? 1 : 2; };
   return {
-    key: `ENG ${n} FIRE`, title: { group: `ENG ${n} FIRE$1` }, level: 3, phaseInhib: [], sysPage: 'ENG',
+    key: `ENG ${n} FIRE`, landAsap: 'red', title: { group: `ENG ${n} FIRE$1` }, level: 3, phaseInhib: [], sysPage: 'ENG',
     // FBW: active = FIRE TEST || FIRE pb pushed (PseudoFWC 2600010). Trainer adds fire detection
     // (ENG ON FIRE, set by the trainer fire failure) so the warning precedes the crew action.
     active: (c) => on(c, `FIRE_TEST_ENG${n}`) || on(c, pb) || on(c, `ENG ON FIRE:${n}`),
@@ -137,7 +141,7 @@ function batOff(n: 1 | 2): AlertDef {
   };
 }
 const emerConfig: AlertDef = {
-  key: 'ELEC EMER CONFIG', title: { group: 'ELEC$1', code: '240003101' }, level: 3, phaseInhib: [4, 8], sysPage: 'ELEC',
+  key: 'ELEC EMER CONFIG', landAsap: 'red', primary: true, title: { group: 'ELEC$1', code: '240003101' }, level: 3, phaseInhib: [4, 8], sysPage: 'ELEC',
   // FBW: elecEmergency && !engDualFault. Trainer: AC BUS 1 and 2 lost with an engine running or in flight.
   active: (c) => !on(c, 'ELEC_AC_1_BUS_IS_POWERED') && !on(c, 'ELEC_AC_2_BUS_IS_POWERED') && (!c.onGround || engRunning(c, 1) || engRunning(c, 2)),
   lines: [
@@ -251,6 +255,113 @@ const CONFIG_ALERTS: AlertDef[] = [
   { ...config('CONFIG PARK BRK', 'FWS_CONFIG_PARK_BRK', ' PARK BRK ON', ['320005001', ''], 6207, null, [1, 4, 5, 6, 7, 8, 9, 10]), lines: [] },
 ];
 
+// ------------------------------------------------------------------ Phase 12: more FBW alerts
+// Same rule as above: level, flight-phase inhibits, SD page and message codes are FBW's
+// (PseudoFWC.ts line cited); activation is derived from trainer state ('simplified').
+type G = keyof typeof GROUP_LEVEL;
+const GROUP_LEVEL = { 'ELEC$3': 2, 'ELEC$1': 3, 'NAV$9': 2, 'OVER SPEED$1': 3, 'ENG$1': 3, 'ENG$2': 2, 'SMOKE$2': 3, 'BRAKES$1': 2, 'L/G$1': 3, 'L/G$4': 2, 'HYD$2': 2, 'FUEL$1': 2, 'CAB PR$1': 3, 'AIR$4': 2, 'T.O$2': 2 } as const;
+/** FBW alert: codes[0] is the title message (with the system group), codes[1..] are the lines. */
+function fbw(o: { key: string; group: G; codes: string[]; inhib: number[]; page: SysPage; line: number; active: (c: Ctx) => boolean; show?: (i: number, c: Ctx) => boolean; level?: Level; status?: AlertDef['status']; note?: string; landAsap?: 'red' | 'amber' }): AlertDef {
+  return {
+    key: o.key, title: { group: o.group, code: o.codes[0] }, level: o.level ?? GROUP_LEVEL[o.group], phaseInhib: o.inhib, sysPage: o.page,
+    active: o.active,
+    lines: o.codes.slice(1).map((code, i) => ({ code, show: (c: Ctx) => (o.show ? o.show(i + 1, c) : true) })),
+    status: o.status, source: `${FWC}:${o.line}`, status_: 'verified', activation: 'simplified', note: o.note, landAsap: o.landAsap,
+  };
+}
+const codes = (base: string, n: number) => Array.from({ length: n }, (_, i) => `${base}${String(i + 1).padStart(2, '0')}`);
+const ph = (c: Ctx, ...p: number[]) => p.includes(c.phase);
+const tla = (c: Ctx, n: number) => c.get(`AUTOTHRUST_TLA:${n}`);
+const altnAccLo = (c: Ctx) => c.get('HYD_BRAKE_ALTN_ACC_PRESS') < 1500;
+const yellowPress = (c: Ctx) => on(c, 'HYD_YELLOW_SYSTEM_1_SECTION_PRESSURE_SWITCH');
+const parkBrk = (c: Ctx) => on(c, 'PARK_BRAKE_LEVER_POS');
+const gearDn = (c: Ctx) => ['LEFT', 'RIGHT', 'NOSE'].every((g) => on(c, `LGCIU_1_${g}_GEAR_DOWNLOCKED`));
+const gearUpLocked = (c: Ctx) => ['LEFT', 'RIGHT', 'NOSE'].every((g) => !on(c, `LGCIU_1_${g}_GEAR_DOWNLOCKED`) && !on(c, `LGCIU_1_${g}_GEAR_UNLOCKED`));
+const leverDown = (c: Ctx) => on(c, 'GEAR_LEVER_POSITION_REQUEST');
+const innerKg = (c: Ctx, side: 'LEFT' | 'RIGHT') => c.get(`FUEL TANK ${side} MAIN QUANTITY`) * 6.7 * 0.45359237;
+const cabinAlt = (c: Ctx) => { const a = arinc(c.get('PRESS_CPC_1_CABIN_ALTITUDE')); return a.ssm === 3 ? a.value : 0; };
+const vfe: [number, string, number][] = [[1, '3400240', 233], [2, '3400235', 219], [3, '3400230', 203], [4, '3400220', 189], [5, '3400210', 181]];
+
+const MORE: AlertDef[] = [
+  ...([1, 2] as const).map((n) => fbw({
+    key: `ELEC IDG ${n} DISCONNECTED`, group: 'ELEC$3', codes: [`24004${n === 1 ? '00' : '05'}01`], inhib: [1, 4, 5, 6, 7, 8, 9, 10], page: 'ELEC', line: n === 1 ? 5423 : 5434,
+    active: (c) => !on(c, `ELEC_ENG_GEN_${n}_IDG_IS_CONNECTED`), status: { inop: [`GEN ${n}`] },
+  })),
+  fbw({ key: 'ELEC EMER GEN 1 LINE OFF', group: 'ELEC$3', level: 1, codes: ['240062001'], inhib: [1, 3, 4, 5, 7, 8, 9, 10], page: null, line: 5342,
+    active: (c) => !on(c, 'OVHD_EMER_ELEC_GEN_1_LINE_PB_IS_ON') && (c.phase === 2 || c.since('ph6', c.phase === 6) >= 60) }),
+  fbw({ key: 'OVER SPEED VMO/MMO', group: 'OVER SPEED$1', codes: ['340017001', '340017002'], inhib: [2, 3, 4, 8, 9, 10], page: null, line: 5530,
+    active: (c) => !c.onGround && (c.get('AIRSPEED INDICATED') > 358 || c.get('AIRSPEED MACH') > 0.826) }),
+  ...vfe.map(([idx, key, kt]) => fbw({ key: `OVER SPEED FLAPS ${idx}`, group: 'OVER SPEED$1', codes: [`${key}01`, `${key}02`], inhib: [2, 3, 4, 8, 9, 10], page: null, line: 5542,
+    active: (c) => !c.onGround && c.get('FLAPS_CONF_INDEX') === idx && Math.round(c.get('AIRSPEED INDICATED') / 2) * 2 > kt })),
+  fbw({ key: 'NAV ATC/XPDR STBY', group: 'NAV$9', codes: ['340088001'], inhib: [1, 2, 3, 4, 5, 7, 8, 9, 10], page: null, line: 5622,
+    active: (c) => c.since('stby', c.get('XPDR_MODE') === 0) >= 3 }),
+  fbw({ key: 'ENG DUAL FAILURE', group: 'ENG$1', codes: codes('7700027', 12), inhib: [], page: 'ENG', line: 5633, landAsap: 'red',
+    active: (c) => !c.onGround && !engRunning(c, 1) && !engRunning(c, 2),
+    show: (i, c) => (i === 5 ? !on(c, 'OVHD_APU_MASTER_SW_PB_IS_ON') && c.get('TRAINER_RADIO_HEIGHT') < 2500 : i === 6 ? tla(c, 1) > 0 || tla(c, 2) > 0 : i === 7 ? false : [1, 4, 8, 9, 10].includes(i)),
+    status: { inop: ['ENG 1', 'ENG 2'] } }),
+  fbw({ key: 'ENG REV SET', group: 'ENG$2', codes: ['770038201', '770038202'], inhib: [1, 2, 3, 4, 8, 9, 10], page: null, line: 5667,
+    active: (c) => !c.onGround && (tla(c, 1) < 0 || tla(c, 2) < 0) }),
+  fbw({ key: 'ENG THR LEVERS NOT SET', group: 'ENG$2', codes: ['770064701', '770064702', '770064703'], inhib: [1, 4, 5, 6, 7, 8, 10], page: null, line: 6644,
+    active: (c) => c.onGround && [1, 2].some((n) => engRunning(c, n) && ((c.get('AIRLINER_TO_FLEX_TEMP') !== 0 && tla(c, n) > 25.5 && tla(c, n) < 33.3) || (tla(c, n) > 36.7 && tla(c, n) < 43.3))),
+    show: (i, c) => (i === 1 ? c.get('AIRLINER_TO_FLEX_TEMP') !== 0 : c.get('AIRLINER_TO_FLEX_TEMP') === 0) }),
+  fbw({ key: 'SMOKE FWD CARGO SMOKE', group: 'SMOKE$2', codes: codes('2600150', 9), inhib: [4, 5, 7, 8], page: null, line: 6613,
+    active: (c) => on(c, 'CARGOSMOKE_TEST'), note: 'FBW raises it from the cargo fire TEST (no cargo smoke model)',
+    show: (i, c) => (i === 2 ? on(c, 'OVHD_VENT_CAB_FANS_PB_IS_ON') : i === 3 ? ph(c, 1, 10) && !on(c, 'CARGOSMOKE_FWD_DISCHARGED') : i === 4 ? !on(c, 'CARGOSMOKE_FWD_DISCHARGED') : i === 5 || i === 6 ? !c.onGround : i === 7 || i === 8 ? c.onGround : i === 1 ? false : true) }),
+  fbw({ key: 'BRAKES A/SKID N/WS OFF', group: 'BRAKES$1', codes: ['320007001', '320007002'], inhib: [4, 5], page: 'WHEEL', line: 6660,
+    active: (c) => !on(c, 'ANTISKID BRAKES ACTIVE') }),
+  fbw({ key: 'BRAKES PARK BRK ON', group: 'BRAKES$1', codes: ['320008101', '320008102'], inhib: [1, 2, 3, 4, 5, 8, 9, 10], page: null, line: 6671,
+    active: (c) => c.since('pb', parkBrk(c)) >= 2 && ph(c, 6, 7, 8) }),
+  fbw({ key: 'BRAKES PARK BRK LO PR', group: 'BRAKES$1', codes: codes('3200087', 3), inhib: [3, 4, 5, 6, 7, 8], page: 'WHEEL', line: 6682,
+    active: (c) => parkBrk(c) && altnAccLo(c) && !yellowPress(c) }),
+  fbw({ key: 'BRAKES Y ACCU LO PR', group: 'BRAKES$1', codes: codes('3243085', 3), inhib: [3, 4, 5, 7, 8], page: 'WHEEL', line: 6810,
+    active: (c) => altnAccLo(c) && !(parkBrk(c) && !yellowPress(c)) }),
+  fbw({ key: 'BRAKES HOT', group: 'BRAKES$1', codes: codes('3200010', 9), inhib: [4, 8, 9, 10], page: 'WHEEL', line: 6869,
+    active: (c) => on(c, 'BRAKES_HOT'),
+    show: (i, c) => (i === 1 || i === 3 || i >= 6 ? !c.onGround : i === 2 ? ph(c, 1, 10) : i === 4 ? ph(c, 1, 2) && !on(c, 'BRAKE_FAN_BTN_PRESSED') : i === 5 ? c.onGround : true) }),
+  fbw({ key: 'L/G GEAR NOT DOWNLOCKED', group: 'L/G$1', codes: codes('3200140', 5), inhib: [3, 4, 5, 8], page: 'WHEEL', line: 6697,
+    active: (c) => c.since('nd', leverDown(c) && !gearDn(c)) >= 30 }),
+  fbw({ key: 'L/G GEAR NOT DOWN', group: 'L/G$1', codes: ['320015001'], inhib: [3, 4, 5], page: null, line: 6714,
+    active: (c) => !c.onGround && !gearDn(c) && c.get('FLAPS_CONF_INDEX') >= 4 && !on(c, 'FWS_TO_POWER') && c.get('TRAINER_RADIO_HEIGHT') < 750 }),
+  fbw({ key: 'L/G GEAR NOT UPLOCKED', group: 'L/G$4', codes: codes('3200130', 3), inhib: [3, 4, 7, 8, 9, 10], page: 'WHEEL', line: 6742,
+    active: (c) => !c.onGround && c.since('nu', !leverDown(c) && !gearUpLocked(c)) >= 30 }),
+  fbw({ key: 'HYD RAT FAULT', group: 'HYD$2', codes: ['290014301'], inhib: [3, 4, 5, 6, 7, 8, 9], page: 'HYD', line: 6960,
+    active: (c) => c.get('RAT_STOW_POSITION') > 0.1 && ph(c, 1, 2, 3) && c.get('ELEC_AC_1_BUS_IS_POWERED') > 0.5 }),
+  fbw({ key: 'FUEL L+R WING TK LO LVL', group: 'FUEL$1', codes: codes('2800145', 14), inhib: [3, 4, 5, 7, 8, 9], page: 'FUEL', line: 6971,
+    active: (c) => c.since('lr', innerKg(c, 'LEFT') < 750 && innerKg(c, 'RIGHT') < 750) >= 30,
+    show: (i, c) => (i === 1 ? true : i === 2 ? !on(c, 'FUELSYSTEM PUMP SWITCH:2') : i === 3 ? !on(c, 'FUELSYSTEM PUMP SWITCH:3') : i === 6 ? !on(c, 'FUELSYSTEM PUMP SWITCH:5') : i === 7 ? !on(c, 'FUELSYSTEM PUMP SWITCH:6') : i === 10 || i === 11 ? true : false) }),
+  ...(['LEFT', 'RIGHT'] as const).map((side) => fbw({
+    key: `FUEL ${side[0]} WING TK LO LVL`, group: 'FUEL$1', codes: codes(side === 'LEFT' ? '2800130' : '2800140', 7), inhib: [3, 4, 5, 7, 8, 9], page: 'FUEL', line: side === 'LEFT' ? 7012 : 7031,
+    active: (c) => c.since(`lo${side}`, innerKg(c, side) < 750 && innerKg(c, side === 'LEFT' ? 'RIGHT' : 'LEFT') >= 750) >= 30,
+  })),
+  fbw({ key: 'CAB PR EXCESS CAB ALT', group: 'CAB PR$1', codes: codes('2131221', 16), inhib: [1, 2, 3, 4, 5, 7, 8, 9, 10], page: 'PRESS', line: 6220,
+    active: (c) => on(c, 'PRESS_MAN_EXCESSIVE_CABIN_ALTITUDE') || cabinAlt(c) > 9550,
+    show: (i, c) => (i >= 14 ? true : c.get('PRESSURE ALTITUDE') > 16000 ? i !== 10 : c.get('PRESSURE ALTITUDE') > 10000 ? i === 1 || i === 4 || i === 10 : false) }),
+  ...([1, 2] as const).map((n) => fbw({
+    key: `AIR PACK ${n} OFF`, group: 'AIR$4', codes: [`21612${n === 1 ? '07' : '08'}01`], inhib: [1, 2, 3, 4, 5, 7, 8, 9, 10], page: 'BLEED', line: n === 1 ? 6434 : 6445,
+    active: (c) => c.since(`pk${n}`, !on(c, `OVHD_COND_PACK_${n}_PB_IS_ON`) && arinc(c.get(`COND_ACSC_${n}_DISCRETE_WORD_1`)).ssm !== 0 && c.phase === 6) >= 60,
+  })),
+  fbw({ key: 'T.O SPEEDS NOT INSERTED', group: 'T.O$2', codes: ['221072001'], inhib: [1, 4, 5, 6, 7, 8, 9, 10], page: null, line: 5260,
+    active: (c) => (on(c, 'FWS_TO_CONFIG_TEST') || c.phase === 3) && (c.get('TRAINER_FM_V1') === 0 || c.get('TRAINER_FM_VR') === 0 || c.get('TRAINER_FM_V2') === 0) }),
+  fbw({ key: 'T.O V1/VR/V2 DISAGREE', group: 'T.O$2', codes: ['221071001'], inhib: [1, 4, 5, 6, 7, 8, 9, 10], page: null, line: 5249,
+    active: (c) => (on(c, 'FWS_TO_CONFIG_TEST') || c.phase === 3) && c.get('TRAINER_FM_V1') > 0 && (c.get('TRAINER_FM_V1') > c.get('TRAINER_FM_VR') || c.get('TRAINER_FM_VR') > c.get('TRAINER_FM_V2')) }),
+];
+
+// Bus faults: not defined in FBW PseudoFWC at the pinned commit (spec 8.3 scenario list). Trainer-authored titles.
+function busFault(bus: string, varName: string, inop: string[]): AlertDef {
+  return {
+    key: `ELEC ${bus} FAULT`, title: { text: `\x1b<4m\x1b4mELEC\x1bm\x1b<4m ${bus} FAULT` }, level: 2, phaseInhib: [3, 4, 5, 7, 8], sysPage: 'ELEC',
+    // Fault = bus unpowered while the network is powered (another AC/DC bus is up).
+    active: (c) => !on(c, varName) && (on(c, 'ELEC_AC_1_BUS_IS_POWERED') || on(c, 'ELEC_AC_2_BUS_IS_POWERED')) && (c.get('FWS_FLIGHT_PHASE') !== 1 || c.since('busok', true) > 0),
+    lines: [], status: { inop, info: ['CHECK ECAM SYSTEM PAGES'] }, primary: true,
+    source: 'trainer (not in FBW PseudoFWC @ a8682e49)', status_: 'unverified', activation: 'trainer',
+  };
+}
+const BUS_FAULTS: AlertDef[] = [
+  busFault('AC BUS 1', 'ELEC_AC_1_BUS_IS_POWERED', ['AC BUS 1']), busFault('AC BUS 2', 'ELEC_AC_2_BUS_IS_POWERED', ['AC BUS 2']),
+  busFault('AC ESS BUS', 'ELEC_AC_ESS_BUS_IS_POWERED', ['AC ESS BUS']), busFault('DC BUS 1', 'ELEC_DC_1_BUS_IS_POWERED', ['DC BUS 1']),
+  busFault('DC BUS 2', 'ELEC_DC_2_BUS_IS_POWERED', ['DC BUS 2']), busFault('DC ESS BUS', 'ELEC_DC_ESS_BUS_IS_POWERED', ['DC ESS BUS']),
+];
+
 export const ALERTS: AlertDef[] = [
   ...CONFIG_ALERTS,
   engFire(1), engFire(2), apuFire, emerConfig,
@@ -261,9 +372,27 @@ export const ALERTS: AlertDef[] = [
   fltCtl('ELAC', 1, '2700110', 5843), fltCtl('ELAC', 2, '2700120', 5861),
   fltCtl('SEC', 1, '2700210', 5879), fltCtl('SEC', 2, '2700220', 5896), fltCtl('SEC', 3, '2700230', 5912),
   batOff(1), batOff(2),
+  ...MORE, ...BUS_FAULTS,
 ];
 
 // ------------------------------------------------------------------ engine
+/**
+ * Secondary failures: systems that lost function because of a primary failure (trainer logic,
+ * UNVERIFIED; FBW PseudoFWC has no secondary failures at the pinned commit). Each entry is shown
+ * only when the simulation actually shows the degradation.
+ */
+export function secondaryFailures(get: Get, onGround: boolean): string[] {
+  const o = (n: string) => get(n) > 0.5;
+  const out: string[] = [];
+  if ([1, 2].some((n) => !o(`ELAC_${n}_DIGITAL_OP_VALIDATED`)) || [1, 2, 3].some((n) => o(`SEC_${n}_FAULT_LIGHT_ON`))) out.push('*F/CTL');
+  if ([2, 3, 5, 6].some((n) => o(`FUELSYSTEM PUMP SWITCH:${n}`) && !o(`FUELSYSTEM PUMP ACTIVE:${n}`))) out.push('*FUEL');
+  if ([1, 2].some((n) => arinc(get(`COND_ACSC_${n}_DISCRETE_WORD_1`)).ssm === 0)) out.push('*AIR BLEED');
+  if (!onGround && o('HYD_BLUE_EPUMP_LOW_PRESS')) out.push('*HYD');
+  if ([1, 2, 3].some((n) => get(`ADIRS_ADIRU_${n}_STATE`) === 0 && get(`OVHD_ADIRS_IR_${n}_MODE_SELECTOR_KNOB`) > 0)) out.push('*NAV');
+  if (!o('ANTISKID BRAKES ACTIVE') || !o('ELEC_DC_2_BUS_IS_POWERED')) out.push('*BRAKES');
+  return out;
+}
+
 export interface ActiveAlert { def: AlertDef; lines: Line[]; since: number }
 export interface FwcOutput {
   shown: ActiveAlert[];
@@ -273,7 +402,11 @@ export interface FwcOutput {
   aural: 'crc' | 'single' | null;
   sysPage: SysPage;
   clrAvailable: boolean;
-  status: { inop: string[]; limitations: string[]; cancelled: string[] };
+  /** Secondary failures (*F/CTL, *FUEL...) caused by an active primary failure. Trainer logic: derived from what degrades in the simulation. */
+  secondary: string[];
+  /** LAND ASAP memo (FBW 0000350 red / 0000360 amber), in flight only. */
+  landAsap: 'red' | 'amber' | null;
+  status: { inop: string[]; limitations: string[]; appr: string[]; info: string[]; cancelled: string[] };
 }
 
 export class Fwc {
@@ -357,9 +490,13 @@ export class Fwc {
       aural,
       sysPage: shown[0]?.def.sysPage ?? null,
       clrAvailable: shown.some((s) => s.def.level >= 2),
+      secondary: ALERTS.some((d) => d.primary && nowActive.has(d.key)) ? secondaryFailures(get, onGround) : [],
+      landAsap: onGround ? null : [...nowActive].some((k) => ALERTS.find((d) => d.key === k)?.landAsap === 'red') ? 'red' : [...nowActive].some((k) => ALERTS.find((d) => d.key === k)?.landAsap === 'amber') ? 'amber' : null,
       status: {
         inop: [...new Set(statusDefs.flatMap((d) => d.status?.inop ?? []))],
         limitations: [...new Set(statusDefs.flatMap((d) => d.status?.limitations ?? []))],
+        appr: [...new Set(statusDefs.flatMap((d) => d.status?.appr ?? []))],
+        info: [...new Set(statusDefs.flatMap((d) => d.status?.info ?? []))],
         cancelled: [...this.cancelled],
       },
     };

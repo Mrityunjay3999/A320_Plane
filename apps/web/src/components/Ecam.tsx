@@ -10,7 +10,7 @@ export const fws = new Fws();
 const fwsGet = (n: string) => fws.withVars(io.get)(n);
 import messagesJson from '../../../../data/ecam-messages.json';
 import { client, io, useSim } from '../sim';
-import { BleedPage, CondPage, EngPage, FctlPage, FuelPage, HydPage, PressPage, WheelPage } from './SdPages';
+import { BleedPage, CondPage, EngPage, FctlPage, FuelPage, HydPage, PressPage, WheelPage, CruisePage } from './SdPages';
 import { click, setCrc, singleChime } from '../sound';
 
 const MESSAGES = (messagesJson as { messages: Record<string, { text: string }> }).messages;
@@ -44,7 +44,7 @@ export function EcamProvider({ children }: { children: ReactNode }) {
     const fp = fws.out.phase;
     const powered = io.get('ELEC_AC_ESS_BUS_IS_POWERED') > 0.5 || io.get('ELEC_DC_ESS_BUS_IS_POWERED') > 0.5;
     const o = fwc.update(fwsGet, io.get('SIM ON GROUND') > 0.5, fp, dt);
-    const fo = powered ? o : { ...o, shown: [], masterWarning: false, masterCaution: false, aural: null, sysPage: null, clrAvailable: false };
+    const fo = powered ? o : { ...o, shown: [], masterWarning: false, masterCaution: false, aural: null, sysPage: null, clrAvailable: false, landAsap: null, secondary: [] };
     setCrc(fo.aural === 'crc');
     if (fo.aural === 'single') singleChime();
     setOut((prev) => (JSON.stringify(prev && summary(prev)) === JSON.stringify(summary(fo)) ? prev : fo));
@@ -121,7 +121,9 @@ export function Ewd() {
   const out = useFwc();
   const alertLines = (d.powered && out ? out.shown : []).flatMap((a) => [titleText(a.def.title), ...a.lines.map(lineText)]);
   const stsReminder = !!out && out.shown.length === 0 && (out.status.inop.length > 0 || out.cleared.length > 0);
-  const right = d.memos.filter((m) => m.side === 'RIGHT');
+  const landAsap = d.powered && out?.landAsap ? [{ key: 'LAND ASAP', code: out.landAsap === 'red' ? '000035001' : '000036001', side: 'RIGHT' as const, source: 'PseudoFWC.ts:7336', status: 'verified' as const, text: MESSAGES[out.landAsap === 'red' ? '000035001' : '000036001']?.text ?? 'LAND ASAP' }] : [];
+  const secondary = d.powered && out ? out.secondary.map((t) => ({ key: t, code: t, side: 'RIGHT' as const, source: 'trainer', status: 'unverified' as const, text: `\x1b<4m${t}` })) : [];
+  const right = [...landAsap, ...secondary, ...d.memos.filter((m) => m.side === 'RIGHT')];
   return (
     <figure className="du" aria-label="Engine and warning display">
       <svg viewBox="0 0 768 768" className={`du-screen ${d.powered ? '' : 'du-off'}`} role="img" aria-label={d.powered ? `E/WD memos: ${d.memos.map((m) => m.key).join(', ') || 'none'}; alerts: ${(out?.shown ?? []).map((a) => a.def.key).join(', ') || 'none'}` : 'E/WD not powered'}
@@ -287,15 +289,17 @@ function DoorPage() {
 function StatusPage() {
   const out = useFwc();
   const st = out?.status;
-  const empty = !st || (st.inop.length === 0 && st.limitations.length === 0 && st.cancelled.length === 0 && (out?.cleared.length ?? 0) === 0);
+  const empty = !st || (st.inop.length === 0 && st.limitations.length === 0 && st.appr.length === 0 && st.info.length === 0 && st.cancelled.length === 0 && (out?.cleared.length ?? 0) === 0 && (out?.secondary.length ?? 0) === 0);
+  const left = st ? [...st.limitations.map((t) => ({ t, c: 'e-cyan' })), ...(st.appr.length ? [{ t: 'APPR PROC:', c: 'e-white e-ul' }, ...st.appr.map((t) => ({ t, c: 'e-cyan' }))] : []), ...(st.info.length ? [{ t: 'INFO:', c: 'e-white e-ul' }, ...st.info.map((t) => ({ t, c: 'e-green' }))] : [])] : [];
   return (
     <g>
       <text x="384" y="34" textAnchor="middle" className="e-white e-ul title">STATUS</text>
       {empty && <text x="384" y="200" textAnchor="middle" className="e-green big">NORMAL</text>}
       {!empty && st && <>
-        {st.limitations.map((l, i) => <text key={l} x="30" y={90 + i * 30} className="e-cyan">{l}</text>)}
+        {left.map((l, i) => <text key={`${l.t}${i}`} x="30" y={90 + i * 30} className={l.c}>{l.t}</text>)}
         <text x="560" y="90" className="e-white e-ul">INOP SYS</text>
         {st.inop.map((l, i) => <text key={l} x="560" y={125 + i * 30} className="e-amber">{l}</text>)}
+        {(out?.secondary.length ?? 0) > 0 && out!.secondary.map((l, i) => <text key={l} x="560" y={125 + (st.inop.length + 1 + i) * 30} className="e-amber">{l}</text>)}
         {(out?.cleared.length ?? 0) > 0 && <><text x="30" y="420" className="e-white e-ul">CLEARED</text>{out!.cleared.map((d, i) => <text key={d.key} x="30" y={455 + i * 28} className="e-amber sm">{d.key}</text>)}</>}
         {st.cancelled.length > 0 && <><text x="30" y="600" className="e-white e-ul">CANCELLED CAUTION</text>{st.cancelled.map((k, i) => <text key={k} x="30" y={632 + i * 26} className="e-white sm">{k}</text>)}</>}
       </>}
@@ -317,7 +321,7 @@ export function Sd() {
       <svg viewBox="0 0 768 768" className={`du-screen ${s.powered ? '' : 'du-off'}`} role="img" aria-label={s.powered ? `SD ${page} page` : 'SD not powered'}>
         <rect width="768" height="768" fill="#000" />
         {s.powered && <>
-          {page === 'ELEC' ? <ElecPage /> : page === 'APU' ? <ApuPage /> : page === 'DOOR' ? <DoorPage /> : page === 'STS' ? <StatusPage /> : page === 'ENG' ? <EngPage /> : page === 'BLEED' ? <BleedPage /> : page === 'HYD' ? <HydPage /> : page === 'FUEL' ? <FuelPage /> : page === 'COND' ? <CondPage /> : page === 'PRESS' ? <PressPage /> : page === 'WHEEL' ? <WheelPage /> : page === 'FCTL' ? <FctlPage /> : <PendingPage page={page} />}
+          {page === 'ELEC' ? <ElecPage /> : page === 'APU' ? <ApuPage /> : page === 'DOOR' ? <DoorPage /> : page === 'STS' ? <StatusPage /> : page === 'ENG' ? <EngPage /> : page === 'BLEED' ? <BleedPage /> : page === 'HYD' ? <HydPage /> : page === 'FUEL' ? <FuelPage /> : page === 'COND' ? <CondPage /> : page === 'PRESS' ? <PressPage /> : page === 'WHEEL' ? <WheelPage /> : page === 'FCTL' ? <FctlPage /> : page === 'CRZ' ? <CruisePage /> : <PendingPage page={page} />}
           <line x1="0" y1="700" x2="768" y2="700" className="sep" />
           <text x="20" y="730" className="e-white sm">TAT</text><text x="110" y="730" className="e-green sm" textAnchor="end">{s.sat >= 0 ? '+' : ''}{s.sat.toFixed(0)}</text><text x="116" y="730" className="e-cyan sm">°C</text>
           <text x="20" y="756" className="e-white sm">SAT</text><text x="110" y="756" className="e-green sm" textAnchor="end">{s.sat >= 0 ? '+' : ''}{s.sat.toFixed(0)}</text><text x="116" y="756" className="e-cyan sm">°C</text>
