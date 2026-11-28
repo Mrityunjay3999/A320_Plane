@@ -14,7 +14,8 @@ const TABS = ['Start', 'Tutorial', 'Controls', 'Keyboard', 'Glossary', 'What is 
 type Tab = (typeof TABS)[number];
 
 export const SHORTCUTS: [string, string][] = [
-  ['1 … 7', 'Views: Overhead + ECAM, Overhead, Overhead aft, ECAM, Glareshield + Main, Pedestal, 3D (when available)'],
+  ['1 … 8', 'Views: Overhead + ECAM, Overhead, Overhead aft, ECAM, Glareshield + Main, Pedestal, 3D flight deck, Walk-around'],
+  ['C F O A G M D X', '3D flight deck quick views: captain, F/O, overhead, overhead aft, glareshield, main panel, pedestal, outside'],
   ['T', 'Training drawer'], ['I', 'Instructor station'], ['E', 'Explore mode (tap a control to learn about it)'], ['H or ?', 'This manual'],
   ['P', 'Pause / resume the simulation'], ['+ / −', 'Sim speed up / down (1×, 2×, 4×, 8×)'], ['Esc', 'Close drawers and dialogs'],
   ['Tab / Shift+Tab', 'Move between controls; Enter or Space operates a pushbutton; arrow keys move levers'],

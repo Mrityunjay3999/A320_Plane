@@ -310,3 +310,15 @@ kbd { background: #0005; border: 1px solid #0009; border-radius: 4px; padding: 1
 .p3d-ped { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
 .p3d-ped .pedestal-mcdus { display: flex; flex-wrap: nowrap; gap: 8px; }
 .p3d-ped .pedestal-mcdus > * { flex: 1 1 0; min-width: 0; }
+
+/* ---- ground / environment (Phase 11) ---- */
+.nums { display: flex; flex-wrap: wrap; gap: 8px; }
+.num { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.num input, .num select { width: 90px; min-height: 36px; border-radius: 6px; border: 1px solid #000; background: #15181b; color: var(--text); padding: 0 6px; }
+.file-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid #000; background: var(--chrome-2); cursor: pointer; }
+.door-open { fill: #e6a100; stroke: #e6a100; }
+.pm-panel { position: fixed; left: 12px; bottom: 40px; width: min(360px, calc(100% - 24px)); z-index: 12; background: #0d1a26f2; border: 1px solid #5fd47a; border-radius: 10px; padding: 8px 12px; }
+.pm-panel header { display: flex; justify-content: space-between; align-items: center; }
+.pm-panel ol { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+.pm-ecam { color: #ffb347; } .pm-confirm { color: #29d3ff; }
+.walk-tip { background: #0d1a26f2; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 10px; width: 260px; font-size: 13px; color: var(--text); }

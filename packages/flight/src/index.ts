@@ -8,7 +8,7 @@ export type Get = (name: string) => number;
 
 export interface World { onGround: boolean; ias: number; tas: number; gs: number; alt: number; agl: number; vs: number; hdg: number; mach: number }
 
-export type Mode = 'parked' | 'taxi' | 'takeoff' | 'climb' | 'cruise' | 'descent' | 'approach' | 'rollout';
+export type Mode = 'parked' | 'pushback' | 'taxi' | 'takeoff' | 'climb' | 'cruise' | 'descent' | 'approach' | 'rollout';
 
 export interface ProfilePlan {
   depElev: number; // ft
@@ -35,6 +35,7 @@ export class FlightProfile {
   /** Seconds of the current mode (for rotation and flare timing). */
   t = 0;
   private liftoffTimer = 0;
+  private pushGs = 0;
   constructor(plan: Partial<ProfilePlan> = {}) {
     this.plan = { ...DEFAULT_PLAN, ...plan };
     this.w = { onGround: true, ias: 0, tas: 0, gs: 0, alt: this.plan.depElev, agl: 0, vs: 0, hdg: this.plan.rwyHdg, mach: 0 };
@@ -43,6 +44,8 @@ export class FlightProfile {
 
   /** Instructor / script commands. */
   taxi() { if (this.w.onGround) this.set('taxi'); }
+  /** Tug pushback: about 3 kt backwards for 60 s with a 90° turn (ground speed reported as positive). */
+  pushback() { if (this.w.onGround && this.w.ias < 1) this.set('pushback'); }
   stop() { if (this.w.onGround) this.set('parked'); }
   descend() { if (!this.w.onGround) this.set('descent'); }
   /** Jump to a given point of the flight (time skip, 7B). */
@@ -68,6 +71,12 @@ export class FlightProfile {
       case 'parked':
         w.ias = toward(w.ias, 0, 3 * dt);
         if (toPower && !parkBrk) this.set('takeoff');
+        break;
+      case 'pushback':
+        w.ias = 0;
+        this.pushGs = this.t < 60 ? 3 : 0;
+        if (this.t < 60) w.hdg = (w.hdg + 1.5 * dt + 360) % 360;
+        if (this.t >= 62) this.set('parked');
         break;
       case 'taxi':
         w.ias = toward(w.ias, running && !parkBrk ? 15 : 0, 1.5 * dt);
@@ -122,7 +131,7 @@ export class FlightProfile {
     w.agl = w.onGround ? 0 : Math.max(0, w.alt - elev);
     w.ias = clamp(w.ias, 0, 350);
     w.tas = tasOf(w.ias, w.alt);
-    w.gs = w.tas;
+    w.gs = this.mode === 'pushback' ? this.pushGs : w.tas;
     w.mach = machOf(w.tas, w.alt);
     return w;
   }

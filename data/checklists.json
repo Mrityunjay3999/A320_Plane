@@ -1,0 +1,389 @@
+{
+ "note": "Normal checklist items in the trainer's own wording, after the general Airbus SOP structure and the FBW beginner guide. Not an operator checklist. FlightGear A32X-Checklists.xml cross-check: not done (FlightGear sources not vendored).",
+ "checklists": [
+  {
+   "id": "cl-beforestart",
+   "title": "BEFORE START checklist",
+   "items": [
+    {
+     "challenge": "COCKPIT PREP",
+     "response": "COMPLETED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "SIGNS",
+     "response": "ON/AUTO",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "ADIRS",
+     "response": "NAV",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "FUEL QUANTITY",
+     "response": "CHECKED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "TO DATA",
+     "response": "SET",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "BARO REF",
+     "response": "SET",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "WINDOWS/DOORS",
+     "response": "CLOSED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "BEACON",
+     "response": "ON",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "THR LEVERS",
+     "response": "IDLE",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "PARKING BRAKE",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    }
+   ]
+  },
+  {
+   "id": "cl-afterstart",
+   "title": "AFTER START checklist",
+   "items": [
+    {
+     "challenge": "ANTI ICE",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    },
+    {
+     "challenge": "ECAM STATUS",
+     "response": "CHECKED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "PITCH TRIM",
+     "response": "SET",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "RUDDER TRIM",
+     "response": "NEUTRAL",
+     "verified": true,
+     "operatorVariable": false
+    }
+   ]
+  },
+  {
+   "id": "cl-beforeto",
+   "title": "BEFORE TAKEOFF checklist",
+   "items": [
+    {
+     "challenge": "FLIGHT CONTROLS",
+     "response": "CHECKED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "FLT INST",
+     "response": "CHECKED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "BRIEFING",
+     "response": "CONFIRMED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "FLAP SETTING",
+     "response": "CONF __",
+     "verified": true,
+     "operatorVariable": true
+    },
+    {
+     "challenge": "V1, VR, V2 / FLX TEMP",
+     "response": "SET",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "ATC",
+     "response": "SET",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "ECAM MEMO",
+     "response": "TO NO BLUE",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "CABIN",
+     "response": "READY",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "TCAS",
+     "response": "TA OR TA/RA",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "ENG MODE SEL",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    },
+    {
+     "challenge": "PACKS",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    }
+   ]
+  },
+  {
+   "id": "cl-afterto",
+   "title": "AFTER TAKEOFF / CLIMB checklist",
+   "items": [
+    {
+     "challenge": "LDG GEAR",
+     "response": "UP",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "FLAPS",
+     "response": "RETRACTED",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "PACKS",
+     "response": "ON",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "BARO REF",
+     "response": "SET",
+     "verified": false,
+     "operatorVariable": false
+    }
+   ]
+  },
+  {
+   "id": "cl-approach",
+   "title": "APPROACH checklist",
+   "items": [
+    {
+     "challenge": "BRIEFING",
+     "response": "CONFIRMED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "ECAM STATUS",
+     "response": "CHECKED",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "SEAT BELTS",
+     "response": "ON",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "BARO REF",
+     "response": "SET",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "MINIMUM",
+     "response": "___ SET",
+     "verified": false,
+     "operatorVariable": true
+    },
+    {
+     "challenge": "ENG MODE SEL",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    }
+   ]
+  },
+  {
+   "id": "cl-landing",
+   "title": "LANDING checklist",
+   "items": [
+    {
+     "challenge": "CABIN",
+     "response": "READY",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "A/THR",
+     "response": "SPEED / OFF",
+     "verified": false,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "AUTO BRAKE",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    },
+    {
+     "challenge": "ECAM MEMO",
+     "response": "LDG NO BLUE",
+     "verified": false,
+     "operatorVariable": false
+    }
+   ]
+  },
+  {
+   "id": "cl-afterlanding",
+   "title": "AFTER LANDING checklist",
+   "items": [
+    {
+     "challenge": "FLAPS",
+     "response": "RETRACTED",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "SPOILERS",
+     "response": "DISARMED",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "APU",
+     "response": "START",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "RADAR",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "PREDICTIVE WINDSHEAR",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    }
+   ]
+  },
+  {
+   "id": "cl-parking",
+   "title": "PARKING checklist",
+   "items": [
+    {
+     "challenge": "APU BLEED",
+     "response": "ON",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "ENGINES",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "SEAT BELTS",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "EXT LT",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    },
+    {
+     "challenge": "FUEL PUMPS",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "PARK BRK AND CHOCKS",
+     "response": "AS RQRD",
+     "verified": false,
+     "operatorVariable": true
+    }
+   ]
+  },
+  {
+   "id": "cl-securing",
+   "title": "SECURING THE AIRCRAFT checklist",
+   "items": [
+    {
+     "challenge": "OXYGEN",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "EMER EXIT LT",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "SIGNS",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "APU AND APU BLEED",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    },
+    {
+     "challenge": "BATTERIES",
+     "response": "OFF",
+     "verified": true,
+     "operatorVariable": false
+    }
+   ]
+  }
+ ]
+}

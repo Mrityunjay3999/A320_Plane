@@ -2,7 +2,29 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
-Next: **Phase 11**: completeness items (7B), VR and walk-around status.
+All phases 0–11 have been worked through (Phase 8, the optional flight model, is deferred). Open items are listed per phase under "Gaps" and in UNVERIFIED.md.
+
+## Phase 11: Completeness items, VR, walk-around — DONE WITH GAPS (2026-11-28)
+
+7B items:
+1. **Variants**: A320neo (CFM LEAP-1A26) only, as in FBW. No ceo variant: FBW provides no CFM56/V2500 logic and FlightGear is cross-check only. Documented, not built.
+2. **Ground services** (Instructor): GPU, ground air, chocks, passenger door 1L, catering door, forward/aft cargo doors (FBW cargo door actuators), refuelling to a target, boarding, pushback with tug (flight profile), ground crew call. The **DOOR/OXY page** now shows the door states.
+3. **Weight and balance / loadsheet**: passengers and cargo are boarded through **FBW's payload model** (stations A–D, four cargo holds), which computes ZFW, ZFW CG and GW; refuel fills outer → inner → centre tanks; "Send to INIT B" fills ZFW/ZFWCG/BLOCK in the MCDU.
+4. **Take-off performance**: **FBW's A320-251N take-off performance calculator** (`a32nx_takeoff.ts`, 3700 lines of FBW tables) runs unmodified through two small shims for the MSFS SDK lookup tables and the FBW SDK types. "Compute T.O perf → MCDU" sends V1/VR/V2, FLEX, CONF and THS (from FBW's CG) to PERF TAKE OFF.
+5. **Checklists**: `data/checklists.json` generated from the training checklists (9 checklists, 55 items, verified/operator-variable flags). FlightGear cross-check not done (not vendored).
+6. **Weather**: METAR input (wind, visibility, temperature/dew point, QNH in hPa or inHg, rain/snow/drizzle, cloud and ceiling, CAVOK); drives FBW's ambient temperature (ISA deviation also in flight), pressure, wind, precipitation and in-cloud; icing conditions flag for anti-ice training.
+7. **Time controls**: pause, 1×–8× (Phase 2), plus instant IRS alignment (FBW's own instant-align setting), skip 1 min, skip APU start, skip 5 min. Scores use sim time.
+8. **Virtual PM**: announces new ECAM warnings/cautions and the first action, asks to confirm guarded critical controls (fire pbs, ENG MASTER, IDG, RAT, DITCHING), take-off callouts (one hundred knots, V1, rotate, positive climb) and landing (spoilers, reverse green); speech synthesis when sound is on. Online two-person crew: out of scope (future work).
+9. **In-app manual**: Phase 9.
+10. **Persistence**: snapshots (sessions), training progress and settings in **IndexedDB** (mirrored to localStorage), restored at start-up; export/import of everything as one JSON file.
+11. **Hosting**: static PWA on GitHub Pages, offline after first load (Phase 9); README has the deploy steps.
+12. **Quality gates**: CI runs Rust + FADEC parity, all Vitest suites (incl. per-control and per-flow tests), type check, build, deploy, then all 9 E2E scripts (screenshots uploaded as an artifact). No separate linter (type check only).
+13. **Legal notices**: start screen and manual (Phase 9).
+
+**VR (10A.7)**: "Enter VR" on the 3D flight deck starts a WebXR immersive-vr session at the captain's eye point; controller rays operate the 3D levers. Not tested on a headset (none available); the live 2D panels are CSS3D and are not visible inside VR (they would need to be rendered to textures). Without WebXR the button reports "no headset" (E2E).
+**Walk-around (10A.8)**: Walk-around view (key 8): procedural A320-like exterior with 11 inspection points (clockwise from the left forward fuselage), "go to" camera moves, tooltips with what to check. The training flow "Exterior walk-around" is validated point by point; the E2E completes it from the 3D exterior with a score of 100.
+
+Tests: Vitest +11 (FBW performance, METAR, loadsheet, fuel, FBW boarding/CG), E2E `tests/e2e/phase11.mjs` (10 checks), all E2E via `npm run e2e` (`tools/run-e2e.sh`).
 
 ## Phase 10: 3D flight deck — DONE WITH GAPS (2026-11-28)
 

@@ -57,6 +57,7 @@ export class SimClient {
   step(ms: number) { this.send({ t: 'step', ms }); }
   async snapshot(): Promise<SimSnapshot> { const m = await this.request({ t: 'snapshot', reqId: ++this.reqId }); if (m.t !== 'snapshot') throw new Error('bad reply'); return m.snapshot; }
   async restore(snapshot: SimSnapshot, untilS?: number) { await this.request({ t: 'restore', snapshot, untilS, reqId: ++this.reqId }); }
-  profileCmd(cmd: 'start' | 'stop' | 'taxi' | 'descend' | 'place', where?: 'runway' | 'cruise' | 'final') { this.send({ t: 'profile', cmd, where }); }
+  profileCmd(cmd: 'start' | 'stop' | 'taxi' | 'descend' | 'place' | 'pushback', where?: 'runway' | 'cruise' | 'final') { this.send({ t: 'profile', cmd, where }); }
+  env(onGround: boolean, oatC: number, pressureInHg: number, iasKt: number, latDeg: number) { this.send({ t: 'env', onGround, oatC, pressureInHg, iasKt, latDeg }); }
   async reset() { await this.request({ t: 'reset', reqId: ++this.reqId }); }
 }

@@ -23,4 +23,6 @@ FWC flight phases and T.O CONFIG logic: `packages/ecam/src/phases.ts` ports `Fws
 
 Icons (`apps/web/public/icon-*.png`) are original, drawn by `tools` script in Phase 9; no Airbus logo is used.
 
+Take-off performance: `vendor/aircraft/fbw-a32nx/src/systems/shared/src/performance/a32nx_takeoff.ts` (FBW, GPL-3.0) is used unmodified; `packages/perf/src/fbw-takeoff-types.ts` is a verbatim copy of FBW's `fbw-common/src/systems/shared/src/performance/takeoff.ts` (GPL-3.0). `packages/perf/src/msfs-sdk-shim.ts` re-implements the few `@microsoft/msfs-sdk` (MIT) helpers it needs. Payload/boarding and CG come from FBW Rust (`a320_systems/src/payload`).
+
 FlyByWire copyright headers in vendored and copied files are preserved.

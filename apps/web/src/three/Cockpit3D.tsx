@@ -185,8 +185,8 @@ function Lever({ id, position, angleOf, length = 0.12, color = mat.lever, handle
         </mesh>
       </group>
       {/* invisible hit areas in front of / behind the lever for easy clicking */}
-      <mesh position={[0, length * 0.6, -0.06]} material={mat.hit} onClick={(e) => { e.stopPropagation(); l.step(1); }} name={`lever3d-fwd:${id}`}><boxGeometry args={[0.05, length, 0.06]} /></mesh>
-      <mesh position={[0, length * 0.6, 0.06]} material={mat.hit} onClick={(e) => { e.stopPropagation(); l.step(-1); }} name={`lever3d-aft:${id}`}><boxGeometry args={[0.05, length, 0.06]} /></mesh>
+      <mesh position={[0, length * 0.6, -0.06]} material={mat.hit} userData={{ xrStep: () => l.step(1) }} onClick={(e) => { e.stopPropagation(); l.step(1); }} name={`lever3d-fwd:${id}`}><boxGeometry args={[0.05, length, 0.06]} /></mesh>
+      <mesh position={[0, length * 0.6, 0.06]} material={mat.hit} userData={{ xrStep: () => l.step(-1) }} onClick={(e) => { e.stopPropagation(); l.step(-1); }} name={`lever3d-aft:${id}`}><boxGeometry args={[0.05, length, 0.06]} /></mesh>
     </group>
   );
 }
@@ -259,6 +259,52 @@ function Outside() {
   );
 }
 
+// ------------------------------------------------------------------ VR (WebXR, SPEC 10A.7)
+/** Starts an immersive-vr session on the three.js renderer; controllers raycast the 3D levers. */
+export const xr: { enter: (() => Promise<void>) | null } = { enter: null };
+function XrSupport() {
+  const { gl, scene } = useThree();
+  useEffect(() => {
+    xr.enter = async () => {
+      const nav = navigator as Navigator & { xr?: { requestSession(m: string, o?: object): Promise<XRSession> } };
+      if (!nav.xr) return;
+      const session = await nav.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
+      gl.xr.enabled = true;
+      gl.xr.setReferenceSpaceType('local');
+      await gl.xr.setSession(session);
+      // Put the headset origin at the captain's eye point.
+      const base = gl.xr.getReferenceSpace();
+      if (base) gl.xr.setReferenceSpace(base.getOffsetReferenceSpace(new XRRigidTransform({ x: -CAPT_EYE[0], y: -CAPT_EYE[1], z: -CAPT_EYE[2] })));
+      const ray = new THREE.Raycaster();
+      for (const i of [0, 1]) {
+        const c = gl.xr.getController(i);
+        c.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]), new THREE.LineBasicMaterial({ color: '#29d3ff' })));
+        c.addEventListener('select', () => {
+          const m = new THREE.Matrix4().extractRotation(c.matrixWorld);
+          ray.ray.origin.setFromMatrixPosition(c.matrixWorld);
+          ray.ray.direction.set(0, 0, -1).applyMatrix4(m);
+          const hit = ray.intersectObjects(scene.children, true).find((h) => typeof h.object.userData.xrStep === 'function');
+          hit?.object.userData.xrStep();
+        });
+        scene.add(c);
+      }
+      session.addEventListener('end', () => { gl.xr.enabled = false; });
+    };
+    return () => { xr.enter = null; };
+  }, [gl, scene]);
+  return null;
+}
+
+function VrButton() {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    const nav = navigator as Navigator & { xr?: { isSessionSupported(m: string): Promise<boolean> } };
+    nav.xr?.isSessionSupported('immersive-vr').then(setOk).catch(() => setOk(false));
+  }, []);
+  if (!ok) return <span className="hint" data-vr="unsupported">VR: no WebXR headset detected</span>;
+  return <button data-vr="supported" onClick={() => xr.enter?.()}>Enter VR</button>;
+}
+
 function Debug() {
   useFrame(() => {
     window.__a320_3d = {
@@ -317,6 +363,7 @@ export default function Cockpit3D() {
           <Sidestick x={0.92} />
           <Debug />
           <Probe />
+          <XrSupport />
           {/* Main instrument panel (scale 0.0007 m/px): DU row, then ISIS / clock / SD / gear row */}
           <Panel id="main" Bridge={Bridge} px={2004} widthM={1.4} position={[0, 0.96, -0.8]} rotation={[-0.2, 0, 0]}>
             <div className="p3d-main"><Pfd side={1} /><Nd side={1} /><Ewd /><Nd side={2} /><Pfd side={2} /></div>
@@ -345,6 +392,7 @@ export default function Cockpit3D() {
       <div className="v3d-bar" role="toolbar" aria-label="3D views">
         {VIEWS_3D.map((v) => <button key={v.key} className={view === v.name ? 'on' : ''} onClick={() => { setView3D(v.key); setView(cam.view); }} title={`Key ${v.key.toUpperCase()}`}>{v.name} <kbd>{v.key.toUpperCase()}</kbd></button>)}
         <button onClick={() => io.set('TRAINER_3D_NIGHT', night ? 0 : 1)} aria-pressed={night}>{night ? 'Day' : 'Night'}</button>
+        <VrButton />
         <span className="hint">Drag the background to look around, wheel to zoom. Panels work exactly like the 2D views; click the levers in 3D to move them one detent.</span>
       </div>
     </div>

@@ -40,3 +40,12 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: apps/web/dist
           publish_branch: gh-pages
+      - name: Install Playwright (Chromium)
+        run: npm i -g playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: E2E tests (after publishing, so they report but do not block the site)
+        run: E2E_OUT=e2e-output npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: e2e-output

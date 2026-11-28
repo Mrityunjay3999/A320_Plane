@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Manual } from './components/Manual';
+import { PmPanel, useVirtualPm } from './components/Pm';
 const Cockpit3D = lazy(() => import('./three/Cockpit3D'));
+const WalkAround = lazy(() => import('./three/WalkAround'));
 import { client } from './sim';
+import { save } from './store';
 import { ExploreProvider, useExplore } from './components/Explore';
 import { Instructor } from './components/Instructor';
 import { OverheadView } from './components/OverheadView';
@@ -21,6 +24,7 @@ const VIEWS = [
   { id: 'glare', label: 'Glareshield + Main', phase: 5 },
   { id: 'ped', label: 'Pedestal' },
   { id: '3d', label: '3D flight deck' },
+  { id: 'walk', label: 'Walk-around' },
 ] as const;
 
 function Shell() {
@@ -34,7 +38,9 @@ function Shell() {
   const [train, setTrain] = useState(false);
   const firstRun = (() => { try { return !localStorage.getItem('a320pt.seenStart'); } catch { return false; } })();
   const [help, setHelp] = useState(firstRun);
-  const closeHelp = () => { setHelp(false); try { localStorage.setItem('a320pt.seenStart', '1'); } catch { /* storage blocked */ } };
+  const [pmOn, setPmOn] = useState(false);
+  const pm = useVirtualPm(pmOn);
+  const closeHelp = () => { setHelp(false); save('a320pt.seenStart', '1'); };
   useEffect(() => {
     const speeds = [1, 2, 4, 8];
     let speed = 1, paused = false;
@@ -66,6 +72,7 @@ function Shell() {
           <button className={explore.mode ? 'on' : ''} onClick={() => explore.setMode(!explore.mode)} aria-pressed={explore.mode} title="Explore mode: tap any control to learn about it">Explore</button>
           <label className="zoom">Zoom <input type="range" min={0.75} max={1.5} step={0.05} value={zoom} onChange={(e) => setZoom(+e.target.value)} aria-label="Zoom" /></label>
           <button onClick={() => { setSound(!sound); setS(!sound); }} aria-pressed={sound}>{sound ? 'Sound on' : 'Sound off'}</button>
+          <button className={pmOn ? 'on' : ''} aria-pressed={pmOn} onClick={() => setPmOn(!pmOn)} title="Virtual pilot monitoring">PM</button>
           <button onClick={() => setHelp(true)} aria-label="Manual (H)">Help</button>
           <button className={train ? 'on' : ''} onClick={() => { setTrain(!train); setInstr(false); }}>Training</button>
           <button className={instr ? 'on' : ''} onClick={() => { setInstr(!instr); setTrain(false); }}>Instructor</button>
@@ -78,6 +85,7 @@ function Shell() {
         {ready && view === 'split' && <div className="split"><div className="split-ovhd"><OverheadView /></div><div className="split-ecam"><EcamView compact /><OverheadView area="main" label="Main panel: gear, autobrake, brakes" /><OverheadView area="pedestal" label="Pedestal" /></div></div>}
         {ready && view === 'ovhd' && <OverheadView />}
         {ready && view === '3d' && <Suspense fallback={<div className="loading">Loading 3D flight deck…</div>}><Cockpit3D /></Suspense>}
+        {ready && view === 'walk' && <Suspense fallback={<div className="loading">Loading walk-around…</div>}><WalkAround /></Suspense>}
         {ready && view === 'aft' && <OverheadView area="ovhd-aft" label="Overhead panel, aft" />}
         {ready && view === 'ecam' && <EcamView />}
         {ready && view === 'ped' && <><div className="pedestal-mcdus"><Mcdu side={1} /><Mcdu side={2} /></div><OverheadView area="pedestal" label="Pedestal" /></>}
@@ -97,6 +105,7 @@ function Shell() {
       {instr && <Instructor onClose={() => setInstr(false)} />}
       {train && <TrainingDrawer t={training} onClose={() => setTrain(false)} />}
       <Debrief t={training} />
+      {pmOn && <PmPanel pm={pm} onClose={() => setPmOn(false)} />}
       {help && <Manual onClose={closeHelp} firstRun={firstRun} />}
       <footer>Not for real-world operational use. Always follow your operator's FCOM, QRH and SOP. Systems: FlyByWire A32NX (GPL-3.0). Long-press or right-click any control to explain it; "U" marks unverified behaviour.</footer>
     </div>

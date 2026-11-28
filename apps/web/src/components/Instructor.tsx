@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { client, coldAndDark, io, useSim } from '../sim';
 import { decodeArinc } from '../arinc';
 import { fws } from './Ecam';
+import { exportAll, importAll, save } from '../store';
+import { GroundServices, Loadsheet, TimeSkips, WeatherSection } from './GroundEnv';
 import type { SimSnapshot } from '../../../../packages/sim-worker/src/client';
 import failuresJson from '../../../../data/failures.json';
 
@@ -16,11 +18,11 @@ export function Instructor({ onClose }: { onClose(): void }) {
   const [speed, setSpeed] = useState(1);
   const [snaps, setSnaps] = useState(load);
   const [failFilter, setFailFilter] = useState('');
-  const save = async () => {
+  const saveSnap = async () => {
     const s = await client.snapshot();
     const name = new Date().toLocaleTimeString();
     const next = { ...snaps, [name]: s };
-    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage full or blocked */ }
+    save(KEY, JSON.stringify(next));
     setSnaps(next);
   };
   return (
@@ -38,13 +40,25 @@ export function Instructor({ onClose }: { onClose(): void }) {
         <h3>State</h3>
         <div className="seg-btns">
           <button onClick={async () => { await client.reset(); await coldAndDark(); fws.reset(); }}>Reset cold & dark</button>
-          <button onClick={save}>Save snapshot</button>
+          <button onClick={saveSnap}>Save snapshot</button>
         </div>
         <ul className="snaps">{Object.entries(snaps).map(([k, s]) => <li key={k}><button onClick={() => client.restore(s)}>Restore {k}</button> <small>{s.simTime.toFixed(0)} s</small></li>)}</ul>
         <p className="hint">Snapshots replay your inputs from cold & dark (FBW internal state cannot be copied directly).</p>
       </section>
+      <TimeSkips />
+      <GroundServices />
+      <Loadsheet />
+      <WeatherSection />
       <FlightProfileSection />
       <Failures />
+      <section>
+        <h3>Saved data</h3>
+        <div className="seg-btns">
+          <button onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' })); a.download = 'a320-trainer-data.json'; a.click(); }}>Export all</button>
+          <label className="file-btn">Import<input type="file" accept="application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { importAll(await f.text()); setSnaps(load()); } catch (err) { alert(String(err)); } }} /></label>
+        </div>
+        <p className="hint">Snapshots, training progress and settings are stored in this browser (IndexedDB). No account or server.</p>
+      </section>
       <section>
         <h3>System readout</h3>
         <Readout />

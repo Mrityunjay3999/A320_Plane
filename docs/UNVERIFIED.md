@@ -30,6 +30,15 @@ Behaviour that could not be traced to a source in SPEC section 2 is listed here 
 | E/WD FADEC power | FBW `FADEC_POWERED_ENGn` includes a 5 min power-up period; trainer shows engine values when ENG MASTER is ON or the engine is not OFF | Simplification |
 | FWC alert activation | For alerts FBW defines, the trainer keeps FBW's level, flight-phase inhibits, SD page, message codes and line order, but derives activation and line completion from system state (FBW uses SDAC words and memory/confirm nodes that are not available). Each alert carries `activation: 'simplified'` and its PseudoFWC line in `packages/ecam/src/alerts.ts` | Simplified |
 | ENG/APU FIRE detection | FBW's FWC raises ENG/APU FIRE only from TEST or the FIRE pb (MSFS fire is not wired to it). The trainer adds detection from its fire failures (90001–90012) so the warning precedes the crew action | Trainer extension |
+| Aircraft variant | A320neo (CFM LEAP-1A26) only; no ceo logic exists in FBW | Scope |
+| Tank capacities and refuel order | Outer 228 gal, inner 1816 gal, centre 2179 gal each; fill outer → inner → centre | Trainer values |
+| Chocks, ground air, ground crew call | Trainer flags with no system effect (no FBW model) | Stand-in |
+| Weather mapping | METAR → FBW ambient temperature/pressure/wind/precipitation/in-cloud; icing = OAT ≤ 10 °C with visible moisture (trainer rule); no ice accretion | Approximation |
+| T.O performance inputs | FBW calculator called with forward-CG tables, dry runway, packs ON, no anti-ice, zero slope/wind, lineup 90°, runway length from the navdb (3000 m if no runway) | Simplified inputs |
+| Virtual PM | Callout set and wording are the trainer's own (standard style); timing rules are trainer choices | Trainer content |
+| VR | WebXR session code untested on hardware; panels not shown in VR | Untested |
+| Walk-around geometry and points | Procedural shapes and approximate dimensions; inspection items in the trainer's own words | Approximation |
+| DOOR page oxygen pressure | Fixed 1850 PSI (no FBW oxygen model) | Stand-in |
 | 3D cockpit geometry | Procedural shapes with approximate proportions (eye point, panel sizes and angles from general knowledge of the A320 flight deck, not from drawings); for orientation only | Approximation |
 | Emergency C/B mapping | FBW A32NX has no circuit breaker model (FBW docs: INOP). A pulled trainer C/B fails the FBW element it feeds (ESS TR, STAT INV, AC/DC ESS SHED, TR 1/2, RA 1/2, EGPWC); real C/Bs protect individual feeders and the C/B TRIPPED caution is not modelled | Trainer approximation |
 | Training flows, checklists and drills | Wording is the trainer's own, structured after general Airbus SOP philosophy and the FBW beginner guide; not an operator SOP. Step order, operator-variable items (◇) and acceptance values are trainer choices | Unverified content (by design) |

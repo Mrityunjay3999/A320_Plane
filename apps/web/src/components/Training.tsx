@@ -6,10 +6,11 @@ import { ALL_TRAINING, best, emptyProgress, exportProgress, importProgress, reco
 import { client, coldAndDark, io } from '../sim';
 import { mcdu1 } from '../fmgs';
 import { fws } from './Ecam';
+import { save } from '../store';
 
 const KEY = 'a320pt.progress';
 const loadProgress = (): Progress => { try { return importProgress(localStorage.getItem(KEY) ?? ''); } catch { return emptyProgress(); } };
-const saveProgress = (p: Progress) => { try { localStorage.setItem(KEY, exportProgress(p)); } catch { /* storage blocked */ } };
+const saveProgress = (p: Progress) => save(KEY, exportProgress(p));
 
 const fmgsProbe = () => {
   const s = mcdu1.state;
@@ -29,6 +30,8 @@ async function runSetup(flow: Flow) {
 }
 
 type Running = { s: Session; v: number };
+/** Controls the training engine wants highlighted (read by the 3D views). */
+export const trainingHighlights: { ids: string[] } = { ids: [] };
 
 /** Live session state shared by the picker drawer and the banner. */
 export function useTraining() {
@@ -61,6 +64,7 @@ export function useTraining() {
 
   // Highlight controls of the open step(s) (guided, or practice after repeated deviation).
   const hl = run ? run.s.highlightControls().join(',') : '';
+  trainingHighlights.ids = hl ? hl.split(',') : [];
   useEffect(() => {
     const els = hl ? hl.split(',').flatMap((id) => Array.from(document.querySelectorAll(`[data-control="${CSS.escape(id)}"]`))) : [];
     els.forEach((e) => e.classList.add('train-hl'));

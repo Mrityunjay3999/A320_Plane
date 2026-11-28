@@ -37,10 +37,11 @@ self.onmessage = async (ev: MessageEvent<ToWorker>) => {
       case 'speed': engine.speed = m.factor; break;
       case 'step': engine.run(m.ms); break;
       case 'profile': {
-        if (m.cmd === 'start') engine.profile = new FlightProfile(m.plan);
+        if (m.cmd === 'start') { if (!engine.profile) engine.profile = new FlightProfile(m.plan); }
         else if (m.cmd === 'stop') engine.profile = null;
         else if (engine.profile) {
           if (m.cmd === 'taxi') engine.profile.taxi();
+          if (m.cmd === 'pushback') engine.profile.pushback();
           if (m.cmd === 'descend') engine.profile.descend();
           if (m.cmd === 'place' && m.where) engine.profile.placeAt(m.where);
         }

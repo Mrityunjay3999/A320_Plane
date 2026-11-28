@@ -3,6 +3,7 @@
 let ctx: AudioContext | null = null;
 let enabled = true;
 export const setSound = (on: boolean) => { enabled = on; };
+export const soundEnabled = () => enabled;
 
 export function click(kind: 'pb' | 'guard' | 'detent' | 'toggle' | 'deny') {
   if (!enabled) return;

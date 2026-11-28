@@ -51,11 +51,16 @@ function write(c: ControlDef, io: Io, value: number): Result {
 /** Global listener for successful operations (training engine: wrong-control and order checks). */
 type OperateListener = (c: ControlDef, a: Action, io: Io) => void;
 let listener: OperateListener | null = null;
+const extra = new Set<OperateListener>();
+/** Single slot used by the training engine. */
 export function setOperateListener(l: OperateListener | null) { listener = l; }
+/** Additional listeners (virtual PM, sounds...). Returns a remove function. */
+export function addOperateListener(l: OperateListener) { extra.add(l); return () => { extra.delete(l); }; }
 
 export function operate(c: ControlDef, io: Io, a: Action): Result {
   const r = operateInner(c, io, a);
-  if (r.ok && listener && a.type !== 'release' && !(a.type === 'guard' && !a.open)) listener(c, a, io);
+  if (r.ok && a.type !== 'release' && !(a.type === 'guard' && !a.open)) listener?.(c, a, io);
+  if (r.ok) extra.forEach((l) => l(c, a, io));
   return r;
 }
 
@@ -117,4 +122,11 @@ function operateInner(c: ControlDef, io: Io, a: Action): Result {
     default:
       return { ok: false, reason: 'not a knob' };
   }
+}
+
+/** Report an interaction that is not a panel control (e.g. a walk-around inspection point) to the listeners. */
+export function notifyOperated(id: string, label: string, io: Io) {
+  const c = { id, label, kind: 'pb', positions: [] } as unknown as ControlDef;
+  listener?.(c, { type: 'press' }, io);
+  extra.forEach((l) => l(c, { type: 'press' }, io));
 }

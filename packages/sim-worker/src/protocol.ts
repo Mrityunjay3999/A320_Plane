@@ -13,7 +13,7 @@ export type ToWorker =
   | { t: 'snapshot'; reqId: number }
   | { t: 'restore'; snapshot: SimSnapshot; untilS?: number; reqId: number }
   | { t: 'reset'; reqId: number }
-  | { t: 'profile'; cmd: 'start' | 'stop' | 'taxi' | 'descend' | 'place'; where?: 'runway' | 'cruise' | 'final'; plan?: Record<string, number> };
+  | { t: 'profile'; cmd: 'start' | 'stop' | 'taxi' | 'descend' | 'place' | 'pushback'; where?: 'runway' | 'cruise' | 'final'; plan?: Record<string, number> };
 
 export type FromWorker =
   | { t: 'ready'; variableNames: string[]; failureIds: number[] }

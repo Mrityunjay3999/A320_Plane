@@ -37,6 +37,7 @@ const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 export default defineConfig({
   base: './',
   plugins: [react(), serviceWorker()],
+  resolve: { alias: { '@microsoft/msfs-sdk': fileURLToPath(new URL('../../packages/perf/src/msfs-sdk-shim.ts', import.meta.url)), '@flybywiresim/fbw-sdk': fileURLToPath(new URL('../../packages/perf/src/fbw-sdk-shim.ts', import.meta.url)) } },
   server: { fs: { allow: [repoRoot] }, port: 5173 },
   worker: { format: 'es' },
   build: { target: 'es2022', chunkSizeWarningLimit: 2000 },

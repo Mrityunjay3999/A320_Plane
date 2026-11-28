@@ -258,15 +258,28 @@ function ApuPage() {
 }
 
 function DoorPage() {
+  // Door states: FBW cargo door actuators (FWD/AFT_DOOR_CARGO_LOCKED) and the passenger/catering doors
+  // (INTERACTIVE POINT OPEN:0/3, set by the instructor ground services). Layout simplified.
+  const d = useSim(() => ({
+    cabinL: io.get('INTERACTIVE POINT OPEN:0') > 0.5, catering: io.get('INTERACTIVE POINT OPEN:3') > 0.5,
+    fwdCargo: io.get('FWD_DOOR_CARGO_LOCKED') < 0.5, aftCargo: io.get('AFT_DOOR_CARGO_LOCKED') < 0.5,
+  }));
+  const doors: { x: number; y: number; open: boolean; label: string; side: 'L' | 'R' }[] = [
+    { x: 316, y: 150, open: d.cabinL, label: 'CABIN', side: 'L' }, { x: 432, y: 260, open: d.fwdCargo, label: 'CARGO', side: 'R' },
+    { x: 432, y: 470, open: d.aftCargo, label: 'CARGO', side: 'R' }, { x: 432, y: 560, open: d.catering, label: 'CABIN', side: 'R' },
+  ];
   return (
-    <g>
+    <g data-doors={doors.map((x) => +x.open).join('')}>
       <text x="384" y="34" textAnchor="middle" className="e-white e-ul title">DOOR/OXY</text>
       <path d="M384 70 C340 90 330 140 330 180 V560 C330 600 360 620 384 640 C408 620 438 600 438 560 V180 C438 140 428 90 384 70 Z" className="fuselage" />
-      {['CABIN', 'CARGO', 'CARGO', 'CABIN'].map((d, i) => (
-        <g key={i}><rect x={i % 3 === 0 ? 316 : 432} y={[150, 260, 470, 560][i]} width="20" height="30" className="door-closed" /></g>
+      {doors.map((x, i) => (
+        <g key={i}>
+          <rect x={x.x} y={x.y} width="20" height="30" className={x.open ? 'door-open' : 'door-closed'} />
+          {x.open && <text x={x.side === 'L' ? x.x - 12 : x.x + 32} y={x.y + 22} textAnchor={x.side === 'L' ? 'end' : 'start'} className="e-amber">{x.label} ———</text>}
+        </g>
       ))}
-      <text x="120" y="660" className="e-white sm">Door states: all shown closed. FBW door inputs come from MSFS (INTERACTIVE POINT OPEN);</text>
-      <text x="120" y="684" className="e-white sm">trainer door control and crew oxygen pressure arrive with the instructor door panel.</text>
+      <text x="560" y="110" className="e-white sm">CKPT OXY</text><text x="560" y="140" className="e-green">1850 <tspan className="e-cyan sm">PSI</tspan></text>
+      <text x="120" y="684" className="e-white sm">Oxygen pressure is a fixed trainer value (no FBW oxygen model).</text>
     </g>
   );
 }

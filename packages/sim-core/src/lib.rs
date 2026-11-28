@@ -360,7 +360,8 @@ impl SimCore {
         self.record(InputEvent::World(w));
         let [g, ias, tas, gs, alt, agl, vs, hdg, mach] = w;
         self.bed.set_on_ground(g > 0.5);
-        let isa_t = if alt < 36089. { 15. - 1.98 * alt / 1000. } else { -56.5 };
+        let isa_dev = self.aux.get("TRAINER_ISA_DEV").unwrap_or(0.);
+        let isa_t = isa_dev + if alt < 36089. { 15. - 1.98 * alt / 1000. } else { -56.5 };
         let p_inhg = 29.92126 * (1. - 6.8756e-6 * alt.min(36089.)).powf(5.2559)
             * if alt > 36089. { (-(alt - 36089.) / 20806.).exp() } else { 1. };
         for (n, v) in [

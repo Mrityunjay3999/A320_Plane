@@ -9,9 +9,23 @@ const SRC = 'Trainer wording; structure after Airbus SOP philosophy (public FOBN
 const v = (name: string, op: '==' | '!=' | '>' | '<' | '>=' | '<=', value: number) => ({ var: name, op, value });
 const step = (id: string, text: string, controls: string[], expect: FlowStep['expect'], extra: Partial<FlowStep> = {}): FlowStep => ({ id, text, controls, expect, ...extra });
 
+/** Exterior walk-around points (SPEC 10A.8), clockwise from the left forward fuselage, as in the usual Airbus exterior inspection. */
+export const WALK_POINTS: { id: string; label: string; check: string }[] = [
+  { id: 'walk.lfus', label: 'Left forward fuselage', check: 'Probes and static ports clear, AOA sensor free, passenger door and avionics hatch closed.' },
+  { id: 'walk.nose', label: 'Nose', check: 'Radome undamaged and latched, windshield, pitot probes covers removed.' },
+  { id: 'walk.nlg', label: 'Nose gear', check: 'Tyres, steering, gear pin removed, taxi/turn-off lights, doors.' },
+  { id: 'walk.rfus', label: 'Right forward fuselage', check: 'Probes and static ports, forward cargo door closed and latched.' },
+  { id: 'walk.eng2', label: 'Engine 2', check: 'Inlet and fan blades clear, cowls latched, reverser stowed, no leaks.' },
+  { id: 'walk.rwing', label: 'Right wing', check: 'Slats, flaps and ailerons, fuel vent, navigation and strobe lights, static dischargers.' },
+  { id: 'walk.rmlg', label: 'Right main gear', check: 'Tyres, brake wear pins, gear struts, doors, no hydraulic leaks.' },
+  { id: 'walk.tail', label: 'Tail and APU', check: 'APU inlet and exhaust, stabilisers, rudder and elevators, aft cargo and bulk doors closed.' },
+  { id: 'walk.lmlg', label: 'Left main gear', check: 'Tyres, brake wear pins, struts, doors.' },
+  { id: 'walk.lwing', label: 'Left wing', check: 'Flaps, ailerons, slats, lights, fuel vent.' },
+  { id: 'walk.eng1', label: 'Engine 1', check: 'Inlet and fan blades clear, cowls latched, reverser stowed, no leaks.' },
+];
 export const EXTERIOR: Flow = {
-  id: 'exterior', kind: 'flow', title: 'Exterior inspection (reminder)', summary: 'Walk-around reminder: no cockpit action.', source: SRC,
-  steps: [step('walk', 'Complete the exterior walk-around (probes, static ports, tyres, brakes, engines, doors, lights), then confirm.', [], { manual: true })],
+  id: 'exterior', kind: 'flow', title: 'Exterior walk-around', summary: 'Walk around the aircraft (Walk-around view) and inspect each point.', source: SRC,
+  steps: WALK_POINTS.map((p) => step(p.id.slice(5), `${p.label}: ${p.check}`, [p.id], { pressed: p.id })),
 };
 
 export const PRELIM: Flow = {

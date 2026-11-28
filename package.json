@@ -17,10 +17,10 @@
     "typecheck": "tsc -p .",
     "dev": "npm run build:data && npm --workspace @a320pt/web run dev",
     "build": "npm run build:wasm && npm run build:data && npm --workspace @a320pt/web run build",
-    "build:data": "tsx tools/build-panels.ts && tsx tools/gen-failures.ts && tsx tools/extract-ecam.ts",
+    "build:data": "tsx tools/build-panels.ts && tsx tools/gen-failures.ts && tsx tools/extract-ecam.ts && tsx tools/gen-checklists.ts",
     "extract:panels": "tsx tools/extract-panels.ts ovhd",
     "audit:coverage": "tsx tools/audit-coverage.ts",
-    "e2e": "node tests/e2e/cold-dark-to-extpwr.mjs && node tests/e2e/engine-start.mjs && node tests/e2e/fire-drill.mjs && node tests/e2e/mcdu.mjs && node tests/e2e/training.mjs && node tests/e2e/flight.mjs && node tests/e2e/manual-pwa.mjs && node tests/e2e/cockpit3d.mjs"
+    "e2e": "tools/run-e2e.sh"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

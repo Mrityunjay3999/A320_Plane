@@ -3,7 +3,7 @@
 // controls against the real FBW sim (generic solver), and scoring must follow SPEC 9.4.
 import { describe, expect, it } from 'vitest';
 import { DEFS, Rig } from './controls/harness';
-import { guardVar, operate, setOperateListener, type ControlDef } from '../packages/panel-model/src';
+import { guardVar, notifyOperated, operate, setOperateListener, type ControlDef } from '../packages/panel-model/src';
 import { ALL_TRAINING, applySetup, DRILLS, ENGINE_START, evaluate, Session, type Expect, type Flow, type FlowStep } from '../packages/training/src';
 import { Fwc } from '../packages/ecam/src/alerts';
 import { computeState } from '../packages/ecam/src/fwc';
@@ -25,6 +25,7 @@ function solve(r: Rig, s: Session, step: FlowStep) {
   const ls = leaves(step.expect);
   const ids = step.controls.length ? step.controls : DEFS.filter((d) => ls.some((l) => l.var === d.simVar)).map((d) => d.id);
   for (const id of ids) {
+    if (id.startsWith('walk.')) { notifyOperated(id, id, r); continue; }
     const c = byId(id);
     const leaf = ls.find((l) => l.var === c.simVar);
     if (leaf) {
