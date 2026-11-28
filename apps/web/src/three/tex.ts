@@ -89,27 +89,53 @@ function caption(ctx: CanvasRenderingContext2D, text: string, x: number, y: numb
   ctx.fillText(text, x, y, maxW);
 }
 
-/** Draws the panel faces (titles, outlines, control captions, selector markings) for one area. */
-export function boardTexture(layout: AreaLayout): THREE.CanvasTexture {
+/** Subtle paint grain so panels do not look flat. */
+function grain(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, amount = 10) {
+  const img = ctx.getImageData(x, y, w, h);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const n = (Math.random() - 0.5) * amount;
+    img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n;
+  }
+  ctx.putImageData(img, x, y);
+}
+
+/**
+ * Panel faces for one area: `map` = painted light plates (outlines, screws, grain) with the
+ * engraved captions; `glow` = only the captions/titles, used as the emissive map so they light up
+ * with the integral lighting knob (like the real backlit light plates).
+ */
+export function boardTexture(layout: AreaLayout): { map: THREE.CanvasTexture; glow: THREE.CanvasTexture } {
   const P = PX_PER_SLOT;
-  const { ctx, tex } = canvasTexture(Math.ceil(layout.w * P), Math.ceil(layout.h * P));
-  ctx.fillStyle = '#2b3137'; ctx.fillRect(0, 0, layout.w * P, layout.h * P);
+  const W = Math.ceil(layout.w * P), H = Math.ceil(layout.h * P);
+  const base = canvasTexture(W, H), glow = canvasTexture(W, H);
+  const { ctx } = base;
+  ctx.fillStyle = '#262c31'; ctx.fillRect(0, 0, W, H);
+  glow.ctx.fillStyle = '#000'; glow.ctx.fillRect(0, 0, W, H);
   for (const b of layout.boxes) {
     const x = b.x * P, y = b.y * P, w = b.w * P, h = b.h * P;
-    ctx.fillStyle = PANEL; ctx.fillRect(x + 3, y + 3, w - 6, h - 6);
-    ctx.strokeStyle = PANEL_EDGE; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, w - 6, h - 6);
-    // screw heads in the corners, like the real light plates
-    ctx.fillStyle = '#8b949c';
-    for (const [sx, sy] of [[x + 10, y + 10], [x + w - 10, y + 10], [x + 10, y + h - 10], [x + w - 10, y + h - 10]]) { ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill(); }
-    title(ctx, b.p, x, y, w);
-    for (const pc of b.controls) {
-      const cx = (b.x + pc.x) * P, cy = (b.y + pc.y) * P;
-      caption(ctx, pc.c.label, cx, cy + pc.size.h * P * 0.5 + 2, pc.size.w * P - 4);
-      marks(ctx, pc.c, cx, cy, pc.size.w * P);
+    const g = ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, '#5c6872'); g.addColorStop(1, '#515c66');
+    ctx.fillStyle = g; ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+    grain(ctx, Math.round(x + 4), Math.round(y + 4), Math.max(1, Math.round(w - 8)), Math.max(1, Math.round(h - 8)), 8);
+    ctx.strokeStyle = '#2f363d'; ctx.lineWidth = 4; ctx.strokeRect(x + 4, y + 4, w - 8, h - 8);
+    ctx.strokeStyle = '#78838d'; ctx.lineWidth = 1; ctx.strokeRect(x + 7, y + 7, w - 14, h - 14);
+    for (const [sx, sy] of [[x + 13, y + 13], [x + w - 13, y + 13], [x + 13, y + h - 13], [x + w - 13, y + h - 13]]) {
+      const rg = ctx.createRadialGradient(sx - 1, sy - 1, 0, sx, sy, 4.5);
+      rg.addColorStop(0, '#d5dadf'); rg.addColorStop(1, '#5d666e');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#3a4249'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(sx - 3, sy); ctx.lineTo(sx + 3, sy); ctx.stroke();
+    }
+    for (const c of [ctx, glow.ctx]) {
+      title(c, b.p, x, y, w);
+      for (const pc of b.controls) {
+        const cx = (b.x + pc.x) * P, cy = (b.y + pc.y) * P;
+        caption(c, pc.c.label, cx, cy + pc.size.h * P * 0.5 + 2, pc.size.w * P - 4);
+        marks(c, pc.c, cx, cy, pc.size.w * P);
+      }
     }
   }
-  tex.needsUpdate = true;
-  return tex;
+  base.tex.needsUpdate = true; glow.tex.needsUpdate = true;
+  return { map: base.tex, glow: glow.tex };
 }
 
 function title(ctx: CanvasRenderingContext2D, p: PanelDef, x: number, y: number, w: number) {

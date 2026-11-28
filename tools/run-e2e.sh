@@ -7,7 +7,7 @@ OUT=${E2E_OUT:-e2e-output}; mkdir -p "$OUT"
 for i in $(seq 1 30); do curl -sf http://localhost:4173/ >/dev/null && break; sleep 1; done
 export NODE_PATH=${NODE_PATH:-$(npm root -g)}
 fail=0
-for t in cold-dark-to-extpwr engine-start fire-drill mcdu training flight manual-pwa cockpit3d phase11; do
+for t in cold-dark-to-extpwr engine-start fire-drill mcdu training flight manual-pwa cockpit3d parity3d phase11; do
   echo "== $t"
   node tests/e2e/$t.mjs http://localhost:4173 "$OUT" || fail=1
 done

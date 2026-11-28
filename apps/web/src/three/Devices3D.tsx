@@ -2,6 +2,7 @@
 // Display units and key-operated devices in 3D. The real 2D components run hidden (the "display
 // farm"); their SVG screens are copied into textures, and their buttons are rebuilt as 3D keys at
 // the same relative positions. A 3D key press clicks the hidden button, so behaviour is identical.
+import { RoundedBox } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -9,7 +10,7 @@ import { Ewd, Ecp, Sd, WarningPanel } from '../components/Ecam';
 import { Clock, Isis, Nd, Pfd } from '../components/Instruments';
 import { Mcdu } from '../components/Mcdu';
 import { canvasTexture, FONT, svgScreen, textTexture } from './tex';
-import { hover3d } from './Controls3D';
+import { Hl, hover3d } from './Controls3D';
 
 /** Hidden, laid-out copies of the instruments and keyboards (kept in the React tree for context). */
 export function DisplayFarm() {
@@ -52,7 +53,7 @@ function measure(root: HTMLElement) {
   const r = root.getBoundingClientRect();
   const rel = (e: Element) => { const b = e.getBoundingClientRect(); return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2, w: b.width, h: b.height }; };
   const keys: KeyInfo[] = Array.from(root.querySelectorAll('button')).filter((b) => b.getBoundingClientRect().width > 0).map((b) => ({
-    el: b, ...rel(b), label: (b.innerHTML.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim() || (b.getAttribute('aria-label') ?? '')).replace('—', ''), lit: null,
+    el: b, ...rel(b), label: b.innerHTML.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/—/g, '').trim() || (b.getAttribute('aria-label') ?? ''), lit: null,
   }));
   const svgs: SvgInfo[] = Array.from(root.querySelectorAll('svg')).map((s) => ({ el: s as SVGSVGElement, ...rel(s) }));
   const lcds: LcdInfo[] = Array.from(root.querySelectorAll<HTMLElement>('[class^="clock-"]:not(.clock-btns)')).map((e) => ({ el: e, ...rel(e) }));
@@ -102,17 +103,22 @@ function SvgPlane({ el, position, w, h }: { el: SVGSVGElement; position: [number
 
 function Key3D({ info, k, pos, color, name }: { info: KeyInfo; k: number; pos: [number, number]; color?: string; name: string }) {
   const [down, setDown] = useState(false);
+  const [hover, setHover] = useState(false);
   const lit = litOf(info.el);
   const tex = textTexture(info.label || ' ', { w: Math.max(48, Math.round((info.w / info.h) * 48)), h: 48, color: lit ?? color ?? '#e8e8e8', bg: '#1c2125', size: info.label.length > 6 || info.label.includes('\n') ? 14 : 18, glow: !!lit });
   const d = Math.min(info.w, info.h) * k * 0.35;
+  const w = info.w * k * 0.9, h = info.h * k * 0.86;
   return (
-    <group position={[pos[0], pos[1], down ? d * 0.3 : d * 0.6]}>
-      <mesh material={keyMat}><boxGeometry args={[info.w * k * 0.9, info.h * k * 0.86, d]} /></mesh>
+    <group position={[pos[0], pos[1], down ? d * 0.25 : d * 0.6]}>
+      <Hl id={name} hover={hover} r={0.0001}>
+        <RoundedBox args={[w, h, d]} radius={Math.min(w, h, d) * 0.3} smoothness={2} material={keyMat} />
+      </Hl>
       <mesh position={[0, 0, d / 2 + 0.0003]} name={name}
         onPointerDown={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); if (e.button !== 0) return; setDown(true); info.el.click(); }}
-        onPointerUp={() => setDown(false)} onPointerOut={() => { setDown(false); hover3d.label = null; document.body.style.cursor = ''; }}
-        onPointerOver={(e) => { e.stopPropagation(); hover3d.label = info.label.replace(/\n/g, ' ') || 'key'; document.body.style.cursor = 'pointer'; }}>
-        <planeGeometry args={[info.w * k * 0.86, info.h * k * 0.8]} /><meshBasicMaterial map={tex} toneMapped={false} />
+        onPointerUp={() => setDown(false)}
+        onPointerOut={() => { setDown(false); setHover(false); hover3d.label = null; hover3d.hint = null; document.body.style.cursor = ''; }}
+        onPointerOver={(e) => { e.stopPropagation(); setHover(true); hover3d.label = info.label.replace(/\n/g, ' ') || 'key'; hover3d.id = null; hover3d.hint = 'Click to press'; document.body.style.cursor = 'pointer'; }}>
+        <planeGeometry args={[w * 0.95, h * 0.92]} /><meshBasicMaterial map={tex} toneMapped={false} color={lit ? [2.2, 2.2, 2.2] : [1, 1, 1]} />
       </mesh>
     </group>
   );

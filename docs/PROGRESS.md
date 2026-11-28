@@ -2,6 +2,13 @@
 
 Spec updated 2026-11-28 to the new master prompt: adds section 7A (full FMGS/MCDU with a free nav database), 7B (completeness items), 10A (3D flight deck), a stronger Phase 5 acceptance (full FMGS preparation), and Phases 10 (3D) and 11 (7B, VR, walk-around). No existing requirement removed.
 
+## 3D flight deck, visual and interaction upgrade (2026-11-28)
+
+- **Look**: post-processing (ambient occlusion N8AO, bloom so lit legends/LCDs glow, outline on hover, ACES tone mapping, SMAA, vignette), soft sun shadows, image-based reflections, rounded/bevelled geometry everywhere (pushbutton caps, bezels, knurled knobs with metal skirts, moulded glareshield hood, consoles, seats), paint grain on light plates with screw heads, backlit captions that glow with the INTEG LT knobs (overhead/pedestal) or in night mode, carpet and fabric textures, gradient sky with sun, airport (runway with markings, taxiway, buildings, hills), night sky with stars and runway edge lights. Graphics quality High / Medium / Low (button in the 3D bar).
+- **Interaction**: hover outline + tooltip (name, current position, how to operate), drag to turn selectors and FCU knobs, drag levers (thrust, flaps, speed brake, park brake, slot levers), mouse wheel on knobs, guarded ENG MASTER levers lift then move, double-click any panel/screen to fly to it, Space/Esc back to the seat, arrow keys to look around, breadcrumb of the current view.
+- **Parity (proved by `tests/e2e/parity3d.mjs`)**: every interactive element of the 2D cockpit views exists in 3D (324 panel controls; MCDU 1 and 2: 69 keys each; ECP 17; clock 4; MASTER WARN/CAUT 2), and a full procedure (cold & dark → BAT → EXT PWR → APU start → APU BLEED → IGN/START → ENG MASTER 2 → engine stabilised → NORM) is done with 3D clicks only.
+- Fixes found by these tests: the parking-brake click zone covered the ENG panel; the pedestal rear panels sat level with the pilot's eye (now forward of the seat, behind the thrust levers, as in the aircraft).
+
 ## Phase 10 rework: true 3D flight deck from the captain's seat (2026-11-28)
 
 The first 3D view placed the flat 2D panels in a 3D room. It is replaced by a modelled cockpit:

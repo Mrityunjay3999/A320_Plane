@@ -11,7 +11,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 const check = (name, v, extra = '') => { console.log(`${v ? 'PASS' : 'FAIL'} ${name}${extra ? ` (${extra})` : ''}`); if (!v) process.exitCode = 1; };
 const ev = async (loc) => { await loc.dispatchEvent('pointerdown', { button: 0, pointerId: 1 }); await page.waitForTimeout(60); await loc.dispatchEvent('pointerup', { button: 0, pointerId: 1 }); };
 const tap = (id) => ev(page.locator(`[data-control="${id}"] button.pb`).first());
-await page.addInitScript(() => localStorage.setItem('a320pt.seenStart', '1'));
+await page.addInitScript(() => { localStorage.setItem('a320pt.seenStart', '1'); localStorage.setItem('a320pt.gfx', 'low'); });
 await page.goto(url);
 await page.waitForSelector('[data-control="elec.bat1"]', { timeout: 20000 });
 

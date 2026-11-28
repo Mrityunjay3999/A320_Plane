@@ -11,7 +11,7 @@ const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, de
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 const check = (name, v, extra = '') => { console.log(`${v ? 'PASS' : 'FAIL'} ${name}${extra ? ` (${extra})` : ''}`); if (!v) process.exitCode = 1; };
-await page.addInitScript(() => localStorage.setItem('a320pt.seenStart', '1'));
+await page.addInitScript(() => { localStorage.setItem('a320pt.seenStart', '1'); localStorage.setItem('a320pt.gfx', 'low'); });
 await page.goto(url);
 await page.waitForSelector('[data-control="elec.bat1"]', { timeout: 20000 });
 await page.keyboard.press('7');
@@ -31,7 +31,8 @@ for (const [k, name] of Object.entries(views)) {
   await page.keyboard.press(k);
   await page.waitForTimeout(1600);
   const s = await page.evaluate(() => window.__a320_3d);
-  const shot = await page.locator('.cockpit3d').screenshot({ path: `${out}/3d-view-${k}.png` });
+  const vb = await page.locator('.cockpit3d').boundingBox();
+  const shot = await page.screenshot({ path: `${out}/3d-view-${k}.png`, clip: vb, timeout: 120000 });
   // non-blank: count distinct byte values in the PNG payload as a cheap variance proxy
   const distinct = new Set(shot.subarray(200, 20000)).size;
   check(`quick view ${k.toUpperCase()}: ${name}`, s.view === name && distinct > 100, `pitch ${s.pitch.toFixed(2)}`);
@@ -59,20 +60,22 @@ check('3D click behind the lever moves it back to IDLE', tla[0] === 0, `TLA ${tl
 await page.evaluate(() => window.__a320_3d_look('lever3d:flaps.lever', 45));
 await page.waitForTimeout(2500);
 const f0 = await page.evaluate(() => window.__a320_3d_angle('flaps.lever'));
-const fl = await at('lever3d-aft:flaps.lever');
+const fl = await at('lever3d-handle:flaps.lever');
 check('flaps lever reachable (not under a panel or the toolbar)', fl.top === 'CANVAS', fl.top);
-await page.mouse.click(fl.x, fl.y);
+// drag the handle back (towards the pilot) by one detent
+await page.mouse.move(fl.x, fl.y); await page.waitForTimeout(300);
+await page.mouse.down(); await page.mouse.move(fl.x, fl.y + 20, { steps: 4 }); await page.mouse.move(fl.x, fl.y + 40, { steps: 4 }); await page.mouse.up();
 await page.waitForTimeout(3000);
 const f1 = await page.evaluate(() => window.__a320_3d_angle('flaps.lever'));
-check('flaps lever: a 3D click moves it one detent (0 → 1) and it animates', Math.abs(f1 - f0) > 0.2, `${f0.toFixed(2)} → ${f1.toFixed(2)}`);
+check('flaps lever: dragging the 3D handle moves it one detent (0 → 1) and it animates', Math.abs(f1 - f0) > 0.2, `${f0.toFixed(2)} → ${f1.toFixed(2)}`);
 
 // modelled pushbutton: BAT 1 on the 3D overhead, same behaviour as 2D
-const click3d = async (name) => {
+const click3d = async (name, dx = 0) => {
   await page.evaluate((n) => window.__a320_3d_look(n, 30), name);
   await page.waitForTimeout(2500);
   const b = await page.locator('.cockpit3d canvas').boundingBox();
   const q = await page.evaluate((n) => window.__a320_3d_project(n), name);
-  await page.mouse.move(b.x + q[0], b.y + q[1]);
+  await page.mouse.move(b.x + q[0] + dx, b.y + q[1]);
   await page.mouse.down(); await page.waitForTimeout(80); await page.mouse.up();
   await page.waitForTimeout(600);
 };
@@ -82,7 +85,7 @@ const bat1 = await page.evaluate(() => window.__a320_3d.get('OVHD_ELEC_BAT_1_PB_
 check('BAT 1 3D pushbutton pressed from the seat', bat0 !== bat1, `${bat0} → ${bat1}`);
 await page.screenshot({ path: `${out}/3d-overhead-bat.png` });
 const sel0 = await page.evaluate(() => window.__a320_3d.get('OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB'));
-await click3d('ctl3d:adirs.mode1');
+await click3d('ctl3d:adirs.mode1', 12);
 const sel1 = await page.evaluate(() => window.__a320_3d.get('OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB'));
 check('IR 1 MODE 3D selector turned', sel1 !== sel0, `${sel0} → ${sel1}`);
 await page.keyboard.press('g'); await page.waitForTimeout(1500);
